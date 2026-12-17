@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "tsx server/index.ts",
+    "kb:export": "tsx scripts/export-knowledge.ts",
+    "test:ai": "tsx --test server/tests/*.test.ts",
+    "typecheck": "tsc -b && tsc -p tsconfig.server.json"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.3.1",
@@ -21,10 +25,12 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vite": "^8.4.4"
   }
