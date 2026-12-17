@@ -23,7 +23,7 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE: /cambridge-middle-east/
-          VITE_DISABLE_CHAT: "true"
+          VITE_CHAT_LOCAL: "true" # the assistant runs in the browser, GitHub Pages has no server
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
