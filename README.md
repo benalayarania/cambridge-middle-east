@@ -1,4 +1,4 @@
-> **Portfolio build.** This is a front-end website I built for Cambridge Middle East (education consultancy, Doha) from a Figma design. This GitHub Pages copy is a portfolio demo, not the company's official site, and is marked `noindex`. The contact form needs a form endpoint to send anything, so on this demo it shows an error instead of sending. The AI chat assistant needs its Node.js server (`npm start`), which GitHub Pages cannot run, so the chat button is hidden on this copy.
+> **Portfolio build.** This is a front-end website I built for Cambridge Middle East (education consultancy, Doha) from a Figma design. This GitHub Pages copy is a portfolio demo, not the company's official site, and is marked `noindex`. The contact form needs a form endpoint to send anything, so on this demo it shows an error instead of sending. The chat assistant runs in the visitor's browser on this copy: it searches this website's own content and quotes it, without an AI model, a key or a server. Answers phrased by an AI model need the Node.js server (`npm start`) and a key.
 >
 > Live demo: https://benalayarania.github.io/cambridge-middle-east/
 
