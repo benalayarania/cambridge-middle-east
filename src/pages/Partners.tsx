@@ -1,0 +1,73 @@
+import type { CSSProperties } from "react";
+import { useLang } from "../lib/i18n";
+import { usePageTitle } from "../lib/usePageTitle";
+import heroImg from "../assets/images/partners/hero.webp";
+import unesco from "../assets/images/partners/unesco.webp";
+import cambridge from "../assets/images/partners/cambridge.webp";
+import aydin from "../assets/images/partners/aydin.webp";
+import srh from "../assets/images/partners/srh.webp";
+import britishCouncil from "../assets/images/partners/british-council.webp";
+import ielts from "../assets/images/partners/ielts.webp";
+import atlas from "../assets/images/partners/atlas.webp";
+import cbs from "../assets/images/partners/cbs.webp";
+import duolingo from "../assets/images/partners/duolingo.webp";
+
+interface Logo { name: string; src: string; h: string }
+/** Logos from the Figma frame "06. Accreditation Partners" (two rows, left to right). */
+const rowOne: Logo[] = [
+  { name: "UNESCO Chair", src: unesco, h: "h-20 md:h-24" },
+  { name: "Cambridge Training College Britain", src: cambridge, h: "h-12 md:h-16" },
+  { name: "Istanbul Aydın University", src: aydin, h: "h-24 md:h-28" },
+  { name: "SRH", src: srh, h: "h-20 md:h-24" },
+];
+const rowTwo: Logo[] = [
+  { name: "British Council", src: britishCouncil, h: "h-16 md:h-20" },
+  { name: "IELTS", src: ielts, h: "h-14 md:h-[4.5rem]" },
+  { name: "Atlas University", src: atlas, h: "h-24 md:h-28" },
+  { name: "CBS International Business School", src: cbs, h: "h-16 md:h-20" },
+  { name: "Duolingo English Test", src: duolingo, h: "h-24 md:h-28" },
+];
+
+function LogoRow({ logos, reverse = false, label }: { logos: Logo[]; reverse?: boolean; label: string }) {
+  // Repeat the set so one half is always wider than the screen, then render the half twice for a seamless loop.
+  const half = Array.from({ length: 3 }, () => logos).flat();
+  const items = [...half, ...half];
+  return (
+    <div dir="ltr" role="group" aria-label={label} className="logo-strip overflow-hidden py-3">
+      <ul className="logo-track flex w-max items-center" style={{ animationDirection: reverse ? "reverse" : "normal" } as CSSProperties}>
+        {items.map((l, i) => {
+          const dup = i >= logos.length;
+          return (
+            <li key={i} aria-hidden={dup || undefined} className={`flex shrink-0 items-center justify-center px-8 md:px-14 ${dup ? "logo-dup" : ""}`}>
+              <img src={l.src} alt={dup ? "" : l.name} loading="lazy" className={`${l.h} w-auto max-w-none object-contain`} />
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+export default function Partners() {
+  const { t } = useLang();
+  const p = t.partners;
+  usePageTitle(p.heroTitle);
+  return (
+    <>
+      <div className="relative h-36 overflow-hidden bg-navy-900 sm:h-48 md:h-[17rem]">
+        <img src={heroImg} alt="" loading="eager" className="h-full w-full object-cover object-[50%_40%]" />
+      </div>
+      <section className="bg-white py-10 md:py-14">
+        <div className="container-cme">
+          <h1 className="text-balance text-center text-2xl font-extrabold uppercase leading-tight text-navy-900 sm:text-3xl md:text-[2.5rem]">{p.heroTitle}</h1>
+          <span className="mx-auto mt-3 block h-0.5 w-full max-w-4xl bg-gradient-to-r from-transparent via-gold-500 to-transparent" aria-hidden />
+          <p data-seo-description className="mx-auto mt-8 max-w-[62rem] text-pretty text-justify text-sm leading-relaxed text-navy-900 md:text-base">{p.text}</p>
+        </div>
+        <div className="mt-10 space-y-4 md:mt-14 md:space-y-6">
+          <LogoRow logos={rowOne} label={p.logosLabel} />
+          <LogoRow logos={rowTwo} reverse label={p.logosLabel} />
+        </div>
+      </section>
+    </>
+  );
+}
