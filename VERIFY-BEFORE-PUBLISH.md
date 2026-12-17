@@ -21,7 +21,7 @@
 | Training sub-pages | Card texts are copied placeholders; only 05.01 is partly real; the "Time Management" card shows customer-service text | Titles for all; real "Key skills / Added value" only where Figma has them; "Course details to be supplied" notice elsewhere |
 | Training hub | 4th delivery item cut off | Completed minimally |
 | Study Programs | Psychology (undergraduate and postgraduate) and all 7 MBA cards have no detail frame | Cards link to the contact page with "Enquire Now" |
-| Programme lists | Subject names are English/German official names | Shown unchanged in the Arabic site as well |
+| Programme lists | Subject names are English/German official names | Arabic site shows my Arabic translation (`src/data/programmeNamesAr.ts`), with the official German name in brackets; needs a native review |
 | FAQ | Four placeholder rows ("WHAT ....ETC?") with lorem ipsum | Keeps the real questions and answers; Figma's layout and icons; the "more questions" box sends the typed question to the contact form (nothing is sent by email) |
 | FAQ icons | 3 round icons (cap, briefcase, language) | Same 3 plus one for general questions, with the category name shown below |
 | Contact | "Study Aboard Program" (typo) | Written "Study Abroad Program". Service is now a radio list (one choice, still required); button text "Confirm" |

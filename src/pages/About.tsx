@@ -14,9 +14,10 @@ export default function About() {
   const a = t.about;
   usePageTitle(a.heroTitle);
   const hasTabs = a.tabs.length > 0;
+  const photoHero = a.heroTitleB !== ""; // the Arabic design has its own hero, with the title on one line
   return (
     <>
-      {hasTabs ? <HeroPhoto /> : <HeroSplit />}
+      {photoHero ? <HeroPhoto /> : <HeroSplit />}
 
       {hasTabs && <ConsultancyTabs />}
 
@@ -128,9 +129,9 @@ function HeroSplit() {
   );
 }
 
-/** The three tabs under the English hero, followed by the "Consultancy Service" copy. */
+/** The three tabs under the hero, followed by the "Consultancy Service" copy. */
 function ConsultancyTabs() {
-  const { t } = useLang();
+  const { t, isRtl } = useLang();
   const a = t.about;
   const [active, setActive] = useState(a.tabs[0].key);
   const uid = useId();
@@ -142,7 +143,8 @@ function ConsultancyTabs() {
   };
   const onKey = (e: React.KeyboardEvent, i: number) => {
     const n = a.tabs.length;
-    const next = e.key === "ArrowRight" ? (i + 1) % n : e.key === "ArrowLeft" ? (i + n - 1) % n : -1;
+    const [forward, back] = isRtl ? ["ArrowLeft", "ArrowRight"] : ["ArrowRight", "ArrowLeft"]; // the next tab is on the left in Arabic
+    const next = e.key === forward ? (i + 1) % n : e.key === back ? (i + n - 1) % n : -1;
     if (next < 0) return;
     e.preventDefault();
     setActive(a.tabs[next].key);
