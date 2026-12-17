@@ -42,7 +42,7 @@ export const S = {
   genericDefault: {
     en: ["What services do you offer?", "How can I contact you?", "Which study programmes are available?", "Do you offer IELTS preparation?"],
     fr: ["Quels services proposez-vous ?", "Comment vous contacter ?", "Quels programmes d'études existent ?", "Proposez-vous des cours d'allemand ?"],
-    ar: ["ما هي خدماتكم؟", "كيف يمكنني التواصل معكم؟", "ما هي البرامج الدراسية المتاحة؟", "هل تقدمون دورات لغة ألمانية؟"],
+    ar: ["ما هي خدماتكم؟", "كيف يمكنني التواصل معكم؟", "ما هي البرامج الدراسية المتاحة؟", "هل تقدمون التحضير لاختبار IELTS؟"],
   } as Record<Lang, string[]>,
 };
 
@@ -50,14 +50,14 @@ export const SUGGESTIONS_BY_PAGE: Record<string, Record<Lang, string[]>> = {
   [R.studyAbroad]: { en: ["Which cities can I study in?", "Which programmes are available?", "How do I contact the team?"], fr: ["Dans quelles villes étudier ?", "Quels programmes existent ?", "Comment contacter l'équipe ?"], ar: ["في أي مدن يمكنني الدراسة؟", "ما هي البرامج المتاحة؟", "كيف أتواصل مع الفريق؟"] },
   [R.programmes]: { en: ["What undergraduate programmes are there?", "What postgraduate programmes are there?", "Is admission guaranteed?"], fr: ["Quels programmes de licence ?", "Quels programmes de master ?", "L'admission est-elle garantie ?"], ar: ["ما هي برامج البكالوريوس؟", "ما هي برامج الدراسات العليا؟", "هل القبول مضمون؟"] },
   [R.languages]: { en: ["Do you teach German?", "Do you prepare for IELTS?", "How do I register?"], fr: ["Enseignez-vous l'allemand ?", "Préparez-vous à l'IELTS ?", "Comment s'inscrire ?"], ar: ["هل تدرّسون الألمانية؟", "هل تحضّرون لاختبار IELTS؟", "كيف أسجّل؟"] },
-  [R.training]: { en: ["What training topics do you cover?", "Is training delivered on-site?", "How do I request a quote?"], fr: ["Quels thèmes de formation ?", "La formation peut-elle être sur site ?", "Comment demander un devis ?"], ar: ["ما هي موضوعات التدريب؟", "هل يمكن تقديم التدريب في موقعنا؟", "كيف أطلب عرضًا؟"] },
+  [R.training]: { en: ["What training topics do you cover?", "Is training delivered on-site?", "How do I request a quote?"], fr: ["Quels thèmes de formation ?", "La formation peut-elle être sur site ?", "Comment demander un devis ?"], ar: ["ما هي موضوعات التدريب؟", "هل يمكن تقديم التدريب في موقعنا؟", "كيف أطلب عرض سعر؟"] },
   [R.contact]: { en: ["What are your services?", "Which languages do you teach?", "Where are you based?"], fr: ["Quels sont vos services ?", "Quelles langues enseignez-vous ?", "Où êtes-vous situés ?"], ar: ["ما هي خدماتكم؟", "ما اللغات التي تدرّسونها؟", "أين يقع مقركم؟"] },
 };
 
 export function contactAnswer(lang: Lang): string {
   return [
     S.contactHead[lang],
-    `- ${S.phone[lang]}: ${contactInfo.phone} — [WhatsApp](${contactInfo.whatsapp})`,
+    `- ${S.phone[lang]}: ${contactInfo.phone} — [${lang === "ar" ? "واتساب" : "WhatsApp"}](${contactInfo.whatsapp})`,
     `- ${S.email[lang]}: ${contactInfo.email}`,
     `- ${S.address[lang]}: ${S.office[lang]} — [${S.maps[lang]}](${contactInfo.mapsUrl})`,
     `- [${S.form[lang]}](${R.contact})`,

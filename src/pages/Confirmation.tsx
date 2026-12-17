@@ -15,7 +15,7 @@ export default function Confirmation() {
   const state = (useLocation().state ?? {}) as State;
 
   const date = state.date
-    ? new Intl.DateTimeFormat(lang === "ar" ? "ar-QA" : "en-GB", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(state.date + "T00:00:00Z"))
+    ? new Intl.DateTimeFormat(lang === "ar" ? "ar-QA-u-nu-latn" : "en-GB", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(state.date + "T00:00:00Z"))
     : c.dateNone;
 
   return (
