@@ -114,7 +114,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <div ref={langRef} className="relative">
             <button type="button" aria-expanded={langOpen} aria-haspopup="true" aria-label={t.nav.language} onClick={() => setLangOpen((o) => !o)} className={pill}>
-              <Globe className="h-4 w-4" aria-hidden /> {lang === "en" ? "EN" : "AR"} <ChevronDown className="h-3.5 w-3.5" aria-hidden />
+              <Globe className="h-4 w-4" aria-hidden /> {lang === "en" ? "EN" : "ع"} <ChevronDown className="h-3.5 w-3.5" aria-hidden />
             </button>
             {langOpen && (
               <ul className="menu-in gold-frame absolute end-0 top-full z-50 mt-2 w-36 overflow-hidden rounded-xl bg-white py-1">
