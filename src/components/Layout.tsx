@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
 import { LangProvider, useLang, type Lang } from "../lib/i18n";
@@ -6,6 +6,9 @@ import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { startAutoReveal } from "../lib/autoReveal";
 import { useSeo } from "../lib/seo";
+
+// The assistant is loaded after the page itself, so it never slows the first paint.
+const ChatWidget = lazy(() => import("./chat/ChatWidget"));
 
 function Shell() {
   const { t, lang, isRtl } = useLang();
@@ -50,12 +53,13 @@ function Shell() {
         </div>
       </main>
       <Footer />
+      {import.meta.env.VITE_DISABLE_CHAT !== "true" && <Suspense fallback={null}><ChatWidget /></Suspense>}
       {showTop && (
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
           aria-label={t.nav.backToTop}
-          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] end-[max(1.25rem,env(safe-area-inset-right))] z-40 grid h-12 w-12 place-items-center rounded-full border border-gold-400 bg-navy-900 text-gold-400 shadow-lg hover:bg-brand-red hover:text-white"
+          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] end-[max(1.25rem,env(safe-area-inset-right))] ltr:bottom-[calc(max(1.25rem,env(safe-area-inset-bottom))+4.5rem)] z-40 grid h-12 w-12 place-items-center rounded-full border border-gold-400 bg-navy-900 text-gold-400 shadow-lg hover:bg-brand-red hover:text-white"
         >
           <ArrowUp className="h-5 w-5" />
         </button>

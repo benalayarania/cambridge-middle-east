@@ -3,7 +3,7 @@ import { Navigate, useParams } from "react-router-dom";
 import { GoldWave } from "../components/GoldWave";
 import { StudyAbroadTop } from "../components/StudyAbroadTop";
 import { CTA, Heading, PageHero, Section } from "../components/ui";
-import { areaKey, areasFor, findArea, mbaPrograms, ugPsychology, type ProgrammeArea, type ProgrammeItem } from "../data/programmes";
+import { areaImage, areaKey, areasFor, findArea, mbaPrograms, ugPsychology, type ProgrammeArea, type ProgrammeItem } from "../data/programmes";
 import { useLang } from "../lib/i18n";
 import { usePageTitle } from "../lib/usePageTitle";
 import { programmePath, R, type Level } from "../lib/routes";
@@ -38,7 +38,7 @@ function LevelCards({ level }: { level: Level }) {
         <ProgrammeCard
           key={a.slug}
           title={p.areas[areaKey(a.level, a.slug)].title}
-          image={a.image}
+          image={areaImage(a.level, a.slug)}
           to={programmePath(a.level, a.slug)}
           cta={p.page.explore}
         />
@@ -179,20 +179,21 @@ export function ProgrammeDetail({ level }: { level: Level }) {
   usePageTitle(title);
   if (!area || !title) return <Navigate to={`${t.lang === "ar" ? "/ar" : ""}/404`} replace />;
 
+  const heroImage = areaImage(level, slug);
   const half = Math.ceil(area.items.length / 2);
   const cols = [area.items.slice(0, half), area.items.slice(half)];
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy-900 text-center">
-        {area.image ? (
+        {heroImage ? (
           <>
-            <img src={area.image} alt="" loading="eager" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+            <img src={heroImage} alt="" loading="eager" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
             <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,18,47,.15),rgba(0,18,47,.35)_45%,rgba(0,27,74,.96)_85%)]" />
           </>
         ) : (
           <div className="pattern-bg absolute inset-0 -z-10" />
         )}
-        <div className={`container-cme flex items-end justify-center ${area.image ? "min-h-[17rem] pb-16 pt-28 md:min-h-[24rem] md:pb-24" : "pb-16 pt-14 md:pb-24 md:pt-20"}`}>
+        <div className={`container-cme flex items-end justify-center ${heroImage ? "min-h-[17rem] pb-16 pt-28 md:min-h-[24rem] md:pb-24" : "pb-16 pt-14 md:pb-24 md:pt-20"}`}>
           <h1 className="max-w-4xl text-balance font-display text-2xl font-bold uppercase leading-tight text-gold-300 sm:text-3xl md:text-4xl">{title}</h1>
         </div>
         <svg aria-hidden viewBox="0 0 1440 120" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-10 w-full md:h-20">

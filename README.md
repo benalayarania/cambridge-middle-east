@@ -1,9 +1,8 @@
-# Cambridge Middle East – website
-
-> **Portfolio build.** This is a front-end website I built for Cambridge Middle East (education consultancy, Doha) from a Figma design. This GitHub Pages copy is a portfolio demo, not the company's official site, and is marked `noindex`. The contact form needs a form endpoint to send anything, so on this demo it shows an error instead of sending.
+> **Portfolio build.** This is a front-end website I built for Cambridge Middle East (education consultancy, Doha) from a Figma design. This GitHub Pages copy is a portfolio demo, not the company's official site, and is marked `noindex`. The contact form needs a form endpoint to send anything, so on this demo it shows an error instead of sending. The AI chat assistant needs its Node.js server (`npm start`), which GitHub Pages cannot run, so the chat button is hidden on this copy.
 >
 > Live demo: https://benalayarania.github.io/cambridge-middle-east/
 
+# Cambridge Middle East – website
 
 React + Vite + TypeScript + Tailwind CSS v4 + React Router + Lucide.
 English at `/`, full Arabic (RTL) site at `/ar`.
@@ -14,8 +13,20 @@ English at `/`, full Arabic (RTL) site at `/ar`.
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # type-check + production build into dist/
-npm run preview    # serve the production build locally
+npm run preview    # serve the production build locally (static only – no assistant API; use `npm start` for that)
 ```
+
+## AI assistant (chat widget)
+
+Every page has a chat button (bottom-right). It answers questions about the services, programmes, courses, FAQ and contact details **using only this website's content** (EN / FR / AR, RTL for Arabic) and links to the pages it used. Out of the box it runs **without any API key** (it quotes the website); add a key in `.env` to let an AI model phrase the answers.
+
+```bash
+cp .env.example .env     # then edit .env yourself: AI_PROVIDER, key, model
+npm run dev              # site + assistant API together
+npm run test:ai          # 27 automated tests (no key needed)
+npm run build && npm start   # production server (site + API)
+```
+Full documentation – architecture, providers, deployment, security, limits: [`docs/AI-ASSISTANT.md`](docs/AI-ASSISTANT.md).
 
 ## What is in the site (33 routes × 2 languages = 66 pages)
 
@@ -81,8 +92,3 @@ The site keeps the Figma brand (navy / gold / red); the skill's rules were appli
 - `src/components/LocationCard.tsx`: the clickable address, which opens `siteConfig.mapsUrl` (`https://maps.app.goo.gl/nL3Kcp6zHGFBoGbv9`) in a new tab. The map drawing on the card is decorative, not a real map. For a real embedded map, add an iframe using Google Maps "Share → Embed a map".
 - **SEO:** page titles and descriptions are set per page. `canonical`, `hreflang` and `og:image` are emitted only when you set `VITE_SITE_URL` (e.g. `VITE_SITE_URL=https://your-domain.com npm run build`).
 - Hero photo: `src/assets/images/hero-graduate.webp`. Replace it with a transparent cut-out PNG/WebP for an even cleaner blend if you have one.
-
-
-## Deploying to GitHub Pages
-
-`.github/workflows/deploy.yml` builds with `VITE_BASE=/cambridge-middle-east/`, copies `index.html` to `404.html` so deep links such as `/ar/contact` work, and publishes `dist/`. The router reads the base path from Vite (`import.meta.env.BASE_URL`); locally it stays `/`.

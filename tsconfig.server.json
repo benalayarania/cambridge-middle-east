@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["node"], "noEmit": true, "allowImportingTsExtensions": true },
+  "include": ["server", "scripts", "src/content", "src/data/programmeAreas.ts", "src/lib/routes.ts", "src/lib/contactInfo.ts"]
+}
