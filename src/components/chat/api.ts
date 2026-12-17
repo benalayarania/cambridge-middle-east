@@ -8,8 +8,22 @@ export class ChatError extends Error {
 /** Where the assistant API lives. Same origin by default; set VITE_CHAT_API_URL when the API is hosted elsewhere. */
 const ENDPOINT = (import.meta.env.VITE_CHAT_API_URL as string | undefined)?.trim() || "/api/chat";
 
+/** Static hosting: answer in the browser instead of calling the API. */
+const LOCAL = import.meta.env.VITE_CHAT_LOCAL === "true";
+
 export async function ask(history: Msg[], lang: string, signal: AbortSignal): Promise<Msg> {
   const messages = history.filter((m) => !m.error).slice(-12).map((m) => ({ role: m.role, content: m.content }));
+  if (LOCAL) {
+    let reply: Awaited<ReturnType<typeof import("./local")["answerInBrowser"]>>;
+    try {
+      const { answerInBrowser } = await import("./local"); // loaded with the first question, so pages stay light
+      reply = await answerInBrowser(messages, lang);
+    } catch (e) {
+      throw new ChatError(e instanceof TypeError ? "network" : "generic");
+    }
+    if (signal.aborted) throw new DOMException("aborted", "AbortError");
+    return toMsg(reply);
+  }
   let res: Response;
   const timeout = new AbortController();
   const timer = setTimeout(() => timeout.abort(), 40000);
@@ -28,6 +42,10 @@ export async function ask(history: Msg[], lang: string, signal: AbortSignal): Pr
   let data: any;
   try { data = await res.json(); } catch { throw new ChatError("generic"); }
   if (typeof data?.answer !== "string") throw new ChatError("generic");
+  return toMsg(data);
+}
+
+function toMsg(data: any): Msg {
   return {
     id: crypto.randomUUID?.() ?? String(Date.now() + Math.random()),
     role: "assistant", content: data.answer, at: Date.now(),
