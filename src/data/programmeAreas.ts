@@ -9,7 +9,7 @@ export interface ProgrammeItem {
 export interface ProgrammeArea {
   level: Level;
   slug: string;
-  /** Subject names are published programme names (English / German) and are shown unchanged in both languages. */
+  /** Subject names are published programme names (English / German). Their Arabic names are in programmeNamesAr.ts. */
   items: ProgrammeItem[];
 }
 

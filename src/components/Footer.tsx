@@ -17,12 +17,12 @@ const Youtube = svg("M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8
 const MessageCircle = svg("M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.100 1.300 2.400 1.500.3.100.5.100.600-.1l.9-1.100c.2-.3.4-.2.7-.1l1.900.9c.3.1.5.2.6.3.1.2.1.7-.1 1.300z");
 
 export function Footer() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const f = t.footer;
   const socials = [
-    { href: c.whatsapp, label: "WhatsApp", Icon: MessageCircle },
-    { href: c.facebook, label: "Facebook", Icon: Facebook },
-    { href: c.youtube, label: "YouTube", Icon: Youtube },
+    { href: c.whatsapp, label: lang === "ar" ? "واتساب" : "WhatsApp", Icon: MessageCircle },
+    { href: c.facebook, label: lang === "ar" ? "فيسبوك" : "Facebook", Icon: Facebook },
+    { href: c.youtube, label: lang === "ar" ? "يوتيوب" : "YouTube", Icon: Youtube },
   ];
   const iconCls = "grid h-12 w-12 place-items-center text-white transition-all duration-300";
 
