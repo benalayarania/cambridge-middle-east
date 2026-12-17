@@ -8,6 +8,7 @@
 import { en } from "../src/content/en";
 import { ar } from "../src/content/ar";
 import { areasFor, mbaPrograms, programmeAreas, areaKey } from "../src/data/programmeAreas";
+import { programmeName } from "../src/data/programmeNamesAr";
 import { contactInfo as siteConfig } from "../src/lib/contactInfo";
 import { R, programmePath, trainingPath } from "../src/lib/routes";
 
@@ -48,17 +49,20 @@ function split(text: string): string[] {
     if (part.length <= MAX * 1.3) return [part];
     const pieces: string[] = [];
     let buf = "";
-    for (const seg of part.split("; ")) {
-      if ((buf + seg).length > MAX && buf) { pieces.push(buf.replace(/;\s*$/, "")); buf = ""; }
-      buf += seg + "; ";
+    const sep = part.includes("؛ ") ? "؛ " : "; ";
+    for (const seg of part.split(sep)) {
+      if ((buf + seg).length > MAX && buf) { pieces.push(buf.replace(/[;؛]\s*$/, "")); buf = ""; }
+      buf += seg + sep;
     }
-    if (buf.trim()) pieces.push(buf.replace(/;\s*$/, "").trim());
+    if (buf.trim()) pieces.push(buf.replace(/[;؛]\s*$/, "").trim());
     return pieces;
   });
 }
 
 function build(lang: KbLang, c: Content): Chunk[] {
   const chunks: Chunk[] = [];
+  const [semi, comma] = lang === "ar" ? ["؛ ", "، "] : ["; ", ", "]; // list punctuation of the language
+  const name = (n: string) => programmeName(n, lang);
   const titles: Record<string, string> = {
     [R.home]: c.nav.home,
     [R.about]: c.nav.about,
@@ -89,7 +93,7 @@ function build(lang: KbLang, c: Content): Chunk[] {
     }
   };
   const bullets = (page: string, heading: string, items: string[] | undefined, kind: Chunk["kind"] = "page", pageTitle?: string) =>
-    items?.length && add(page, heading, items.join("; "), kind, pageTitle);
+    items?.length && add(page, heading, items.join(semi), kind, pageTitle);
 
   // ---------------- Company, home
   add(R.home, c.siteName, `${c.legalName}. ${c.home.text}`);
@@ -106,17 +110,17 @@ function build(lang: KbLang, c: Content): Chunk[] {
   c.about.cards.forEach((x) => add(R.about, x.title, x.text));
   c.about.values.forEach((x) => add(R.about, `${c.about.valuesTitle}: ${x.title}`, x.text));
   bullets(R.about, c.about.advantagesTitle, c.about.advantages as unknown as string[]);
-  bullets(R.about, "Areas of work", c.about.tabs.map((t) => t.label));
+  bullets(R.about, lang === "ar" ? "مجالات العمل" : "Areas of work", c.about.tabs.map((t) => t.label));
 
   // ---------------- Services
   add(R.services, c.services.heroTitle, c.services.intro);
   c.services.cards.forEach((x) => {
-    add(R.services, x.title, `${x.text} ${x.points.join("; ")}`);
+    add(R.services, x.title, `${x.text} ${x.points.join(semi)}`);
   });
 
   // ---------------- Study abroad
   const s = c.studyAbroad;
-  add(R.studyAbroad, s.heroTitle, `${s.heroText} ${s.intro} ${s.introBold} ${s.stages.join("; ")}.`);
+  add(R.studyAbroad, s.heroTitle, `${s.heroText} ${s.intro} ${s.introBold} ${s.stages.join(semi)}.`);
   add(R.studyAbroad, s.heroTitle, s.notice);
   add(R.studyAbroad, `${s.destTitleA} ${s.destTitleRed} ${s.destTitleB}`, s.destIntro);
   add(R.studyAbroad, `${s.chooseTitleA} ${s.chooseTitleRed}`, s.chooseText);
@@ -131,14 +135,14 @@ function build(lang: KbLang, c: Content): Chunk[] {
   add(R.programmes, `${g.degreesTitleA} ${g.degreesTitleRed}`, g.degreesText);
   add(R.programmes, g.foundationTitleRed + " " + g.foundationTitleB, g.foundationText);
   add(R.programmes, `${g.guaranteeTitleRed} ${g.guaranteeTitleB}`, g.guarantee.join(" "));
-  bullets(R.programmes, g.mbaTitle, mbaPrograms, "programme");
-  add(R.programmes, c.programmes.levels.undergraduate.title, `${areasFor("undergraduate").map((a) => c.programmes.areas[areaKey(a.level, a.slug)].title).join("; ")}; ${c.programmes.psychology}`, "programme");
-  add(R.programmes, c.programmes.levels.postgraduate.title, `${areasFor("postgraduate").map((a) => c.programmes.areas[areaKey(a.level, a.slug)].title).join("; ")}; ${c.programmes.psychology}`, "programme");
+  bullets(R.programmes, g.mbaTitle, mbaPrograms.map(name), "programme");
+  add(R.programmes, c.programmes.levels.undergraduate.title, `${areasFor("undergraduate").map((a) => c.programmes.areas[areaKey(a.level, a.slug)].title).join(semi)}${semi}${c.programmes.psychology}`, "programme");
+  add(R.programmes, c.programmes.levels.postgraduate.title, `${areasFor("postgraduate").map((a) => c.programmes.areas[areaKey(a.level, a.slug)].title).join(semi)}${semi}${c.programmes.psychology}`, "programme");
   for (const a of programmeAreas) {
     const title = c.programmes.areas[areaKey(a.level, a.slug)].title;
     const page = programmePath(a.level, a.slug);
     const level = c.programmes.levels[a.level].title;
-    const list = a.items.map((it) => (it.sub ? `${it.label} (${it.sub.join(", ")})` : it.label)).join("; ");
+    const list = a.items.map((it) => (it.sub ? `${name(it.label)} (${it.sub.map(name).join(comma)})` : name(it.label))).join(semi);
     add(page, `${level} – ${title}`, list, "programme", title);
   }
 
@@ -190,13 +194,13 @@ function build(lang: KbLang, c: Content): Chunk[] {
   // ---------------- Contact (from siteConfig, never invented)
   const contactBits = [
     siteConfig.phone && `${c.contact.phoneLabel} ${siteConfig.phone}`,
-    siteConfig.whatsapp && `WhatsApp: ${siteConfig.whatsapp}`,
+    siteConfig.whatsapp && `${lang === "ar" ? "واتساب" : "WhatsApp"}: ${siteConfig.whatsapp}`,
     siteConfig.email && `${c.contact.emailLabel} ${siteConfig.email}`,
     `${c.footer.address}`,
-    siteConfig.mapsUrl && `Google Maps: ${siteConfig.mapsUrl}`,
+    siteConfig.mapsUrl && `${lang === "ar" ? "خرائط جوجل" : "Google Maps"}: ${siteConfig.mapsUrl}`,
   ].filter(Boolean) as string[];
   add(R.contact, c.footer.contactTitle, `${c.legalName}. ${contactBits.join(". ")}. ${c.contact.infoText}`, "contact");
-  add(R.contact, c.contact.sendA + " " + c.contact.sendRed, `${c.contact.heroText} ${c.contact.sendText} ${Object.values(c.contact.form.services).join("; ")}.`, "contact");
+  add(R.contact, c.contact.sendA + " " + c.contact.sendRed, `${c.contact.heroText} ${c.contact.sendText} ${Object.values(c.contact.form.services).join(semi)}.`, "contact");
   return chunks;
 }
 

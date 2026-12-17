@@ -273,7 +273,7 @@ export default function ChatWidget() {
                     </div>
                     {m.error && i === lastIdx && (
                       <div className="mt-1 text-xs">
-                        <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-red underline">WhatsApp</a>
+                        <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-red underline">{T.whatsapp}</a>
                         <span className="mx-1.5 text-navy-800/50">·</span>
                         <Link to={siteLang === "ar" ? "/ar/contact" : "/contact"} className="font-semibold text-brand-red underline">{T.contactUs}</Link>
                       </div>

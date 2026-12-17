@@ -4,6 +4,7 @@ import { GoldWave } from "../components/GoldWave";
 import { StudyAbroadTop } from "../components/StudyAbroadTop";
 import { CTA, Heading, PageHero, Section } from "../components/ui";
 import { areaImage, areaKey, areasFor, findArea, mbaPrograms, ugPsychology, type ProgrammeArea, type ProgrammeItem } from "../data/programmes";
+import { programmeName } from "../data/programmeNamesAr";
 import { useLang } from "../lib/i18n";
 import { usePageTitle } from "../lib/usePageTitle";
 import { programmePath, R, type Level } from "../lib/routes";
@@ -105,7 +106,7 @@ export function ProgrammesHub() {
         <h2 className="text-balance text-center text-2xl font-extrabold uppercase text-gold-300 md:text-4xl">{g.mbaTitle}</h2>
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {mbaPrograms.map((m) => (
-            <ProgrammeCard key={m} title={m} to={R.contact} cta={t.buttons.enquire} />
+            <ProgrammeCard key={m} title={programmeName(m, t.lang)} to={R.contact} cta={t.buttons.enquire} />
           ))}
         </ul>
       </Section>
@@ -144,12 +145,14 @@ export function ProgrammeLevel({ level }: { level: Level }) {
 }
 
 function SubjectCard({ item, label }: { item: ProgrammeItem; label: string }) {
+  const { t } = useLang();
+  const name = programmeName(item.label, t.lang);
   const head = (
     <>
       <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-brand-red text-brand-red">
         <Check className="h-3.5 w-3.5" aria-hidden />
       </span>
-      <span className="flex-1 text-sm font-bold leading-snug text-navy-900">{item.label}</span>
+      <span className="flex-1 text-sm font-bold leading-snug text-navy-900">{name}</span>
     </>
   );
   const frame = "rounded-xl border border-gold-500/70 bg-white shadow-[0_2px_6px_rgba(168,134,63,.25)]";
@@ -157,12 +160,12 @@ function SubjectCard({ item, label }: { item: ProgrammeItem; label: string }) {
   return (
     <li className={`${frame} group`}>
       <details open className="group/d">
-        <summary aria-label={`${item.label} – ${label}`} className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+        <summary aria-label={`${name} – ${label}`} className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
           {head}
           <ChevronDown className="h-4 w-4 shrink-0 text-gold-600 transition-transform group-open/d:rotate-180" aria-hidden />
         </summary>
         <ul className="list-disc space-y-1 pb-3 ps-14 pe-4 text-sm text-navy-900/90 marker:text-navy-900">
-          {item.sub.map((x) => <li key={x}>{x}</li>)}
+          {item.sub.map((x) => <li key={x}>{programmeName(x, t.lang)}</li>)}
         </ul>
       </details>
     </li>
