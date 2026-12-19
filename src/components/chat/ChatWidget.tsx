@@ -8,7 +8,14 @@ import { chatText, type ChatLang } from "./strings";
 import { Markdown } from "./Markdown";
 
 const STORE = "cme-chat-v1";
+// site language the stored conversation belongs to: switching EN <-> AR starts a fresh chat
+const LANG_STORE = "cme-chat-lang";
 const MAX = 1000;
+
+function storedLang(): string | null {
+  try { return sessionStorage.getItem(LANG_STORE); } catch { return null; }
+}
+function saveLang(l: string) { try { sessionStorage.setItem(LANG_STORE, l); } catch { /* storage unavailable */ } }
 const uid = () => crypto.randomUUID?.() ?? String(Date.now() + Math.random());
 
 function load(): Msg[] {
@@ -50,7 +57,11 @@ export default function ChatWidget() {
   const { lang: siteLang } = useLang();
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
-  const [msgs, setMsgs] = useState<Msg[]>(() => load());
+  // a conversation saved under the other site language is not restored
+  const [msgs, setMsgs] = useState<Msg[]>(() => {
+    const prev = storedLang();
+    return prev && prev !== siteLang ? [] : load();
+  });
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
@@ -63,13 +74,26 @@ export default function ChatWidget() {
   const winRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
 
-  const last = [...msgs].reverse().find((m) => m.lang);
-  const chrome: ChatLang = (last?.lang as ChatLang) ?? (siteLang as ChatLang);
+  // the assistant always speaks the site language, so the window labels follow it too
+  const chrome: ChatLang = siteLang === "ar" ? "ar" : "en";
   const T = chatText[chrome];
   const rtl = chrome === "ar";
-  const locale = chrome === "ar" ? "ar" : chrome === "fr" ? "fr-FR" : "en-GB";
+  const locale = chrome === "ar" ? "ar" : "en-GB";
 
   useEffect(() => save(msgs), [msgs]);
+
+  // switching the site language (EN <-> AR) clears the chat automatically
+  const langRef = useRef(siteLang);
+  useEffect(() => {
+    saveLang(siteLang);
+    if (langRef.current === siteLang) return;
+    langRef.current = siteLang;
+    abortRef.current?.abort();
+    setBusy(false);
+    setMsgs([]);
+    setInput("");
+    setNote("");
+  }, [siteLang]);
 
   // open / close with a short animation (mount first, then flip the state on the next frame)
   const show = useCallback(() => {
@@ -124,9 +148,10 @@ export default function ChatWidget() {
     abortRef.current = ctl;
     try {
       const reply = await ask(next, siteLang, ctl.signal);
+      if (ctl.signal.aborted) return; // chat was cleared (or the language switched) while waiting
       setMsgs((m) => [...m, reply]);
     } catch (e) {
-      if ((e as Error).name === "AbortError") return;
+      if ((e as Error).name === "AbortError" || ctl.signal.aborted) return;
       const kind = e instanceof ChatError ? e.kind : "generic";
       const text = kind === "network" ? T.errNetwork : kind === "rate" ? T.errRate : kind === "long" ? T.errLong : T.errGeneric;
       setMsgs((m) => [...m, { id: uid(), role: "assistant", content: text, at: Date.now(), error: true }]);
