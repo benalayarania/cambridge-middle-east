@@ -258,6 +258,57 @@ test("HTTP: API keys never appear in responses, even when a provider fails", asy
   });
 });
 
+// ---------------------------------------------------------------- replies always use the site language
+test("English site: Arabic question → English reply with English page links", async () => {
+  const r = await ask("هل تقدمون دورات لغة ألمانية؟", [], null, "en");
+  assert.equal(r.lang, "en");
+  assert.doesNotMatch(r.answer, /[\u0600-\u06FF]/, r.answer);
+  assert.match(r.answer, /German/);
+  assert.ok(paths(r).length > 0 && paths(r).every((p) => !p.startsWith("/ar")), paths(r).join());
+});
+
+test("English site: French question → English reply", async () => {
+  const r = await ask("Quels cours d'allemand proposez-vous ?", [], null, "en");
+  assert.equal(r.lang, "en");
+  assert.match(r.answer, /German/);
+  assert.doesNotMatch(r.answer, /Voici ce que dit le site/);
+});
+
+test("Arabic site: English question → Arabic reply with Arabic page links", async () => {
+  const r = await ask("Do you offer German language courses?", [], null, "ar");
+  assert.equal(r.lang, "ar");
+  assert.match(r.answer, /الألمانية/);
+  assert.ok(paths(r).length > 0 && paths(r).every((p) => p === "/ar" || p.startsWith("/ar/")), paths(r).join());
+});
+
+test("Arabic site: English contact question and greeting → Arabic", async () => {
+  const c = await ask("What is your phone number?", [], null, "ar");
+  assert.equal(c.lang, "ar");
+  assert.match(c.answer, /\+974 7750 0232/);
+  const g = await ask("hello", [], null, "ar");
+  assert.equal(g.lang, "ar");
+  assert.match(g.answer, /[\u0600-\u06FF]/);
+});
+
+test("model prompt pins the reply to the site language", async () => {
+  let system = "";
+  const spy: LlmProvider = { name: "spy", generate: async (req) => { system = req.system; return "Ok."; } };
+  await ask("Quels cours d'allemand proposez-vous ?", [], spy, "en");
+  assert.match(system, /Always reply in English/);
+});
+
+test("every English passage has its Arabic twin (same source item)", () => {
+  const kb = getKnowledge();
+  const arSrc = new Set(kb.filter((c) => c.lang === "ar").map((c) => c.src));
+  const enSrc = new Set(kb.filter((c) => c.lang === "en").map((c) => c.src));
+  const missing = [...enSrc].filter((s) => !arSrc.has(s));
+  assert.deepEqual(missing, [], `English items without Arabic: ${missing.join()}`);
+  for (const s of enSrc) {
+    const page = (l: string) => kb.find((c) => c.lang === l && c.src === s)?.page;
+    assert.equal(page("en"), page("ar"), `item ${s} is on different pages`);
+  }
+});
+
 test("follow-up context is ignored when the visitor switches language", async () => {
   const history: ChatMessage[] = [{ role: "user", content: "What services do you offer?" }, { role: "assistant", content: "…" }];
   const r = await ask("ما هي خدماتكم؟", history);

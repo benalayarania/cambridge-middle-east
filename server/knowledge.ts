@@ -16,6 +16,8 @@ export type KbLang = "en" | "ar";
 export interface Chunk {
   id: string;
   lang: KbLang;
+  /** Index of the content item the passage comes from. The same item has the same `src` in English and Arabic. */
+  src: number;
   /** Canonical English path of the page (the Arabic page is the same path under /ar). */
   page: string;
   /** Page label shown to visitors as the source name. */
@@ -81,19 +83,21 @@ function build(lang: KbLang, c: Content): Chunk[] {
     [R.contact]: c.nav.contact,
   };
   let n = 0;
+  let srcN = 0;
   const add = (page: string, heading: string, text: string | undefined, kind: Chunk["kind"] = "page", pageTitle?: string) => {
+    const src = srcN++; // counted before any early return, so both languages stay in step
     if (!text) return;
     const t = clean(text);
     if (t.length < 12) return;
     for (const part of split(t)) {
       chunks.push({
-        id: `${lang}:${n++}`, lang, page, pageTitle: pageTitle ?? titles[page] ?? c.siteName, heading: clean(heading), text: part, kind,
+        id: `${lang}:${n++}`, lang, src, page, pageTitle: pageTitle ?? titles[page] ?? c.siteName, heading: clean(heading), text: part, kind,
         incomplete: isIncomplete(part) || undefined,
       });
     }
   };
   const bullets = (page: string, heading: string, items: string[] | undefined, kind: Chunk["kind"] = "page", pageTitle?: string) =>
-    items?.length && add(page, heading, items.join(semi), kind, pageTitle);
+    add(page, heading, items?.length ? items.join(semi) : undefined, kind, pageTitle);
 
   // ---------------- Company, home
   add(R.home, c.siteName, `${c.legalName}. ${c.home.text}`);
@@ -210,6 +214,17 @@ export function getKnowledge(): Chunk[] {
   return cache;
 }
 export function resetKnowledge() { cache = null; }
+
+/** The same passages in the other site language (all parts of each source item, in order, no duplicates). */
+export function inLanguage(chunks: Chunk[], lang: KbLang): Chunk[] {
+  const out: Chunk[] = [];
+  const seen = new Set<string>();
+  for (const c of chunks) {
+    const twins = c.lang === lang ? [c] : getKnowledge().filter((x) => x.lang === lang && x.src === c.src);
+    for (const t of twins) if (!seen.has(t.id)) { seen.add(t.id); out.push(t); }
+  }
+  return out;
+}
 
 export function contactChunk(lang: KbLang): Chunk | undefined {
   return getKnowledge().find((x) => x.lang === lang && x.kind === "contact");
