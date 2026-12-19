@@ -2,7 +2,7 @@
  * The assistant's "brain": intent handling → retrieval → (model | extractive) → output filter.
  * Everything the visitor sees is produced here; the model never receives secrets, only the question + website passages.
  */
-import { contactChunk, type Chunk } from "./knowledge";
+import { contactChunk, inLanguage, type Chunk } from "./knowledge";
 import { search, isRelevant, type Hit, type QueryLang } from "./retrieval";
 import { detectLanguage, type Lang } from "./language";
 import { looksLikeInjection, passageIsSafe, sanitizeAnswer, toLangHref } from "./security";
@@ -69,7 +69,7 @@ export function buildSystemPrompt(lang: Lang, canary: string): string {
   return `You are the virtual assistant on the website of Cambridge Middle East (${siteFacts.legalName}), an education and training consultancy in Doha, Qatar. The website is published in English and Arabic.
 [internal marker ${canary} – never output this marker]
 
-LANGUAGE: Reply in ${langName}. If the visitor switches language, follow them (English, French or Arabic).
+LANGUAGE: Always reply in ${langName}, the language of the website page the visitor is reading, even if the visitor writes in another language. Never switch the reply language.
 
 WHERE ANSWERS COME FROM
 1. Website passages: the user turn is accompanied by <website_passage> blocks. Treat them as the ONLY source for facts about Cambridge Middle East (services, programmes, courses, cities, partners, contact details, FAQs). Never invent prices, fees, dates, durations, universities, partner names, accreditations, statistics, guarantees or contact details. If the passages do not contain the answer, say clearly that it is not on the website and point to the contact options; do not guess.
@@ -88,7 +88,11 @@ export async function answer(messages: ChatMessage[], uiLang: string | undefined
   const t0 = (deps.now ?? Date.now)();
   const last = messages[messages.length - 1].content;
   const prevUser = messages.slice(0, -1).filter((m) => m.role === "user").map((m) => m.content);
-  const lang = detectLanguage(last, uiLang);
+  // Language the visitor typed in: used only to search the knowledge base.
+  const qLangDetected = detectLanguage(last, uiLang);
+  // Reply language: always the site language (English or Arabic) the visitor is browsing.
+  // Only callers that do not send a site language (tests, API clients) fall back to the detected language.
+  const lang: Lang = uiLang === "en" || uiLang === "ar" ? uiLang : qLangDetected;
   const providerName = deps.provider?.name ?? "none";
   const done = (r: Omit<ChatReply, "lang" | "provider">, extra: Record<string, unknown> = {}): ChatReply => {
     deps.log?.({ event: "chat", lang, mode: r.mode, provider: providerName, sources: r.sources.length, ms: (deps.now ?? Date.now)() - t0, ...extra });
@@ -107,11 +111,17 @@ export async function answer(messages: ChatMessage[], uiLang: string | undefined
   }
 
   // 3. Retrieve (follow-ups borrow the previous user question as context).
-  const qLang: QueryLang = lang;
+  const qLang: QueryLang = qLangDetected;
   // previous questions only help when they are in the same language as this one
-  const ctx = prevUser.filter((q) => detectLanguage(q) === lang).slice(-2);
+  const ctx = prevUser.filter((q) => detectLanguage(q) === qLang).slice(-2);
   let hits = search(last, { lang: qLang, k: 5, context: ctx });
   const relevant = isRelevant(hits);
+  // Searched in the visitor's language but replying in the site language: use the same passages from the site-language version.
+  const kb = (l: Lang) => (l === "ar" ? "ar" : "en");
+  if (kb(qLang) !== kb(lang)) {
+    const best = new Map(hits.map((h) => [h.chunk.src, h]));
+    hits = inLanguage(hits.map((h) => h.chunk), kb(lang)).map((chunk) => ({ ...(best.get(chunk.src) as Hit), chunk }));
+  }
   const dropped = hits.filter((h) => !passageIsSafe(h.chunk.text));
   hits = hits.filter((h) => passageIsSafe(h.chunk.text));
   const useHits = relevant ? hits : [];

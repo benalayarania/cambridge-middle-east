@@ -1,6 +1,6 @@
 # CME website assistant – architecture, setup, deployment
 
-A chat assistant on every page (floating button, bottom-right). It answers **from the website's own content**, in English, French or Arabic, links to the pages it used, and never invents company facts.
+A chat assistant on every page (floating button, bottom-right). It answers **from the website's own content**, always **in the language of the site the visitor is browsing** (English on the English site, Arabic on /ar), whatever language the question is typed in. It links to the pages it used and never invents company facts. Switching the site language clears the conversation.
 
 ## 1. How it works
 
@@ -22,7 +22,7 @@ A chat assistant on every page (floating button, bottom-right). It answers **fro
 
 **Knowledge base (RAG).** `server/knowledge.ts` builds ~310 passages (EN + AR) **directly from the same files that render the site**: `src/content/en.ts`, `ar.ts`, `src/data/programmeAreas.ts`, `src/lib/contactInfo.ts`. Each passage keeps its page, so answers carry source links. There is nothing to re-crawl or re-index: edit the site text → the assistant knows it (dev server reloads it; production: restart `npm start` after `npm run build`). `npm run kb:export` writes `server/knowledge.snapshot.json` so you can read exactly what the assistant knows.
 
-**Retrieval.** BM25 with: Arabic normalisation/stemming, light English stemming, a French→English glossary (the site has no French pages, so French questions are matched against the English text and answered in French), typo tolerance (edit distance against the site's vocabulary), and a relevance gate ("is the best passage really about the question?") that decides *website answer* vs *not on the website*.
+**Retrieval.** BM25 with: Arabic normalisation/stemming, light English stemming, a French→English glossary (the site has no French pages, so French questions are matched against the English text; a question typed in one language is searched in that language and answered from the same passages in the site language), typo tolerance (edit distance against the site's vocabulary), and a relevance gate ("is the best passage really about the question?") that decides *website answer* vs *not on the website*.
 *Why not embeddings + a vector DB?* For ~300 short passages BM25 is fast, free, deterministic and testable offline; an embeddings API would add cost, a key and a failure mode. `search()` in `retrieval.ts` is the only function to replace if the site grows to thousands of passages (e.g. pgvector or Chroma).
 
 **Modes** (shown in the JSON as `mode`):
@@ -92,6 +92,6 @@ Browser checks of the widget (36 checks: open/close, Esc + focus, typing indicat
 ## 7. Known limits
 
 * Without a model (`AI_PROVIDER=none`) answers are quoted passages, not conversational prose, and general-knowledge questions get “not on the website”.
-* French works through a glossary of ~200 domain words; unusual French vocabulary may miss. The website itself has no French pages, so French answers cite English/Arabic pages.
+* French works through a glossary of ~200 domain words; unusual French vocabulary may miss. The website itself has no French pages, so French questions are answered in the site language (English or Arabic).
 * The knowledge base is only as complete as the website text. Passages that end in “…” in the design (e.g. some city descriptions) are shown as they are on the site, and the assistant is told not to guess the rest.
 * Placeholder text that exists on the site (see `VERIFY-BEFORE-PUBLISH.md`) will be repeated by the assistant until the site text is replaced.

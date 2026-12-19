@@ -29,3 +29,4 @@
 | Partners | Logo strip runs past the frame edge | Two slow-moving logo rows (still when "reduce motion" is on); only the 9 logos visible in Figma. Freshman Program logo (#64) is not shown in Figma, so it is not used |
 | All Arabic text | Arabic frames for Services overlays, Partners, FAQ and Contact not read yet | My own Arabic translation of the English Figma text; needs a native review |
 | Phone | Figma frames show +974 7750 0212 | Site uses the confirmed +974 7750 0232 everywhere |
+| Arabic Contact labels | Arabic Contact frame (497:1706) | Email, service question and 'language courses' labels copy the Arabic Figma wording; phone keeps standard Arabic 'رقم الهاتف' (Figma: 'رقم التليفون') |

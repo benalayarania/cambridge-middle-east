@@ -112,7 +112,7 @@ export const ar: Content = {
         key: "languages",
         title: "دورات اللغتين الإنجليزية والألمانية",
         text: "طوّر مهاراتك اللغوية للجامعة والاختبارات وبيئة العمل.",
-        cta: "عرض دورات اللغات",
+        cta: "عرض دورات اللغة",
       },
       {
         key: "training",
@@ -625,7 +625,7 @@ export const ar: Content = {
         ],
       },
       {
-        name: "دورات اللغات",
+        name: "دورات اللغة",
         items: [
           { q: "ما اللغات التي يمكنني دراستها؟", a: "نقدم دورات في اللغتين الإنجليزية والألمانية." },
           {
@@ -674,12 +674,12 @@ export const ar: Content = {
       fullName: "الاسم الكامل",
       fullNamePlaceholder: "أدخل الاسم الكامل",
       phone: "رقم الهاتف",
-      email: "البريد الإلكتروني",
-      service: "مجال الاهتمام",
+      email: "عنوان البريد الإلكتروني",
+      service: "كيف يمكننا مساعدتك؟",
       servicePlaceholder: "اختر خدمة",
       services: {
         training: "برنامج تدريبي",
-        languages: "دورات اللغات",
+        languages: "دورات اللغة",
         studyAbroad: "برنامج الدراسة في الخارج",
         other: "أخرى",
       },

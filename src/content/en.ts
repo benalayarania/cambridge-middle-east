@@ -679,7 +679,7 @@ export const en = {
       fullNamePlaceholder: "Enter Full Name",
       phone: "Phone Number",
       email: "Email address",
-      service: "Area of Interest",
+      service: "How can we help you?",
       servicePlaceholder: "Select a service",
       services: {
         training: "Training Program",
