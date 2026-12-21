@@ -30,6 +30,8 @@ import bannerGlobe from "../assets/images/banner-globe.webp";
 import langConversational from "../assets/images/lang/conversational.webp";
 import langIeltsAcademic from "../assets/images/lang/ielts-academic.webp";
 import langCelta from "../assets/images/lang/celta.webp";
+import langBannerEn from "../assets/images/lang/banner-english.webp";
+import langBannerDe from "../assets/images/lang/banner-german.webp";
 import logoIelts from "../assets/images/lang/logo-ielts.webp";
 import logoDuolingo from "../assets/images/lang/logo-duolingo.webp";
 import trainCardBusiness from "../assets/images/training/card-business.webp";
@@ -60,22 +62,24 @@ export const serviceImage: Record<string, string> = {
 /** Intrinsic size and a small variant per photo, so the browser reserves space (no layout shift) and phones download the light file. */
 const meta = new Map<string, { size: [number, number]; small?: [string, number] }>([
   [skyline, { size: [805, 381], small: [skyline640, 640] }],
-  [berlin, { size: [1100, 602], small: [berlin640, 640] }],
-  [celebration, { size: [1280, 731], small: [celebration640, 640] }],
-  [cologne, { size: [1030, 573], small: [cologne640, 640] }],
+  [berlin, { size: [767, 575], small: [berlin640, 640] }],
+  [celebration, { size: [1600, 914], small: [celebration640, 640] }],
+  [cologne, { size: [990, 554], small: [cologne640, 640] }],
   [plane, { size: [420, 237] }],
   [portrait, { size: [1280, 731], small: [portrait640, 640] }],
-  [gradRed, { size: [1280, 853], small: [gradRed640, 640] }],
+  [gradRed, { size: [1600, 1066], small: [gradRed640, 640] }],
   [langConversational, { size: [856, 546] }],
   [langIeltsAcademic, { size: [858, 572] }],
   [langCelta, { size: [858, 568] }],
-  [trainCardBusiness, { size: [760, 503] }],
+  [langBannerEn, { size: [1280, 480] }],
+  [langBannerDe, { size: [1280, 480] }],
+  [trainCardBusiness, { size: [1158, 767] }],
   [trainHubOffice, { size: [686, 457] }],
-  [trainHubBusiness, { size: [760, 506] }],
+  [trainHubBusiness, { size: [1157, 771] }],
   [trainHubHr, { size: [343, 229] }],
   [trainHubLeadership, { size: [306, 204] }],
-  [trainHubProject, { size: [760, 507] }],
-  [nrw, { size: [1030, 573], small: [nrw640, 640] }],
+  [trainHubProject, { size: [1158, 772] }],
+  [nrw, { size: [1400, 882], small: [nrw640, 640] }],
   [aboutStudents, { size: [1258, 800] }],
   [aboutConsultant, { size: [679, 452] }],
   [heroGraduate, { size: [1600, 1066], small: [heroGraduate900, 900] }],
@@ -107,7 +111,7 @@ export const cityImages: Record<string, string> = {
 };
 export const banner = { graduates: bannerGraduates, globe: bannerGlobe };
 
-export const lang = { conversational: langConversational, ieltsAcademic: langIeltsAcademic, celta: langCelta, logoIelts, logoDuolingo };
+export const lang = { conversational: langConversational, ieltsAcademic: langIeltsAcademic, celta: langCelta, bannerEn: langBannerEn, bannerDe: langBannerDe, logoIelts, logoDuolingo };
 
 /** Photos for the training pages (Figma originals). Card photos repeat in the same order on every training sub-page, as in the design. */
 export const trainingCards = [trainCardBusiness, trainCardTablet, trainCardHands, trainCardColleagues, trainCardMan, trainCardCafe];
