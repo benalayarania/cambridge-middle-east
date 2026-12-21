@@ -76,7 +76,7 @@ Source: the client's Word files "Contact us", "Frequently Asked Questions", "Stu
 Full list with explanations: `docs/Cambridge-Middle-East-Website-Deployment-and-Handover-Guide.pdf`, Part 2.
 1. ~~Phone~~ SETTLED BY DOCUMENT: +974 7750 0252 ("Contact us").
 2. ~~Guarantee wording~~ SETTLED BY DOCUMENT: home cards now say "Guaranteed direct admission to a public university through our preparation pathway" ("Study abroad consultancy").
-3. Facebook (profile.php?id=) and LinkedIn (/in/) links look like personal profiles, not company pages.
+3. Facebook (profile.php?id=) link looks like a personal profile, not a company page. LinkedIn now points to the company page (linkedin.com/company/cambridge-middle-east).
 4. Partner and accreditation logos: confirm each relationship and permission to display the logo.
 5. "Draft content – to be confirmed" notes and "University list to be confirmed": supply lists or approve removal.
 6. Footer Terms / Privacy / Disclaimer are words without pages: supply texts or approve removal.
