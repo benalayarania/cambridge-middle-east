@@ -21,9 +21,9 @@ export default function Destinations() {
             </h1>
             <p data-seo-description className="sr-only">{d.intro}</p>
           </div>
-          <div className="pointer-events-none absolute -top-4 end-0 hidden w-[24%] md:block" aria-hidden>
+          <div className="pointer-events-none absolute top-2 end-0 hidden w-[14%] md:block" aria-hidden>
             <img src={img.plane} {...wh(img.plane)} sizes="25vw" alt="" className="w-full -rotate-3 rtl:-scale-x-100" />
-            <svg viewBox="0 0 200 90" className="absolute -bottom-10 -start-24 w-44 text-navy-900/70 rtl:scale-x-[-1]" fill="none"><path d="M200 8 C150 10 120 60 80 62 C40 64 40 20 70 26 C100 32 70 80 10 76" stroke="currentColor" strokeWidth="2" strokeDasharray="2 6" strokeLinecap="round" /></svg>
+            <svg viewBox="0 0 200 90" className="absolute -bottom-6 -start-28 w-36 text-navy-900/70 rtl:scale-x-[-1]" fill="none"><path d="M200 8 C150 10 120 60 80 62 C40 64 40 20 70 26 C100 32 70 80 10 76" stroke="currentColor" strokeWidth="2" strokeDasharray="2 6" strokeLinecap="round" /></svg>
           </div>
         </div>
         <div className="mt-6 md:mt-4">

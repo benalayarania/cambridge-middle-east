@@ -1,22 +1,11 @@
-import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { useContext, useMemo, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { en, type Content } from "../content/en";
 import { ar } from "../content/ar";
+import { LangContext, type Ctx, type Lang } from "./langContext";
 
-export type Lang = "en" | "ar";
+export type { Lang };
 const dictionaries: Record<Lang, Content> = { en, ar };
-
-interface Ctx {
-  lang: Lang;
-  t: Content;
-  isRtl: boolean;
-  /** Prefix an English path with /ar when the Arabic site is active. */
-  path: (p: string) => string;
-  /** Same page in another language. */
-  switchPath: (to: Lang) => string;
-}
-
-const LangContext = createContext<Ctx | null>(null);
 
 export const stripLang = (pathname: string) => {
   const stripped = pathname.replace(/^\/ar(?=\/|$)/, "");

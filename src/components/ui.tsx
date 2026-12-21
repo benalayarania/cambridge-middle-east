@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Ambient } from "./Ambient";
 import { wh, banner, cityImages } from "../lib/images";
 import { useParallax } from "../lib/hooks";
 import { FrameWord, SplitWords } from "./motion";
@@ -126,10 +127,11 @@ export function CheckItem({ children }: { children: ReactNode }) {
   );
 }
 
-export function Section({ children, className = "", tone = "white" }: { children: ReactNode; className?: string; tone?: "white" | "cream" | "navy" }) {
+export function Section({ children, className = "", tone = "white", ambient = true }: { children: ReactNode; className?: string; tone?: "white" | "cream" | "navy"; ambient?: boolean }) {
   const bg = tone === "cream" ? "bg-cream" : tone === "navy" ? "bg-navy-900 text-white pattern-bg" : "bg-white";
   return (
-    <section className={`${bg} py-12 md:py-16 ${className}`}>
+    <section className={`relative isolate ${bg} py-12 md:py-16 ${className}`}>
+      {ambient && <Ambient tone={tone === "navy" ? "navy" : "light"} />}
       <div className="container-cme">{children}</div>
     </section>
   );

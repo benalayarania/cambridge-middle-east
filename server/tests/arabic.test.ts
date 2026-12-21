@@ -9,9 +9,12 @@ import { programmeNamesAr } from "../../src/data/programmeNamesAr";
 const SAME = /(^|\.)(key|lang|dir)$|tests\[0\]\.lead$/;
 /** The Arabic titles say the whole title in the first part. */
 const MAY_BE_EMPTY = new Set(["home.titleB", "about.heroTitleGold", "about.heroTitleB"]);
-const placeholders = (s: string) => ({ bold: s.split("**").length, vars: (s.match(/\{[^}]*\}|%[sd]/g) ?? []).join() });
+/** English-only sections: the Arabic page follows its own Figma frame (see VERIFY-BEFORE-PUBLISH.md). */
+const ENGLISH_ONLY = new Set(["about.extra"]);
+const placeholders =(s: string) => ({ bold: s.split("**").length, vars: (s.match(/\{[^}]*\}|%[sd]/g) ?? []).join() });
 
 function compare(a: unknown, b: unknown, path: string, problems: string[]) {
+  if (ENGLISH_ONLY.has(path) && b === undefined) return;
   if (typeof a === "string") {
     if (typeof b !== "string") problems.push(`${path}: missing`);
     else if (SAME.test(path)) return;
