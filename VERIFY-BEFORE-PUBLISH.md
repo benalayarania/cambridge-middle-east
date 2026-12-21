@@ -22,11 +22,31 @@
 | Training hub | 4th delivery item cut off | Completed minimally |
 | Study Programs | Psychology (undergraduate and postgraduate) and all 7 MBA cards have no detail frame | Cards link to the contact page with "Enquire Now" |
 | Programme lists | Subject names are English/German official names | Arabic site shows my Arabic translation (`src/data/programmeNamesAr.ts`), with the official German name in brackets; needs a native review |
-| FAQ | Four placeholder rows ("WHAT ....ETC?") with lorem ipsum | Keeps the real questions and answers; Figma's layout and icons; the "more questions" box sends the typed question to the contact form (nothing is sent by email) |
+| FAQ (English) | Figma frame 07 F&Q has 13 real "Studying in Germany" questions and answers | Used word for word. **Check the wording: it says a foundation year "guarantees" direct admission to a public university and that CME "guarantees" a thorough visa-file review.** Services, Language and Training categories are still my own cautious text (Figma has no content for them). The chatbot also reads these answers |
+| FAQ (Arabic) | Arabic FAQ frame is only "ماذا ...إلخ؟" placeholders | The Study-in-Germany answers are my own Arabic translation of the Figma English; needs a native review |
 | FAQ icons | 3 round icons (cap, briefcase, language) | Same 3 plus one for general questions, with the category name shown below |
 | Contact | "Study Aboard Program" (typo) | Written "Study Abroad Program". Service is now a radio list (one choice, still required); button text "Confirm" |
 | Contact hero | Photo is not among the 105 assets | Closest original (`098`) used |
+| Contact (Arabic) | Arabic frame is a white page with title "نموذج استفسار", graduate photo in a gold frame and a calendar; no hero, no map | Built like the frame (photo = crop of original `066`, inline calendar, same fields). The map and contact-info card are kept below the form as an extra (not in the frame) |
+| Confirmation | Figma modal 640×520 has an empty gold band | Same proportions; the logo is kept in the gold band; the booked date and the "not sent" notice are kept |
+| 404 page | No Figma frame exists | Styled in the site design; needs your approval |
+| Tablet / mobile | Figma has desktop frames only (1440 px) | Responsive layouts are my own, following the desktop design |
 | Partners | Logo strip runs past the frame edge | Two slow-moving logo rows (still when "reduce motion" is on); only the 9 logos visible in Figma. Freshman Program logo (#64) is not shown in Figma, so it is not used |
 | All Arabic text | Arabic frames for Services overlays, Partners, FAQ and Contact not read yet | My own Arabic translation of the English Figma text; needs a native review |
 | Phone | Figma frames show +974 7750 0212 | Site uses the confirmed +974 7750 0232 everywhere |
 | Arabic Contact labels | Arabic Contact frame (497:1706) | Email, service question and 'language courses' labels copy the Arabic Figma wording; phone keeps standard Arabic 'رقم الهاتف' (Figma: 'رقم التليفون') |
+| About (EN) | Figma 02.01–02.03: hero with a large navy arc, three tab states, **Our Mission / Our Vision** cards and a wide **Our Approach** card | Built from the Figma text (word for word). The old three cards ("What is our vision / mission / how do we work") remain on the Arabic page, which matches its own frame. **Kept as extras, not in Figma:** "Our values", "What you can expect", the closing call-to-action. Tell me if you want them removed |
+| About (EN) hero photo / Language tab banners | Figma photos are not among the 105 originals | Temporary crop of poster 027 in the hero; Language cards without banner. Please supply the originals |
+| About (EN) tabs | Figma shows the three tab states as three separate frames | One page with working tabs (same content) |
+| Language courses | Banner = originals 014 + 041 side by side | Placed. The icon strip is part of the original artwork, so the separate icon row was removed. The "Register your interest" box at the bottom is an extra (not in Figma) |
+| Study Programs | Cards: white uppercase titles, flat gold blocks, gold orb icons on the language-pathway cards | Updated. **Not copied:** the small chevrons next to each "stage" (Figma shows them but gives no expanded text); the MBA cards have no button in Figma, ours keep "Enquire Now" (business function kept) |
+| Destinations | Figma card photo is original 089 (night view of the Cologne bridge, 474×315) | Site keeps higher-resolution Cologne/Berlin/NRW photos. Say if you want the exact Figma photo (it will look softer). Plane is now the Figma size. University names in Figma ("Northbridge University", "Westford International University" …) look like placeholders, so "University list to be confirmed" is kept |
+| Language switch (AR) | Figma Arabic header shows a **red** "ARAB" button | Site keeps the navy "AR" button used on every page |
+| Phone in Figma footers | Mixed: 0212 | Site uses 0232 (confirmed by you) |
+
+
+## Footer social links (added 21 Dec 2026)
+- Five official links added to the footer under "Follow us" (AR: "تابعنا"): WhatsApp Community Group, Facebook, Instagram, TikTok, LinkedIn. URLs live in `src/lib/contactInfo.ts` (`social`), exposed through `src/lib/siteConfig.ts`.
+- A "Join our WhatsApp Community" button sits under the icons (AR: "انضم إلى مجتمعنا على واتساب"). **Arabic wording needs a native-speaker check.**
+- The old YouTube icon was removed from the display because no YouTube URL exists. Put one in `siteConfig.youtube` to bring it back.
+- The sandbox cannot reach external sites: hrefs/targets were verified in the DOM, but please click each link once on the live site.

@@ -1,4 +1,4 @@
-import { BookOpen, Check, Headphones, MessageCircle, SignalHigh } from "lucide-react";
+import { Check } from "lucide-react";
 import { CheckItem, ConsultCard, CTA, PageHero, Section, Wave } from "../components/ui";
 import { useLang } from "../lib/i18n";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -70,7 +70,6 @@ function RichLight({ text }: { text: string }) {
   return <>{text.split("**").map((part, i) => (i % 2 ? <strong key={i} className="font-bold">{part}</strong> : part))}</>;
 }
 
-const heroIcons = [MessageCircle, BookOpen, Headphones, SignalHigh];
 
 function SectionTitle({ a, red, gold, white, light = false }: { a?: string; red?: string; gold?: string; white?: string; light?: boolean }) {
   return (
@@ -94,20 +93,11 @@ export function LanguagePage({ which }: { which: "english" | "german" }) {
   usePageTitle(`${pg.titleA} ${pg.titleRed}`);
   return (
     <>
-      {/* hero strip: the Figma photo banner is not among the 105 exported assets, so this is a navy band with the four icons */}
-      <section className="relative isolate overflow-hidden bg-navy-900 text-white">
-        <div className="pattern-bg container-cme flex flex-col items-center justify-between gap-6 py-7 md:flex-row md:py-9">
-          <ul className="flex gap-5 md:ms-auto md:gap-8">
-            {pg.icons.map((label, i) => {
-              const Icon = heroIcons[i];
-              return (
-                <li key={label} className="flex w-20 flex-col items-center gap-2 text-center text-[0.7rem] font-semibold leading-tight md:w-24 md:text-xs">
-                  <Icon className="h-7 w-7 text-gold-300 md:h-9 md:w-9" strokeWidth={1.5} aria-hidden />
-                  {label}
-                </li>
-              );
-            })}
-          </ul>
+      {/* hero strip: Figma 04.01/04.02 place the two original course cards (014 English, 041 German) side by side, cropped to their lower band */}
+      <section className="relative isolate overflow-hidden bg-navy-900">
+        <div className="grid grid-cols-2">
+          <img src={lang.bannerEn} {...wh(lang.bannerEn)} sizes="50vw" alt={pg.tabEnglish} loading="eager" className="h-28 w-full object-cover object-left-bottom sm:h-36 md:h-[10.75rem]" />
+          <img src={lang.bannerDe} {...wh(lang.bannerDe)} sizes="50vw" alt={pg.tabGerman} loading="eager" className="h-28 w-full object-cover object-right-bottom sm:h-36 md:h-[10.75rem]" />
         </div>
       </section>
 

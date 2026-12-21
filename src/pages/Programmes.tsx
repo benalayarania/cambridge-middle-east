@@ -11,19 +11,19 @@ import { programmePath, R, type Level } from "../lib/routes";
 
 const Rule = () => <span className="mt-3 block h-0.5 w-44 bg-gradient-to-r from-gold-500 to-transparent rtl:bg-gradient-to-l" aria-hidden />;
 
-/** Card from the Figma programme catalogue: navy, photo (undergraduate) or gold block (postgraduate / MBA), title, red button. */
-function ProgrammeCard({ title, image, to, cta }: { title: string; image?: string; to: string; cta: string }) {
+/** Card from the Figma programme catalogue: navy, photo (undergraduate) or flat gold block (postgraduate / MBA), white uppercase title, red button. */
+function ProgrammeCard({ title, image, to, cta, pos }: { title: string; image?: string; to: string; cta: string; pos?: string }) {
   return (
-    <li className="flex flex-col overflow-hidden rounded-2xl border border-gold-400/70 bg-navy-900 text-white shadow-[0_6px_18px_rgba(0,18,47,.25)]">
+    <li className="flex flex-col overflow-hidden rounded-[1.6rem] border-2 border-gold-400 bg-navy-900 text-white shadow-[0_8px_22px_rgba(0,18,47,.25)]">
       {image ? (
         <div className="relative aspect-[16/9] shrink-0 overflow-hidden">
-          <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={pos ? { objectPosition: pos } : undefined} />
         </div>
       ) : (
-        <div className="aspect-[16/9] shrink-0 bg-[linear-gradient(135deg,#c4a25c,#ead9ad_45%,#d9bf82_70%,#a8863f)]" aria-hidden />
+        <div className="aspect-[16/9] shrink-0 bg-[#d6bb7e]" aria-hidden />
       )}
       <div className="flex flex-1 flex-col items-center gap-4 p-4 text-center">
-        <h3 className="flex min-h-[2.75rem] flex-1 items-center font-display text-base font-bold leading-snug text-gold-300 md:text-lg">{title}</h3>
+        <h3 className="flex min-h-[2.75rem] flex-1 items-center font-display text-base font-bold uppercase leading-snug text-white md:text-lg">{title}</h3>
         <CTA to={to} className="w-full max-w-[14rem]">{cta}</CTA>
       </div>
     </li>
@@ -40,6 +40,7 @@ function LevelCards({ level }: { level: Level }) {
           key={a.slug}
           title={p.areas[areaKey(a.level, a.slug)].title}
           image={areaImage(a.level, a.slug)}
+          pos={a.slug === "health-education-social-sciences" ? "50% 88%" : undefined}
           to={programmePath(a.level, a.slug)}
           cta={p.page.explore}
         />
@@ -71,13 +72,15 @@ export function ProgrammesHub() {
           <p className="mt-6 max-w-[62rem] text-sm leading-relaxed text-navy-900 md:text-base">{g.pathIntro}</p>
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {g.pathways.map((x) => (
-              <li key={x.title} className="gold-frame relative flex flex-col overflow-hidden rounded-2xl bg-white px-6 pt-6 text-center">
-                <span className="mx-auto grid h-12 w-12 place-items-center rounded-full border border-brand-red text-brand-red">
-                  <GraduationCap className="h-6 w-6" aria-hidden />
+              <li key={x.title} className="relative mt-9 flex">
+                <span className="icon-orb absolute -top-9 start-1/2 z-10 grid h-[4.5rem] w-[4.5rem] -translate-x-1/2 place-items-center rounded-full border-[3px] border-white bg-gradient-to-b from-gold-300 via-gold-400 to-gold-600 text-white shadow-lg rtl:translate-x-1/2">
+                  <GraduationCap className="h-8 w-8" aria-hidden />
                 </span>
-                <h3 className="mt-4 font-display text-base font-bold uppercase leading-snug text-navy-900">{x.title}</h3>
-                <p className="mt-2 flex-1 pb-4 text-sm leading-relaxed text-navy-900/85">{x.text}</p>
-                <GoldWave className="-mx-6 mt-auto block h-10 w-[calc(100%+3rem)]" />
+                <div className="gold-frame relative flex w-full flex-col overflow-hidden rounded-[1.6rem] bg-white px-6 pt-14 text-center">
+                  <h3 className="font-display text-xl font-bold uppercase leading-tight text-navy-900 md:text-[1.45rem]">{x.title}</h3>
+                  <p className="mt-3 flex-1 pb-6 text-[0.95rem] leading-relaxed text-navy-900/85">{x.text}</p>
+                  <GoldWave className="-mx-6 mt-auto block h-12 w-[calc(100%+3rem)]" />
+                </div>
               </li>
             ))}
           </ul>

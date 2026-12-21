@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check } from "lucide-react";
-import { CTA, PageHero, Section } from "../components/ui";
+import { CTA } from "../components/ui";
+import { Ambient } from "../components/Ambient";
 import { Dialog } from "../components/Dialog";
 import { useLang } from "../lib/i18n";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -16,23 +17,42 @@ export default function Services() {
   const [openKey, setOpenKey] = useState<string | null>(null);
   const active = s.cards.find((c) => c.key === openKey);
 
+  const card = (c: (typeof s.cards)[number], i: number) => {
+    const wide = i < 2; // Figma 03: the first two services are full-width rows, the others sit side by side
+    const Frame = (
+      <div className="overflow-hidden rounded-[1.75rem] border-[3px] border-gold-500 bg-white shadow-card">
+        <img src={serviceImage[c.key]} {...wh(serviceImage[c.key])} sizes={wide ? "(min-width:768px) 50vw, 100vw" : "(min-width:768px) 40vw, 100vw"} alt="" loading={i < 2 ? "eager" : "lazy"} className={`w-full object-cover ${wide ? "aspect-[3/2] md:aspect-[3/2]" : "aspect-[3/2]"}`} />
+      </div>
+    );
+    const Text = (
+      <div className={wide ? "md:max-w-md" : "mt-6"}>
+        <h2 className="text-balance text-2xl font-extrabold leading-tight text-navy-900 md:text-[2rem]">{c.title}</h2>
+        <span className="mt-3 block h-0.5 w-full max-w-sm bg-gradient-to-r from-gold-500 to-transparent rtl:bg-gradient-to-l" aria-hidden />
+        <p className="mt-4 text-navy-900/80 md:text-lg">{c.text}</p>
+        <CTA type="button" onClick={() => setOpenKey(c.key)} className="mt-6" aria-haspopup="dialog">{s.viewMore}</CTA>
+      </div>
+    );
+    return wide ? (
+      <article key={c.key} className="grid items-center gap-6 md:grid-cols-2 md:gap-12">{Frame}{Text}</article>
+    ) : (
+      <article key={c.key}>{Frame}{Text}</article>
+    );
+  };
+
   return (
     <>
-      <PageHero title={s.heroTitle} subtitle={s.intro} />
-      <Section className="!pt-4">
-        <div className="grid gap-6 md:grid-cols-2">
-          {s.cards.map((c) => (
-            <article key={c.key} className="gold-frame flex flex-col overflow-hidden rounded-3xl bg-white">
-              <img src={serviceImage[c.key]} {...wh(serviceImage[c.key])} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
-              <div className="flex flex-1 flex-col items-start p-6">
-                <h2 className="text-xl font-extrabold text-navy-900">{c.title}</h2>
-                <p className="mt-2 flex-1 text-sm text-navy-900/75">{c.text}</p>
-                <CTA type="button" onClick={() => setOpenKey(c.key)} className="mt-5" aria-haspopup="dialog">{s.viewMore}</CTA>
-              </div>
-            </article>
-          ))}
+      <section className="pattern-soft relative isolate bg-white py-10 md:py-14">
+      <Ambient kind="dust" />
+        <div className="container-cme">
+          <h1 className="text-balance text-3xl font-extrabold uppercase leading-tight text-navy-900 md:text-5xl">{s.heroTitle}</h1>
+          <span className="mt-4 block h-0.5 w-full max-w-md bg-gradient-to-r from-gold-500 to-transparent rtl:bg-gradient-to-l" aria-hidden />
+          <p data-seo-description className="sr-only">{s.intro}</p>
+          <div className="mt-10 space-y-12 md:space-y-16">
+            {s.cards.slice(0, 2).map((c, i) => card(c, i))}
+            <div className="grid gap-12 md:grid-cols-2 md:gap-12">{s.cards.slice(2).map((c, i) => card(c, i + 2))}</div>
+          </div>
         </div>
-      </Section>
+      </section>
 
       <Dialog open={!!active} onClose={() => setOpenKey(null)} title={active?.title ?? ""}>
         {active && (
