@@ -6,13 +6,30 @@ import { contactChunk, inLanguage, type Chunk } from "./knowledge";
 import { search, isRelevant, type Hit, type QueryLang } from "./retrieval";
 import { detectLanguage, type Lang } from "./language";
 import { looksLikeInjection, passageIsSafe, sanitizeAnswer, toLangHref } from "./security";
-import { S, SUGGESTIONS_BY_PAGE, contactAnswer } from "./i18n";
+import { S, SUGGESTIONS_BY_PAGE, contactAnswer, registerAnswer, guideAnswer, priceAnswer, GUIDE_SUGGESTIONS, REGISTER_SUGGESTIONS, type FormService } from "./i18n";
 import type { ChatMessage, ChatReply, ChatSource, LlmProvider } from "./types";
 import { siteFacts } from "./siteFacts";
 
 const CONTACT_INTENT = /\b(contact|call|phone|telephone|whats ?app|e-?mail|mail|address|located|location|where (are|is) you|office|reach you|get in touch|speak (to|with)|talk to|book (a )?(consult|appointment)|appointment|joindre|contacter|appeler|t[ée]l[ée]phone|num[ée]ro|adresse|o[ùu] (êtes|etes|se trouve)|bureau|localisation|rendez-vous|courriel)\b|تواصل|اتصل|اتصال|رقم|هاتف|واتساب|واتس|بريد|عنوان|موقعكم|مكتب|اين انتم|أين أنتم|فين|ايميل/i;
 const GREETING = /^\s*(hi|hello|hey|good (morning|afternoon|evening)|salam|assalamu? alaykum|bonjour|salut|bonsoir|مرحبا|مرحباً|السلام عليكم|اهلا|أهلا|أهلاً|هلا)\W*$/i;
 const THANKS = /^\s*(thanks?|thank you|thx|merci( beaucoup)?|shukran|شكرا|شكراً|شكرًا)\W*$/i;
+
+/** "How do I register / apply / request a service?" (but not "how do I register for IELTS", which the website answers itself). */
+const REGISTER_INTENT = /\b(how (do|can|could) i (register|sign ?up|enrol+|enroll|apply|book|request|start)|registration (process|steps)|how to (register|sign ?up|enrol+|enroll|apply|request)|request (a|this|the) service|requirements? (for|to) (register|registration|sign ?up|enrol|this service|the service)|comment (s'inscrire|m'inscrire|postuler|demander)|inscription)\b|التسجيل|أسجل|اسجل|أسجّل|اسجّل|سجّل|التقديم|أقدّم|اقدم|أقدم|[اأ]?طلب (هذه )?(ال)?خدم[ةه]/i;
+const EXAM_TOPIC = /ielts|duolingo|toefl|\btest\b|\bexam|اختبار|امتحان|ايلتس|آيلتس|الآيلتس/i;
+/** "Help me choose", "which service is right for me?" */
+const GUIDE_INTENT = /\b(help (me )?(to )?(choos|pick|decid|find)\w*|which service|right service|best service|suitable service|not sure (what|which)|recommend|what should i (choose|do|study)|aidez-moi à choisir|quel service)\b|ساعدني|أي خدمة|اي خدمة|الخدمة المناسبة|ماذا أختار|ماذا اختار|لا أعرف ماذا|لا اعرف ماذا|انصحني|تنصحني/i;
+/** Fees and prices (the cost of studying and living in Germany is answered from the FAQ instead). */
+const PRICE_INTENT = /\b(price|prices|pricing|cost|costs|fee|fees|how much|quote|tarifs?|prix|combien)\b|سعر|أسعار|اسعار|تكلفة|تكلفه|تكاليف|رسوم|بكم|عرض سعر/i;
+const GERMANY_COST = /german[y]?\b(?!\s+(course|class|lesson))|allemagne|\bliv(e|ing)\b|accommodation|semester|tuition|universit|ألمانيا|المانيا|المعيشة|معيشة|الجامعة|الجامعات|السكن|الدراسة في/i;
+
+/** Which enquiry-form service a message is about, to pre-select it in the form link. */
+function serviceOf(text: string): FormService | undefined {
+  if (/train|course for (my )?(team|staff|company)|corporate|company|formation|تدريب|شركة|شركتي|موظف/i.test(text)) return "training";
+  if (/languag|english|german (course|class|lesson)|ielts|cours de langue|anglais|لغة|اللغة|الإنجليزية|الانجليزية|الألمانية|الالمانية/i.test(text)) return "languages";
+  if (/stud(y|ies)|universit|bachelor|master|admission|abroad|germany|études|étudier|دراسة|الدراسة|جامعة|الجامعة|قبول|بكالوريوس|ماجستير|ألمانيا|المانيا/i.test(text)) return "studyAbroad";
+  return undefined;
+}
 
 export interface AnswerDeps {
   provider: LlmProvider | null;
@@ -109,6 +126,12 @@ export async function answer(messages: ChatMessage[], uiLang: string | undefined
     const c = contactChunk(lang === "ar" ? "ar" : "en");
     return done({ answer: contactAnswer(lang), sources: c ? [{ title: c.pageTitle, url: toLangHref(c.page, lang) }] : [], suggestions: SUGGESTIONS_BY_PAGE["/contact"][lang], mode: "extractive" });
   }
+
+  // 2b. Guided answers: choosing a service, fees, how to register (fixed texts built from the website's own facts).
+  const topic = serviceOf(last) ?? prevUser.slice(-3).reverse().map(serviceOf).find(Boolean); // "how do I register for it?" -> the topic asked about before
+  if (GUIDE_INTENT.test(last)) return done({ answer: guideAnswer(lang), sources: [], suggestions: GUIDE_SUGGESTIONS[lang], mode: "extractive" });
+  if (PRICE_INTENT.test(last) && !GERMANY_COST.test(last)) return done({ answer: priceAnswer(lang, topic), sources: [], suggestions: REGISTER_SUGGESTIONS[lang], mode: "extractive" });
+  if (REGISTER_INTENT.test(last) && !EXAM_TOPIC.test(last)) return done({ answer: registerAnswer(lang, topic), sources: [], suggestions: REGISTER_SUGGESTIONS[lang], mode: "extractive" });
 
   // 3. Retrieve (follow-ups borrow the previous user question as context).
   const qLang: QueryLang = qLangDetected;

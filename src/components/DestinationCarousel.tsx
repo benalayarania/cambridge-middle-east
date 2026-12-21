@@ -6,7 +6,7 @@ import { usePrefersReducedMotion } from "../lib/hooks";
 import { destImage, wh } from "../lib/images";
 import { R } from "../lib/routes";
 
-interface Item { key: string; label: string; text: string; unis?: string[] }
+interface Item { key: string; label: string; text: string; unis?: string[]; /** detail variant: short introduction and an enquiry link */ intro?: string; ask?: { label: string; message: string } }
 
 const AUTO_MS = 4200;
 const TWEEN_MS = 1000;
@@ -42,6 +42,22 @@ export function DestinationCarousel({
   const resumeAt = useRef(0);
   const drag = useRef<{ x: number; pos: number; moved: boolean; t: number; lastX: number; lastT: number; v: number } | null>(null);
   const justDragged = useRef(false);
+
+  // tallest card as rendered (text length differs per language and screen): the stage grows to fit it, so nothing is clipped
+  const [cardH, setCardH] = useState(0);
+  useLayoutEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const measure = () => {
+      let h = 0;
+      el.querySelectorAll<HTMLElement>(".dest-card").forEach((c) => { h = Math.max(h, c.offsetHeight); });
+      setCardH((prev) => (Math.abs(prev - h) > 1 ? h : prev));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    el.querySelectorAll(".dest-card").forEach((c) => ro.observe(c));
+    return () => ro.disconnect();
+  }, [cardW, items, t]);
 
   const step = cardW * 0.7;
   const setBoth = (v: number) => { posRef.current = v; setPos(v); };
@@ -177,6 +193,7 @@ export function DestinationCarousel({
         {detail ? (
           <div className="flex flex-col items-center px-5 pb-8 pt-5 text-center">
             <h3 className="font-display text-sm font-bold uppercase sm:text-lg md:text-[1.6rem]">{item.label}</h3>
+            {item.intro && <p className="mx-auto mt-3 max-w-xl text-pretty text-xs leading-relaxed text-white/85 sm:text-sm md:text-base">{item.intro}</p>}
             <div className="mt-5 flex w-full items-center justify-center gap-5 md:gap-8">
               <div className="flex shrink-0 flex-col items-center gap-2 text-[0.7rem] font-bold uppercase leading-tight md:text-sm">
                 <GraduationCap className="h-9 w-9 md:h-14 md:w-14" strokeWidth={1.4} aria-hidden />
@@ -189,6 +206,18 @@ export function DestinationCarousel({
                 <p className="max-w-[12rem] text-start text-xs italic text-gold-300/90 md:text-sm">{uniPending}</p>
               )}
             </div>
+            {item.ask && (
+              <LLink
+                to={`${R.contact}?service=studyAbroad`}
+                state={{ message: item.ask.message }}
+                tabIndex={isCenter ? 0 : -1}
+                onClick={(e) => { if (justDragged.current || !isCenter) e.preventDefault(); }}
+                className="cta mt-6 inline-flex min-h-11 items-center gap-3 rounded-lg border border-brand-red-dark bg-brand-red px-5 py-2.5 font-display text-sm font-bold text-white hover:bg-brand-red-dark"
+              >
+                {item.ask.label}
+                <span aria-hidden className="cta-orb grid h-6 w-6 place-items-center rounded-full border border-current"><ChevronRight className="rtl-flip h-3.5 w-3.5" /></span>
+              </LLink>
+            )}
           </div>
         ) : (
         <div className="flex flex-col items-center p-5 text-center">
@@ -212,7 +241,7 @@ export function DestinationCarousel({
     );
   }
 
-  const stageH = training ? Math.round(cardW * 0.69 + 200) : detail ? Math.round(cardW * 0.54 + 190) : Math.round(cardW * 0.6 + 250);
+  const stageH = Math.max(training ? Math.round(cardW * 0.69 + 200) : detail ? Math.round(cardW * 0.54 + 190) : Math.round(cardW * 0.6 + 250), cardH + 24);
   return (
     <div
       role="group"

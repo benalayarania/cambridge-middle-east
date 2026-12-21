@@ -15,6 +15,8 @@ export function detectLanguage(text: string, hint?: string): Lang {
   if (frHits > enHits && frHits >= 1) return "fr";
   if (enHits > 0) return "en";
   // too short to tell (a single word such as "Visa?"): keep the language the visitor was already using / the page language
-  if (hint === "fr" || hint === "ar" || hint === "en") return hint;
+  if (hint === "fr" || hint === "en") return hint;
+  // Latin letters only (e.g. "I want to study in Berlin" typed on the Arabic site): never search the Arabic texts with it.
+  if (hint === "ar" && !latin) return "ar";
   return "en";
 }

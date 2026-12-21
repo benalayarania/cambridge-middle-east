@@ -8,6 +8,7 @@ import { ArrowRight, Check, Info } from "lucide-react";
 import type { ReactNode, ButtonHTMLAttributes } from "react";
 import { useLang } from "../lib/i18n";
 import { siteConfig } from "../lib/siteConfig";
+import { cityPhotoCredits } from "../data/photoCredits";
 
 /** Router link that keeps the visitor inside the current language. */
 export function LLink({ to, children, ...rest }: { to: string; children: ReactNode } & Omit<React.ComponentProps<typeof Link>, "to">) {
@@ -182,16 +183,43 @@ export function BannerHero({
 
 /** City card from the Figma "Study destinations in Germany" grid: photo on top (gold block when the design has none), navy caption below. */
 export function CityCard({ cityKey, name, text }: { cityKey: string; name: string; text: string }) {
+  const { t } = useLang();
+  const s = t.studyAbroad;
   const photo = cityImages[cityKey];
+  const fill = (x: string) => x.replace("{city}", name);
   return (
-    <li className="gold-frame flex flex-col overflow-hidden rounded-[1.25rem] bg-navy-900 text-center text-white">
+    <li className="gold-frame group flex flex-col overflow-hidden rounded-[1.25rem] bg-navy-900 text-center text-white transition-shadow duration-300 hover:shadow-[0_14px_30px_-14px_rgba(0,27,74,.6)]">
       <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-gold-400">
-        {photo && <img src={photo} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
+        {photo && <img src={photo} alt={fill(s.cityPhotoAlt)} loading="lazy" decoding="async" width={640} height={360} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
       </div>
       <div className="flex flex-1 flex-col px-4 pb-5 pt-4">
         <h3 className="text-base font-bold uppercase tracking-wide">{name}</h3>
-        <p className="mt-2 line-clamp-2 text-[0.8rem] leading-snug text-white/85">{text}</p>
+        <p className="mt-2 flex-1 text-[0.8rem] leading-snug text-white/85">{text}</p>
+        <LLink to={`/contact?service=studyAbroad`} state={{ message: fill(s.cityMessage) }} className="mt-3 inline-flex min-h-9 items-center justify-center self-center text-xs font-bold uppercase tracking-wide text-gold-300 underline-offset-4 hover:text-gold-400 hover:underline">
+          {fill(s.askCity)}
+        </LLink>
       </div>
     </li>
+  );
+}
+
+/** Attribution for the city photos that come from Wikimedia Commons (required by their CC licences). */
+export function PhotoCredits() {
+  const { t } = useLang();
+  const s = t.studyAbroad;
+  const nameOf = (key: string) => t.cities.find((c) => c.key === key)?.name ?? key;
+  return (
+    <details className="mx-auto mt-4 max-w-3xl text-center text-xs text-navy-900/70">
+      <summary className="inline-flex min-h-9 cursor-pointer items-center font-semibold underline underline-offset-2 hover:text-navy-900">{s.photoCredits}</summary>
+      <p className="mt-2">{s.photoCreditsNote}</p>
+      <ul className="mt-2 space-y-1">
+        {Object.entries(cityPhotoCredits).map(([key, c]) => (
+          <li key={key}>
+            <span className="font-semibold">{nameOf(key)}</span>: <a href={c.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-navy-900"><bdi>{c.subject}</bdi></a>, <bdi>{c.author}</bdi>,{" "}
+            {c.licenseUrl ? <a href={c.licenseUrl} target="_blank" rel="noopener noreferrer license" className="underline hover:text-navy-900"><bdi>{c.license}</bdi></a> : <bdi>{c.license}</bdi>}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }

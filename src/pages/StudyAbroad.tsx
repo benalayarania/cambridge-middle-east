@@ -1,5 +1,5 @@
 import { StudyAbroadTop } from "../components/StudyAbroadTop";
-import { CityCard, ConsultCard, Heading, LLink, Section } from "../components/ui";
+import { CityCard, ConsultCard, Heading, LLink, PhotoCredits, Section } from "../components/ui";
 import { useLang } from "../lib/i18n";
 import { usePageTitle } from "../lib/usePageTitle";
 import { siteConfig } from "../lib/siteConfig";
@@ -21,6 +21,7 @@ export default function StudyAbroad() {
           </ul>
           <div className="mt-6 text-center"><LLink to={R.destinations} className="font-bold text-brand-red hover:underline">{t.buttons.viewAll}</LLink></div>
           {siteConfig.showDraftNotices && <p className="mt-2 text-center text-xs text-navy-900/70">{t.draftNotice}</p>}
+          <PhotoCredits />
         </div>
 
         <div className="mt-14 md:mt-16">

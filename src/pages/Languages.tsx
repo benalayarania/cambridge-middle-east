@@ -90,7 +90,7 @@ export function LanguagePage({ which }: { which: "english" | "german" }) {
   const l = t.languages;
   const pg = l.page;
   const isEn = which === "english";
-  usePageTitle(`${pg.titleA} ${pg.titleRed}`);
+  usePageTitle(isEn ? l.english.title : l.german.title); // each course page gets its own tab title
   return (
     <>
       {/* hero strip: Figma 04.01/04.02 place the two original course cards (014 English, 041 German) side by side, cropped to their lower band */}

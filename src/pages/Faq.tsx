@@ -57,7 +57,8 @@ export default function Faq() {
             <h1 className="text-balance text-3xl font-extrabold uppercase leading-tight text-white sm:text-4xl md:text-[2.75rem]">
               <span className="text-gold-400">{words[0]}</span> {words.slice(1).join(" ")}
             </h1>
-            <p data-seo-description className="mt-3 text-xl text-gold-300 md:text-3xl" aria-live="polite">{subtitle}</p>
+            <p className="mt-3 text-xl text-gold-300 md:text-3xl" aria-live="polite">{subtitle}</p>
+            <p data-seo-description className="sr-only">{f.subtitle}</p>
               <div role="tablist" aria-label={f.heroTitle} className="mt-5 flex flex-wrap items-center justify-center gap-3">
                 {tabs.map(({ idx, Icon }) => {
                   const on = cat === idx;
