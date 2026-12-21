@@ -105,7 +105,7 @@ export const wh = (src: string) => {
   };
 };
 
-/** City card photos: the first ten are the original Figma photographs; the others come from Wikimedia Commons (see src/data/photoCredits.ts). */
+/** City card photos: the first ten are the original Figma photographs; the others are public-domain / CC0 photos (no credit required). */
 export const cityImages: Record<string, string> = {
   berlin: city_berlin_city,
   bonn: city_bonn,
@@ -126,6 +126,14 @@ export const cityImages: Record<string, string> = {
   munich: city_munich,
   stuttgart: city_stuttgart,
   tubingen: city_tubingen,
+};
+/**
+ * The only two photos on the site whose licence requires a credit (no public-domain photo of these towns was found).
+ * Shown as a small line on the photo itself. Replace the photo with your own and delete the entry to remove it.
+ */
+export const cityPhotoCredits: Record<string, { text: string; href: string }> = {
+  hamm: { text: "Photo: Greeny69, CC BY-SA 3.0", href: "https://commons.wikimedia.org/wiki/File:Marktplatz_Hamm.jpg" },
+  heide: { text: "Photo: RaumplanungTV, CC BY 4.0", href: "https://commons.wikimedia.org/wiki/File:Georgsbrunnen_mit_J%C3%BCrgenkirche_in_Heide.jpg" },
 };
 export const banner = { graduates: bannerGraduates, globe: bannerGlobe };
 

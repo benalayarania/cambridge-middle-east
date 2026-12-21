@@ -76,7 +76,8 @@ export default function Contact() {
     if (v.fullName.trim().length < 2) e.fullName = c.errors.fullName;
     const digits = v.phone.replace(/\D/g, "");
     if (!/^\+?[0-9 ()\-]+$/.test(v.phone.trim()) || digits.length < 7 || digits.length > 15) e.phone = c.errors.phone;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = c.errors.email;
+    // email is optional (the client's form asks for name, phone and area of interest); when given it must be valid
+    if (v.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = c.errors.email;
     if (!v.service) e.service = c.errors.service;
     if (v.date && v.date < todayISO()) e.date = c.errors.date;
     return e;
@@ -110,7 +111,7 @@ export default function Contact() {
           c.manual.heading,
           `${c.form.fullName}: ${values.fullName.trim()}`,
           `${c.form.phone}: ${values.phone.trim()}`,
-          `${c.form.email}: ${values.email.trim()}`,
+          values.email.trim() ? `${c.form.email}: ${values.email.trim()}` : "",
           `${c.form.service}: ${c.form.services[values.service as keyof typeof c.form.services] ?? values.service}`,
           values.date ? `${c.form.date}: ${values.date}` : "",
           values.message.trim() ? `${c.form.message}: ${values.message.trim()}` : "",
@@ -183,7 +184,7 @@ export default function Contact() {
                 {err("phone")}
               </div>
               <div className={isAr ? "sm:col-span-2" : undefined}>
-                <label htmlFor={`${uid}-email`} className={label}>{c.form.email}</label>
+                <label htmlFor={`${uid}-email`} className={label}>{c.form.email} <span className="font-normal text-navy-900/70">({c.form.optional})</span></label>
                 <input id={`${uid}-email`} name="email" type="email" dir="ltr" autoComplete="email" value={values.email} onChange={set("email")} className={`${input("email")} text-start`} {...aria("email")} />
                 {err("email")}
               </div>
