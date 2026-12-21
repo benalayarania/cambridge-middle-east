@@ -25,6 +25,15 @@ import city_furth from "../assets/images/cities/furth.webp";
 import city_geilenkirchen from "../assets/images/cities/geilenkirchen.webp";
 import city_gera from "../assets/images/cities/gera.webp";
 import city_hamburg from "../assets/images/cities/hamburg.webp";
+import city_hamm from "../assets/images/cities/hamm.webp";
+import city_heide from "../assets/images/cities/heide.webp";
+import city_heidelberg from "../assets/images/cities/heidelberg.webp";
+import city_karlsruhe from "../assets/images/cities/karlsruhe.webp";
+import city_leipzig from "../assets/images/cities/leipzig.webp";
+import city_leverkusen from "../assets/images/cities/leverkusen.webp";
+import city_munich from "../assets/images/cities/munich.webp";
+import city_stuttgart from "../assets/images/cities/stuttgart.webp";
+import city_tubingen from "../assets/images/cities/tubingen.webp";
 import bannerGraduates from "../assets/images/banner-graduates.webp";
 import bannerGlobe from "../assets/images/banner-globe.webp";
 import langConversational from "../assets/images/lang/conversational.webp";
@@ -96,7 +105,7 @@ export const wh = (src: string) => {
   };
 };
 
-/** Original Figma photographs for the city cards (cities without a photo in the design are shown on a gold block, as in Figma). */
+/** City card photos: the first ten are the original Figma photographs; the others come from Wikimedia Commons (see src/data/photoCredits.ts). */
 export const cityImages: Record<string, string> = {
   berlin: city_berlin_city,
   bonn: city_bonn,
@@ -108,6 +117,15 @@ export const cityImages: Record<string, string> = {
   geilenkirchen: city_geilenkirchen,
   gera: city_gera,
   hamburg: city_hamburg,
+  hamm: city_hamm,
+  heide: city_heide,
+  heidelberg: city_heidelberg,
+  karlsruhe: city_karlsruhe,
+  leipzig: city_leipzig,
+  leverkusen: city_leverkusen,
+  munich: city_munich,
+  stuttgart: city_stuttgart,
+  tubingen: city_tubingen,
 };
 export const banner = { graduates: bannerGraduates, globe: bannerGlobe };
 
