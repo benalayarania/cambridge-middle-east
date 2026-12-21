@@ -54,12 +54,60 @@ export const SUGGESTIONS_BY_PAGE: Record<string, Record<Lang, string[]>> = {
   [R.contact]: { en: ["What are your services?", "Which languages do you teach?", "Where are you based?"], fr: ["Quels sont vos services ?", "Quelles langues enseignez-vous ?", "Où êtes-vous situés ?"], ar: ["ما هي خدماتكم؟", "ما اللغات التي تدرّسونها؟", "أين يقع مقركم؟"] },
 };
 
+/** Site path in the reply language (the Arabic site lives under /ar). */
+const lp = (path: string, lang: Lang) => (lang === "ar" ? (path === "/" ? "/ar" : `/ar${path}`) : path);
+
 export function contactAnswer(lang: Lang): string {
   return [
     S.contactHead[lang],
     `- ${S.phone[lang]}: ${contactInfo.phone} — [${lang === "ar" ? "واتساب" : "WhatsApp"}](${contactInfo.whatsapp})`,
     `- ${S.email[lang]}: ${contactInfo.email}`,
     `- ${S.address[lang]}: ${S.office[lang]} — [${S.maps[lang]}](${contactInfo.mapsUrl})`,
-    `- [${S.form[lang]}](${R.contact})`,
+    `- [${S.form[lang]}](${lp(R.contact, lang)})`,
   ].join("\n");
 }
+
+/** Enquiry-form service keys (same as the radio buttons on the contact page). */
+export type FormService = "studyAbroad" | "languages" | "training";
+const formLink = (lang: Lang, service?: FormService) => lp(R.contact, lang) + (service ? `?service=${service}` : "");
+
+/** Step-by-step: how to request a service. Never says anything is booked: the team confirms. */
+export function registerAnswer(lang: Lang, service?: FormService): string {
+  const f = formLink(lang, service);
+  const wa = contactInfo.whatsapp, tel = contactInfo.phone;
+  return {
+    en: `**How to request a service**\n1. Choose the service: [study in Germany](${lp(R.studyAbroad, lang)}), [language courses](${lp(R.languages, lang)}) or [training](${lp(R.training, lang)}).\n2. Fill in the short [enquiry form](${f}): your name, phone, email and the service you need. A preferred date and a message are optional.\n3. Our team contacts you to discuss your goals, the next steps and any documents you may need (see the [FAQ](${lp(R.faq, lang)}) for the usual university documents).\n\nSending the form is a request, not a confirmed booking: the team confirms the details with you. You can also message us on [WhatsApp](${wa}) or call ${tel}.`,
+    fr: `**Comment demander un service**\n1. Choisissez le service : [études en Allemagne](${lp(R.studyAbroad, lang)}), [cours de langues](${lp(R.languages, lang)}) ou [formation](${lp(R.training, lang)}).\n2. Remplissez le court [formulaire](${f}) : nom, téléphone, e-mail et service souhaité. La date souhaitée et le message sont facultatifs.\n3. Notre équipe vous contacte pour parler de vos objectifs, des prochaines étapes et des documents éventuels (voir la [FAQ](${lp(R.faq, lang)})).\n\nL'envoi du formulaire est une demande, pas une réservation confirmée : l'équipe confirme les détails avec vous. Vous pouvez aussi nous écrire sur [WhatsApp](${wa}) ou appeler le ${tel}.`,
+    ar: `**طريقة طلب الخدمة**\n1. اختر الخدمة: [الدراسة في ألمانيا](${lp(R.studyAbroad, lang)}) أو [دورات اللغة](${lp(R.languages, lang)}) أو [التدريب](${lp(R.training, lang)}).\n2. املأ [نموذج الاستفسار](${f}) القصير: الاسم ورقم الهاتف والبريد الإلكتروني والخدمة المطلوبة. التاريخ المفضّل والرسالة اختياريان.\n3. يتواصل معك فريقنا لمناقشة أهدافك والخطوات التالية وأي مستندات قد تحتاج إليها (راجع [الأسئلة الشائعة](${lp(R.faq, lang)}) لمعرفة المستندات المعتادة للجامعات).\n\nإرسال النموذج طلبٌ وليس حجزًا مؤكدًا، إذ يؤكد الفريق التفاصيل معك. يمكنك أيضًا مراسلتنا عبر [واتساب](${wa}) أو الاتصال على ${tel}.`,
+  }[lang];
+}
+
+/** Helps a visitor who does not know which service fits: the three services, then one question. */
+export function guideAnswer(lang: Lang): string {
+  return {
+    en: `I can help you find the right service. Cambridge Middle East offers three:\n- [Study abroad in Germany](${lp(R.studyAbroad, lang)}): from academic assessment and programme selection to the university application, student visa support and pre-departure arrangements.\n- [Language courses](${lp(R.languages, lang)}): English and German courses, IELTS preparation and help registering for English tests.\n- [Professional and corporate training](${lp(R.training, lang)}): practical programmes for individuals, teams and organisations.\n\nWhat is your main goal? Pick an option below or tell me in your own words.`,
+    fr: `Je peux vous aider à trouver le bon service. Cambridge Middle East en propose trois :\n- [Études en Allemagne](${lp(R.studyAbroad, lang)}) : de l'évaluation académique et du choix du programme jusqu'à la candidature, au visa étudiant et à la préparation du départ.\n- [Cours de langues](${lp(R.languages, lang)}) : anglais et allemand, préparation à l'IELTS et aide à l'inscription aux tests d'anglais.\n- [Formation professionnelle et en entreprise](${lp(R.training, lang)}) : programmes pratiques pour les personnes, les équipes et les organisations.\n\nQuel est votre objectif principal ? Choisissez une option ci-dessous ou décrivez-le avec vos mots.`,
+    ar: `يمكنني مساعدتك في اختيار الخدمة المناسبة. تقدّم كامبريدج ميدل إيست ثلاث خدمات:\n- [الدراسة في ألمانيا](${lp(R.studyAbroad, lang)}): من التقييم الأكاديمي واختيار البرنامج إلى التقديم للجامعة ودعم تأشيرة الطالب وترتيبات ما قبل السفر.\n- [دورات اللغة](${lp(R.languages, lang)}): دورات الإنجليزية والألمانية، والتحضير لاختبار IELTS، والمساعدة في التسجيل لاختبارات اللغة الإنجليزية.\n- [التدريب المهني وتدريب الشركات](${lp(R.training, lang)}): برامج عملية للأفراد والفرق والمؤسسات.\n\nما هدفك الرئيسي؟ اختر أحد الخيارات أدناه أو اكتبه بكلماتك.`,
+  }[lang];
+}
+
+/** Fees are not published: say so plainly and hand over to the team (never guess a price). */
+export function priceAnswer(lang: Lang, service?: FormService): string {
+  const head = {
+    en: `Fees are not published on the website, because they depend on the service, programme, level and format. Our team will give you the current fees and options. You can ask through the [enquiry form](${formLink(lang, service)}) or directly:`,
+    fr: `Les tarifs ne sont pas publiés sur le site, car ils dépendent du service, du programme, du niveau et du format. Notre équipe vous indiquera les tarifs actuels. Demandez-les via le [formulaire](${formLink(lang, service)}) ou directement :`,
+    ar: `الرسوم غير منشورة على الموقع لأنها تختلف بحسب الخدمة والبرنامج والمستوى وطريقة التقديم. سيزوّدك فريقنا بالرسوم والخيارات الحالية. يمكنك السؤال عبر [نموذج الاستفسار](${formLink(lang, service)}) أو مباشرة:`,
+  }[lang];
+  return `${head}\n${contactAnswer(lang).split("\n").slice(1, 3).join("\n")}`;
+}
+
+export const GUIDE_SUGGESTIONS: Record<Lang, string[]> = {
+  en: ["I want to study in Germany", "I want to learn English or German", "My company needs training"],
+  fr: ["Je veux étudier en Allemagne", "Je veux apprendre l'anglais ou l'allemand", "Mon entreprise a besoin d'une formation"],
+  ar: ["أريد الدراسة في ألمانيا", "أريد تعلّم الإنجليزية أو الألمانية", "شركتي تحتاج إلى تدريب"],
+};
+export const REGISTER_SUGGESTIONS: Record<Lang, string[]> = {
+  en: ["What documents do I need for a German university?", "Which study programmes are available?", "Help me choose a service"],
+  fr: ["Quels documents pour une université allemande ?", "Quels programmes d'études existent ?", "Aidez-moi à choisir un service"],
+  ar: ["ما المستندات المطلوبة للتقديم إلى جامعة ألمانية؟", "ما هي البرامج الدراسية المتاحة؟", "ساعدني في اختيار الخدمة"],
+};

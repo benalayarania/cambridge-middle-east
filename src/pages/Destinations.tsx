@@ -1,4 +1,4 @@
-import { CityCard, ConsultCard, CTA, Section } from "../components/ui";
+import { CityCard, ConsultCard, CTA, PhotoCredits, Section } from "../components/ui";
 import { DestinationCarousel } from "../components/DestinationCarousel";
 import { useLang } from "../lib/i18n";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -9,6 +9,7 @@ import { R } from "../lib/routes";
 export default function Destinations() {
   const { t } = useLang();
   const d = t.destinations;
+  const s = t.studyAbroad;
   usePageTitle(d.heroTitle);
   return (
     <>
@@ -19,7 +20,7 @@ export default function Destinations() {
               <span className="block">{d.titleA}</span>
               <span className="block text-brand-red md:ps-[11rem]">{d.titleB}</span>
             </h1>
-            <p data-seo-description className="sr-only">{d.intro}</p>
+            <p data-seo-description className="mt-4 max-w-2xl text-pretty text-sm leading-relaxed text-navy-900/85 md:text-base">{d.intro}</p>
           </div>
           <div className="pointer-events-none absolute top-2 end-0 hidden w-[14%] md:block" aria-hidden>
             <img src={img.plane} {...wh(img.plane)} sizes="25vw" alt="" className="w-full -rotate-3 rtl:-scale-x-100" />
@@ -29,7 +30,11 @@ export default function Destinations() {
         <div className="mt-6 md:mt-4">
           <DestinationCarousel
             variant="detail"
-            items={t.home.destCards}
+            items={t.home.destCards.map((card) => {
+              const f = d.featured.find((x) => x.key === card.key);
+              const name = f?.title ?? card.label;
+              return { ...card, intro: f?.text, ask: { label: s.askCity.replace("{city}", name), message: s.cityMessage.replace("{city}", name) } };
+            })}
             title={`${d.titleA} ${d.titleB}`}
             uniLabel={d.uniLabel}
             uniPending={d.uniPending}
@@ -55,6 +60,7 @@ export default function Destinations() {
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {t.cities.map((c) => <CityCard key={c.key} cityKey={c.key} name={c.name} text={c.text} />)}
         </ul>
+        <PhotoCredits />
         <div className="mt-8 text-center"><CTA to={R.programmes} variant="goldOutline" icon={false}>{d.optionsCta}</CTA></div>
       </Section>
       <Section className="!pt-0"><ConsultCard title={t.about.ctaTitle} text={t.about.ctaText} /></Section>

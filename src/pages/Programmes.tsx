@@ -182,7 +182,7 @@ export function ProgrammeDetail({ level }: { level: Level }) {
   const p = t.programmes;
   const area: ProgrammeArea | undefined = findArea(level, slug);
   const title = area ? p.areas[areaKey(level, slug)]?.title : undefined;
-  usePageTitle(title);
+  usePageTitle(title && `${title} – ${p.levels[level].short}`); // the same subject exists at both levels
   if (!area || !title) return <Navigate to={`${t.lang === "ar" ? "/ar" : ""}/404`} replace />;
 
   const heroImage = areaImage(level, slug);

@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { AlertCircle, Check, ChevronLeft, ChevronRight, Mail, Phone } from "lucide-react";
+import { AlertCircle, Check, ChevronLeft, ChevronRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { LocationCard } from "../components/LocationCard";
 import { CTA } from "../components/ui";
 import { Ambient } from "../components/Ambient";
@@ -56,14 +56,20 @@ export default function Contact() {
   const isAr = lang === "ar";
   usePageTitle(c.title);
   const navigate = useNavigate();
-  const prefill = (useLocation().state as { message?: string } | null)?.message ?? "";
+  const location = useLocation();
+  const prefill = (location.state as { message?: string } | null)?.message ?? "";
+  // ?service=languages (links from the assistant and the destination cards) pre-selects that service
+  const askedService = new URLSearchParams(location.search).get("service") ?? "";
+  const initialService = Object.prototype.hasOwnProperty.call(c.form.services, askedService) ? askedService : "";
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
 
-  const [values, setValues] = useState<Enquiry>({ fullName: "", phone: "", email: "", service: "", date: "", message: prefill });
+  const [values, setValues] = useState<Enquiry>({ fullName: "", phone: "", email: "", service: initialService, date: "", message: prefill });
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState("");
   const [sending, setSending] = useState(false);
+  /** Online sending is not set up (static hosting without a form endpoint): offer to send the same request by WhatsApp or email. */
+  const [manual, setManual] = useState<{ whatsapp: string; email: string } | null>(null);
 
   const validate = (v: Enquiry): Errors => {
     const e: Errors = {};
@@ -79,12 +85,14 @@ export default function Contact() {
   const set = (k: keyof Enquiry) => (ev: { target: { value: string } }) => {
     const next = { ...values, [k]: ev.target.value };
     setValues(next);
+    setManual(null);
     if (errors[k]) setErrors(validate(next) as Errors);
   };
 
   const onSubmit = async (ev: FormEvent) => {
     ev.preventDefault();
     setFormError("");
+    setManual(null);
     const found = validate(values);
     setErrors(found);
     if (Object.keys(found).length) {
@@ -97,7 +105,22 @@ export default function Contact() {
     const res = await submitEnquiry({ ...values, fullName: values.fullName.trim(), email: values.email.trim(), phone: values.phone.trim() }, lang);
     setSending(false);
     if (!res.ok) {
-      setFormError(res.reason === "notConfigured" ? c.errors.notConfigured : c.errors.failed);
+      if (res.reason === "notConfigured") {
+        const lines = [
+          c.manual.heading,
+          `${c.form.fullName}: ${values.fullName.trim()}`,
+          `${c.form.phone}: ${values.phone.trim()}`,
+          `${c.form.email}: ${values.email.trim()}`,
+          `${c.form.service}: ${c.form.services[values.service as keyof typeof c.form.services] ?? values.service}`,
+          values.date ? `${c.form.date}: ${values.date}` : "",
+          values.message.trim() ? `${c.form.message}: ${values.message.trim()}` : "",
+        ].filter(Boolean).join("\n");
+        const waNumber = siteConfig.whatsapp.replace(/\D/g, "");
+        setManual({
+          whatsapp: `https://wa.me/${waNumber}?text=${encodeURIComponent(lines)}`,
+          email: `mailto:${siteConfig.email}?subject=${encodeURIComponent(c.manual.heading)}&body=${encodeURIComponent(lines)}`,
+        });
+      } else setFormError(c.errors.failed);
       return;
     }
     navigate(path(R.confirmation), { state: { name: values.fullName.trim().split(/\s+/)[0], date: values.date, delivered: res.delivered } });
@@ -123,6 +146,25 @@ export default function Contact() {
             {isAr && <p data-seo-description className="sr-only">{c.heroText}</p>}
             <p className="mb-6 mt-4 max-w-md text-sm text-navy-900 md:text-base">{c.sendText}</p>
 
+            {manual && (
+              <div role="status" className="mb-5 rounded-xl border border-gold-500 bg-cream p-4 text-sm text-navy-900">
+                <p className="font-bold">{c.manual.title}</p>
+                <p className="mt-1">{c.manual.text}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {siteConfig.whatsapp && (
+                    <a href={manual.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand-red px-4 py-2 font-bold text-white hover:bg-brand-red-dark">
+                      <MessageCircle className="h-4 w-4" aria-hidden />{c.manual.whatsapp}
+                    </a>
+                  )}
+                  {siteConfig.email && (
+                    <a href={manual.email} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-navy-900 bg-white px-4 py-2 font-bold text-navy-900 hover:bg-navy-900 hover:text-white">
+                      <Mail className="h-4 w-4" aria-hidden />{c.manual.email}
+                    </a>
+                  )}
+                </div>
+                <p className="mt-3 text-xs text-navy-900/75">{c.manual.note}</p>
+              </div>
+            )}
             {formError && (
               <div role="alert" className="mb-5 flex items-start gap-2 rounded-xl border border-brand-red bg-brand-red/5 p-3 text-sm font-semibold text-brand-red">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />{formError}
@@ -199,6 +241,7 @@ export default function Contact() {
               <ul className="mt-5 space-y-1 text-sm">
                 {siteConfig.email && <li className="flex items-center gap-3"><Mail className="h-4 w-4 shrink-0 text-gold-300" aria-hidden /><span>{c.emailLabel}</span> <a className="inline-flex min-h-9 items-center hover:text-gold-300" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>}
                 {siteConfig.phone && <li className="flex items-center gap-3"><Phone className="h-4 w-4 shrink-0 text-gold-300" aria-hidden /><span>{c.phoneLabel}</span> <a dir="ltr" className="inline-flex min-h-9 items-center hover:text-gold-300" href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>{siteConfig.phone}</a></li>}
+                {siteConfig.whatsapp && <li className="flex items-center gap-3"><MessageCircle className="h-4 w-4 shrink-0 text-gold-300" aria-hidden /><a className="inline-flex min-h-9 items-center font-semibold underline underline-offset-2 hover:text-gold-300" href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer">{t.footer.whatsappChat}</a></li>}
               </ul>
               <div className="mt-3"><LocationCard variant="inline" /></div>
             </div>

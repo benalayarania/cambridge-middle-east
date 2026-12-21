@@ -88,6 +88,8 @@ export function tokenize(text: string, lang: "en" | "ar" | "fr"): string[] {
     if (/[\u0600-\u06FF]/.test(w0)) {
       const w = normaliseArabic(w0);
       if (AR_STOP.has(w0) || AR_STOP.has(w) || w.length < 2) continue;
+      // "وما", "فهل", "وكيف": a stop word with the conjunction و / ف attached is still a stop word
+      if (/^[وف]/.test(w) && (AR_STOP.has(w0.slice(1)) || AR_STOP.has(w.slice(1)))) continue;
       const st = stemAr(w0);
       if (AR_STOP.has(st)) continue;
       out.push("ar:" + st);
@@ -190,13 +192,17 @@ export function search(query: string, { lang, k = 5, context = [] }: SearchOptio
   let terms = fixTypos(tokenize(query, qLang), idx);
   // A very short follow-up ("and the fees?") borrows the topic words of the previous question.
   if (terms.length < 2 && context.length) terms = [...terms, ...fixTypos(tokenize(context.join(" "), qLang), idx)];
-  terms = [...new Set(terms)].filter((t) => idx.df.has(t) || t.replace(/^ar:/, "").length > 3);
+  terms = [...new Set(terms)];
+  // Short words the website never uses ("won", "cup") are not searched for, but they still count as unanswered parts of the
+  // question, at half weight: otherwise "Who won the world cup?" would look fully answered by a passage about "World Music".
+  const shortUnknown = terms.filter((t) => !idx.df.has(t) && t.replace(/^ar:/, "").length === 3).length;
+  terms = terms.filter((t) => idx.df.has(t) || t.replace(/^ar:/, "").length > 3);
   if (!terms.length) return [];
   const N = idx.chunks.length;
   const idf = (t: string) => Math.log(1 + (N - (idx.df.get(t) ?? 0) + 0.5) / ((idx.df.get(t) ?? 0) + 0.5));
   const unknownIdf = Math.log(1 + N + 0.5);
   const countable = terms.filter((t) => !WEAK.has(t));
-  const totalIdf = (countable.length ? countable : terms).reduce((a, t) => a + (idx.df.has(t) ? idf(t) : unknownIdf), 0);
+  const totalIdf = (countable.length ? countable : terms).reduce((a, t) => a + (idx.df.has(t) ? idf(t) : unknownIdf), 0) + shortUnknown * unknownIdf * 0.5;
   const k1 = 1.4, b = 0.7;
   const hits: Hit[] = [];
   idx.chunks.forEach((chunk, i) => {

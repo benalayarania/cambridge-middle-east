@@ -51,6 +51,9 @@ export function Footer() {
               {c.phone && (
                 <li className="flex items-center gap-3"><Phone className="h-4 w-4 shrink-0 text-gold-400" aria-hidden /><a href={`tel:${c.phone.replace(/\s/g, "")}`} dir="ltr" className="foot-link inline-flex min-h-11 items-center">{c.phone}</a></li>
               )}
+              {c.whatsapp && (
+                <li className="flex items-center gap-3"><WhatsApp className="h-4 w-4 shrink-0 text-gold-400" /><a href={c.whatsapp} target="_blank" rel="noopener noreferrer" className="foot-link inline-flex min-h-11 items-center">{f.whatsappChat}</a></li>
+              )}
               {c.email && (
                 <li className="flex items-center gap-3"><Mail className="h-4 w-4 shrink-0 text-gold-400" aria-hidden /><a href={`mailto:${c.email}`} className="foot-link inline-flex min-h-11 items-center">{c.email}</a></li>
               )}

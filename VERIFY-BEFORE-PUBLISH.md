@@ -50,3 +50,11 @@
 - A "Join our WhatsApp Community" button sits under the icons (AR: "انضم إلى مجتمعنا على واتساب"). **Arabic wording needs a native-speaker check.**
 - The old YouTube icon was removed from the display because no YouTube URL exists. Put one in `siteConfig.youtube` to bring it back.
 - The sandbox cannot reach external sites: hrefs/targets were verified in the DOM, but please click each link once on the live site.
+
+## Audit and Study Abroad / Destinations update (21 Dec 2026)
+- **City descriptions completed.** Figma cut all 19 city texts off with "…". Each sentence was completed from its visible start, keeping its meaning and adding only general facts (location, well-known university, regional economy). No fees, rankings or admission claims. Arabic written to match. Please have both read once.
+- **9 city photos added** (Hamm, Heide, Heidelberg, Karlsruhe, Leipzig, Leverkusen, Munich, Stuttgart, Tübingen) from Wikimedia Commons with CC BY / CC BY-SA / public-domain licences. Attribution is under "Photo credits" on Study Abroad and Destinations. Details: `docs/IMAGE-CREDITS.md`. Replace them with your own photos at any time.
+- **Confirmation page wording.** It said "Your appointment is booked", but the form only sends a request. It now says "Your request has been received" and that the advisor will contact the visitor to confirm. Opening /confirmation directly now leads to the contact form.
+- **The live site has no form endpoint** (`VITE_FORM_ENDPOINT`). Until one is set, a valid form offers "Send on WhatsApp" / "Send by email" with the request filled in, and the visitor sends it from their own app. To receive submissions directly, set a form endpoint (e.g. Formspree or your own API) as a repository variable and use it in the deploy workflow.
+- **"Draft content – to be confirmed"** still shows under the city and destination lists (`siteConfig.showDraftNotices`). Switch it off once the texts above are approved.
+- **University lists** for NRW, Berlin and Cologne are still "to be confirmed". Figma's names looked like placeholders.
