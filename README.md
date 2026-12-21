@@ -28,6 +28,8 @@ npm run build && npm start   # production server (site + API)
 ```
 Full documentation – architecture, providers, deployment, security, limits: [`docs/AI-ASSISTANT.md`](docs/AI-ASSISTANT.md).
 
+Motion layer (background atmosphere, paper plane) and image notes: [`docs/MOTION-AND-IMAGES.md`](docs/MOTION-AND-IMAGES.md).
+
 ## What is in the site (33 routes × 2 languages = 66 pages)
 
 | Area | Routes |

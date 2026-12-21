@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
+import { useLayoutEffect, useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import { ChevronLeft, ChevronRight, GraduationCap, Pause, Play } from "lucide-react";
 import { LLink, CTA } from "./ui";
 import { useLang } from "../lib/i18n";
@@ -47,7 +47,8 @@ export function DestinationCarousel({
   const setBoth = (v: number) => { posRef.current = v; setPos(v); };
 
   // card size from the available width, so the centre card and its neighbours stay visible on every screen
-  useEffect(() => {
+  // (layout effect: measured before the first paint, so the cards never visibly jump from the default size)
+  useLayoutEffect(() => {
     const el = stage.current;
     if (!el) return;
     const measure = () => setCardW(detail ? clamp(el.clientWidth * 0.72, 250, 800) : training ? clamp(el.clientWidth * 0.62, 230, 440) : clamp(el.clientWidth * 0.68, 230, 420));
