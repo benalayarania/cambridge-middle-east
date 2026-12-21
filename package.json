@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "start": "tsx server/index.ts",
     "kb:export": "tsx scripts/export-knowledge.ts",
-    "test:ai": "tsx --test server/tests/assistant.test.ts server/tests/providers.test.ts server/tests/local.test.ts server/tests/arabic.test.ts",
+    "test:ai": "tsx --test server/tests/assistant.test.ts server/tests/providers.test.ts server/tests/local.test.ts server/tests/arabic.test.ts server/tests/guided.test.ts",
     "typecheck": "tsc -b && tsc -p tsconfig.server.json"
   },
   "dependencies": {

@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { Info } from "lucide-react";
 import { CTA } from "../components/ui";
 import { Ambient } from "../components/Ambient";
@@ -10,10 +10,13 @@ import logo from "../assets/images/logo.webp";
 interface State { name?: string; date?: string; delivered?: boolean }
 
 export default function Confirmation() {
-  const { t, lang } = useLang();
+  const { t, lang, path } = useLang();
   const c = t.confirmation;
   usePageTitle(c.thanksGeneric);
   const state = (useLocation().state ?? {}) as State;
+
+  // Opened directly (no form was sent): there is nothing to confirm, so go to the contact form instead.
+  if (state.delivered === undefined) return <Navigate to={path(R.contact)} replace />;
 
   const date = state.date
     ? new Intl.DateTimeFormat(lang === "ar" ? "ar-QA-u-nu-latn" : "en-GB", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(state.date + "T00:00:00Z"))
