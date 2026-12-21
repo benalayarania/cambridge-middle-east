@@ -10,6 +10,6 @@ export const contactInfo = {
     facebook: "https://www.facebook.com/profile.php?id=61594639690291",
     instagram: "https://www.instagram.com/cambridge.middle.east/",
     tiktok: "https://www.tiktok.com/@cmetcqa1?lang=en",
-    linkedin: "https://www.linkedin.com/in/cambridge-middle-east-4a1a7543a/",
+    linkedin: "https://www.linkedin.com/company/cambridge-middle-east/",
   },
 } as const;
