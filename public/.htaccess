@@ -1,0 +1,41 @@
+# Cambridge Middle East website: settings for Apache / cPanel / LiteSpeed hosting.
+# Copied into dist/ by the build. Upload it together with the other files (it is a "hidden" file: show hidden files in the file manager).
+
+# 1. Always use HTTPS (remove these 3 lines only if the host already forces HTTPS and you see a redirect loop).
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Single-page app: every address that is not a real file (/about, /ar/contact ...) is answered by index.html.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
+
+# 3. Security headers (the same rules the pages also carry as <meta> tags).
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  # index.html must never be cached, so visitors always get the newest version after an update
+  <FilesMatch "index\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # files in /assets have a fingerprint in their name, so they can be cached for a year
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
+
+# 4. Correct file types and compression.
+AddType image/webp .webp
+AddType font/woff2 .woff2
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+# 5. Do not list folder contents.
+Options -Indexes
