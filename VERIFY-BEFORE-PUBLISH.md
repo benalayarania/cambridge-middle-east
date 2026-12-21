@@ -70,3 +70,18 @@ Source: the client's Word files "Contact us", "Frequently Asked Questions", "Stu
 - **Photo credits** removed from the pages at the client's request. Photos added by us are public domain / CC0 (no credit needed), except **Hamm and Heide**: no public-domain photo of these towns exists, and their licences (CC BY-SA 3.0, CC BY 4.0) require a credit, so a small line sits on those two photos only. Send your own photos of Hamm and Heide to remove it. Sources are listed in the audit report.
 - **14 programme photos added**: the 7 postgraduate subject cards and the 7 MBA cards had empty gold blocks (as in Figma). All CC0.
 - **Arabic** translations of the new texts (training details, stage descriptions, city texts) need a native-speaker check.
+
+## Founder review (21 Dec 2026): needs founder approval
+Full list with explanations: `docs/Cambridge-Middle-East-Website-Deployment-and-Handover-Guide.pdf`, Part 2.
+1. Phone: document says +974 7750 0252, an earlier confirmation said 0232 (site uses 0252).
+2. "Guaranteed Admission in public universities" on the home destination cards has no conditions; the company documents tie the guarantee to the preparatory pathway.
+3. Facebook (profile.php?id=) and LinkedIn (/in/) links look like personal profiles, not company pages.
+4. Partner and accreditation logos: confirm each relationship and permission to display the logo.
+5. "Draft content – to be confirmed" notes and "University list to be confirmed": supply lists or approve removal.
+6. Footer Terms / Privacy / Disclaimer are words without pages: supply texts or approve removal.
+7. Office address shows only "Doha, Qatar".
+8. Email optional on the form.
+9. Form service and receiving inbox.
+10. Replacing the current Manus website on cme-qatar.com.
+11. Native Arabic review of the new texts.
+12. Own photos for Hamm and Heide (to remove the small credit).

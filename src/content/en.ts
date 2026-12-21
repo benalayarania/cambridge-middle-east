@@ -21,7 +21,7 @@ export const en = {
   lang: "en",
   dir: "ltr",
   siteName: "Cambridge Middle East",
-  legalName: "Cambridge Middle East Training & Consultations W.L.L",
+  legalName: "Cambridge Middle East Training & Consultations W.L.L.",
   skip: "Skip to main content",
   draftNotice: "Draft content – to be confirmed",
 
@@ -90,7 +90,7 @@ export const en = {
     titleA: "EDUCATION CONSULTANCY|IN DOHA FOR",
     titleGold: "ADMISSION",
     titleB: "TO GERMAN UNIVERSITIES",
-    text: "Cambridge Middle East Training & Consultations W.L.L guides students and parents through every stage of admission to German universities: programme selection, application, visa preparation and language training.",
+    text: "Cambridge Middle East Training & Consultations W.L.L. guides students and parents through every stage of admission to German universities: programme selection, application, visa preparation and language training.",
     cards: [
       {
         key: "studyAbroad",
