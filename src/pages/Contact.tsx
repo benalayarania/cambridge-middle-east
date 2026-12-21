@@ -1,22 +1,59 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { AlertCircle, Check, Mail, Phone } from "lucide-react";
+import { AlertCircle, Check, ChevronLeft, ChevronRight, Mail, Phone } from "lucide-react";
 import { LocationCard } from "../components/LocationCard";
 import { CTA } from "../components/ui";
+import { Ambient } from "../components/Ambient";
 import { useLang } from "../lib/i18n";
 import { usePageTitle } from "../lib/usePageTitle";
 import { siteConfig } from "../lib/siteConfig";
 import { submitEnquiry, type Enquiry } from "../lib/submit";
 import heroImg from "../assets/images/contact/hero.webp";
 import mapImg from "../assets/images/contact/map.webp";
+import gradImg from "../assets/images/graduate-celebration.webp";
 import { R } from "../lib/routes";
 
 type Errors = Partial<Record<keyof Enquiry, string>>;
 const todayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
+
+function MiniCalendar({ value, onChange, lang, label }: { value: string; onChange: (v: string) => void; lang: string; label: string }) {
+  const min = todayISO();
+  const base = value ? new Date(value + "T00:00:00") : new Date(min + "T00:00:00");
+  const [view, setView] = useState({ y: base.getFullYear(), m: base.getMonth() });
+  const locale = lang === "ar" ? "ar-QA-u-nu-latn" : "en-GB";
+  const monthName = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(new Date(view.y, view.m, 1));
+  const weekdays = Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(locale, { weekday: "narrow" }).format(new Date(2024, 0, 7 + i)));
+  const lead = new Date(view.y, view.m, 1).getDay();
+  const days = new Date(view.y, view.m + 1, 0).getDate();
+  const iso = (d: number) => `${view.y}-${String(view.m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  const move = (n: number) => setView(({ y, m }) => { const d = new Date(y, m + n, 1); return { y: d.getFullYear(), m: d.getMonth() }; });
+  return (
+    <div role="group" aria-label={label} className="w-full max-w-[17.5rem] rounded-xl border-2 border-navy-900/80 bg-white p-3 shadow-[0_8px_20px_-10px_rgba(0,27,74,.35)]">
+      <div className="mb-2 flex items-center justify-between text-navy-900">
+        <button type="button" onClick={() => move(-1)} aria-label="Previous month" className="grid h-8 w-8 place-items-center rounded-full hover:bg-gold-300/40"><ChevronRight className="h-4 w-4 ltr:hidden" aria-hidden /><ChevronLeft className="h-4 w-4 rtl:hidden" aria-hidden /></button>
+        <span className="text-sm font-bold" aria-live="polite">{monthName}</span>
+        <button type="button" onClick={() => move(1)} aria-label="Next month" className="grid h-8 w-8 place-items-center rounded-full hover:bg-gold-300/40"><ChevronLeft className="h-4 w-4 ltr:hidden" aria-hidden /><ChevronRight className="h-4 w-4 rtl:hidden" aria-hidden /></button>
+      </div>
+      <div className="grid grid-cols-7 text-center text-[11px] font-semibold text-gold-600" aria-hidden>{weekdays.map((w, i) => <span key={i} className="py-1">{w}</span>)}</div>
+      <div className="grid grid-cols-7 gap-y-0.5 text-center text-xs text-navy-900">
+        {Array.from({ length: lead }, (_, i) => <span key={`e${i}`} />)}
+        {Array.from({ length: days }, (_, i) => {
+          const d = i + 1, v = iso(d), past = v < min, sel = v === value;
+          return (
+            <button key={d} type="button" disabled={past} aria-pressed={sel} onClick={() => onChange(sel ? "" : v)}
+              className={`mx-auto grid h-8 w-8 place-items-center rounded-full font-semibold transition-colors ${sel ? "bg-brand-red text-white" : past ? "text-navy-900/30" : "hover:bg-gold-300/40"}`}>{d}</button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function Contact() {
   const { t, lang, path } = useLang();
   const c = t.contact;
+  const isAr = lang === "ar";
   usePageTitle(c.title);
   const navigate = useNavigate();
   const prefill = (useLocation().state as { message?: string } | null)?.message ?? "";
@@ -73,26 +110,17 @@ export default function Contact() {
   const aria = (k: keyof Enquiry) => ({ "aria-invalid": !!errors[k], "aria-describedby": errors[k] ? `${uid}-${k}-err` : undefined });
   const label = "mb-1.5 block text-sm font-bold text-navy-900";
 
-  return (
-    <>
-      <section className="relative isolate overflow-hidden bg-navy-900 text-center text-white">
-        <img src={heroImg} alt="" loading="eager" className="absolute inset-y-0 end-0 -z-20 h-full w-full object-cover object-[70%_35%] md:w-3/4" />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,27,74,.97),rgba(0,27,74,.9)_45%,rgba(0,27,74,.7))] rtl:bg-[linear-gradient(270deg,rgba(0,27,74,.97),rgba(0,27,74,.9)_45%,rgba(0,27,74,.7))]" />
-        <div className="container-cme py-10 md:py-14">
-          <h1 className="mx-auto max-w-4xl text-balance font-display text-2xl font-bold uppercase leading-tight sm:text-3xl md:text-[2.6rem]">
-            <span className="text-gold-300">{c.heroGold}</span> {c.heroWhite}
-          </h1>
-          <p data-seo-description className="mx-auto mt-4 max-w-3xl text-pretty text-sm text-white/90 md:text-base">{c.heroText}</p>
-        </div>
-      </section>
-
-      <section className="pattern-soft bg-white py-10 md:py-14">
-        <div className="container-cme grid items-start gap-10 lg:grid-cols-[1fr_27rem] xl:grid-cols-[1fr_30rem]">
-          <form ref={formRef} onSubmit={onSubmit} noValidate>
-            <h2 className="text-balance text-2xl font-extrabold uppercase leading-tight text-navy-900 md:text-[2.5rem]">
-              {c.sendA} <span className="text-brand-red">{c.sendRed}</span>
-            </h2>
+  const formEl = (
+          <form ref={formRef} onSubmit={onSubmit} noValidate className="w-full">
+            {isAr ? (
+              <h1 className="text-balance font-display text-3xl font-extrabold leading-tight text-navy-900 md:text-5xl">{c.sendA} {c.sendRed}</h1>
+            ) : (
+              <h2 className="text-balance text-2xl font-extrabold uppercase leading-tight text-navy-900 md:text-[2.5rem]">
+                {c.sendA} <span className="text-brand-red">{c.sendRed}</span>
+              </h2>
+            )}
             <span className="mt-3 block h-0.5 w-full max-w-md bg-gradient-to-r from-gold-500 to-transparent rtl:bg-gradient-to-l" aria-hidden />
+            {isAr && <p data-seo-description className="sr-only">{c.heroText}</p>}
             <p className="mb-6 mt-4 max-w-md text-sm text-navy-900 md:text-base">{c.sendText}</p>
 
             {formError && (
@@ -101,7 +129,7 @@ export default function Contact() {
               </div>
             )}
 
-            <div className="space-y-5">
+            <div className={isAr ? "grid gap-5 sm:grid-cols-2" : "space-y-5"}>
               <div>
                 <label htmlFor={`${uid}-fullName`} className={label}>{c.form.fullName}</label>
                 <input id={`${uid}-fullName`} name="fullName" autoComplete="name" placeholder={c.form.fullNamePlaceholder} value={values.fullName} onChange={set("fullName")} className={input("fullName")} {...aria("fullName")} />
@@ -112,12 +140,12 @@ export default function Contact() {
                 <input id={`${uid}-phone`} name="phone" type="tel" dir="ltr" autoComplete="tel" inputMode="tel" placeholder="+974 123 456 789" value={values.phone} onChange={set("phone")} className={`${input("phone")} text-start`} {...aria("phone")} />
                 {err("phone")}
               </div>
-              <div>
+              <div className={isAr ? "sm:col-span-2" : undefined}>
                 <label htmlFor={`${uid}-email`} className={label}>{c.form.email}</label>
                 <input id={`${uid}-email`} name="email" type="email" dir="ltr" autoComplete="email" value={values.email} onChange={set("email")} className={`${input("email")} text-start`} {...aria("email")} />
                 {err("email")}
               </div>
-              <fieldset aria-describedby={errors.service ? `${uid}-service-err` : undefined}>
+              <fieldset className={isAr ? "sm:col-span-2" : undefined} aria-describedby={errors.service ? `${uid}-service-err` : undefined}>
                 <legend className={label}>{c.form.service}</legend>
                 <div className="space-y-2">
                   {Object.entries(c.form.services).map(([k, v]) => (
@@ -132,12 +160,21 @@ export default function Contact() {
                 </div>
                 {err("service")}
               </fieldset>
+              {isAr ? (
+                <div className="sm:col-span-2">
+                  <span className={label}>{c.form.date} <span className="font-normal text-navy-900/70">({c.form.optional})</span></span>
+                  <MiniCalendar value={values.date} onChange={(v) => { const next = { ...values, date: v }; setValues(next); if (errors.date) setErrors(validate(next)); }} lang={lang} label={c.form.date} />
+                  <input type="hidden" name="date" value={values.date} />
+                  {err("date")}
+                </div>
+              ) : (
               <div>
                 <label htmlFor={`${uid}-date`} className={label}>{c.form.date} <span className="font-normal text-navy-900/70">({c.form.optional})</span></label>
                 <input id={`${uid}-date`} name="date" type="date" min={todayISO()} value={values.date} onChange={set("date")} className={`${input("date")} md:max-w-xs`} {...aria("date")} />
                 {err("date")}
               </div>
-              <div>
+              )}
+              <div className={isAr ? "sm:col-span-2" : undefined}>
                 <label htmlFor={`${uid}-message`} className={label}>{c.form.message} <span className="font-normal text-navy-900/70">({c.form.optional})</span></label>
                 <textarea id={`${uid}-message`} name="message" rows={4} placeholder={c.form.messagePlaceholder} value={values.message} onChange={set("message")} className={input("message")} />
               </div>
@@ -147,7 +184,8 @@ export default function Contact() {
               <CTA type="submit" icon={false} disabled={sending} className="min-w-32">{sending ? t.buttons.sending : t.buttons.submit}</CTA>
             </div>
           </form>
-
+  );
+  const asideEl = (
           <aside className="overflow-hidden rounded-3xl border border-gold-500 bg-navy-900 shadow-[0_10px_30px_-12px_rgba(0,27,74,.45)]">
             <a href={siteConfig.mapsUrl} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden className="block">
               <img src={mapImg} alt="" loading="lazy" width={678} height={452} className="aspect-[3/2] w-full object-cover" />
@@ -165,6 +203,45 @@ export default function Contact() {
               <div className="mt-3"><LocationCard variant="inline" /></div>
             </div>
           </aside>
+  );
+
+  if (isAr) {
+    return (
+      <>
+        <section className="pattern-soft relative isolate bg-white py-10 md:py-16">
+          <Ambient kind="orbs" />
+          <div className="container-cme grid items-center gap-10 lg:grid-cols-[1fr_21rem] xl:grid-cols-[1fr_23rem] lg:gap-16">
+            {formEl}
+            <div className="mx-auto hidden w-full max-w-sm overflow-hidden rounded-[2rem] border-[3px] border-gold-500 shadow-[0_18px_40px_-20px_rgba(0,27,74,.5)] lg:block">
+              <img src={gradImg} alt="" loading="eager" width={1600} height={914} className="aspect-[9/16] w-full object-cover object-[58%_30%]" />
+            </div>
+          </div>
+        </section>
+        <section className="bg-white pb-14">
+          <div className="container-cme"><div className="mx-auto max-w-xl">{asideEl}</div></div>
+        </section>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <section className="relative isolate overflow-hidden bg-navy-900 text-center text-white">
+        <img src={heroImg} alt="" loading="eager" className="absolute inset-y-0 end-0 -z-20 h-full w-full object-cover object-[70%_35%] md:w-3/4" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,27,74,.97),rgba(0,27,74,.9)_45%,rgba(0,27,74,.7))] rtl:bg-[linear-gradient(270deg,rgba(0,27,74,.97),rgba(0,27,74,.9)_45%,rgba(0,27,74,.7))]" />
+        <div className="container-cme py-10 md:py-14">
+          <h1 className="mx-auto max-w-4xl text-balance font-display text-2xl font-bold uppercase leading-tight sm:text-3xl md:text-[2.6rem]">
+            <span className="text-gold-300">{c.heroGold}</span> {c.heroWhite}
+          </h1>
+          <p data-seo-description className="mx-auto mt-4 max-w-3xl text-pretty text-sm text-white/90 md:text-base">{c.heroText}</p>
+        </div>
+      </section>
+
+      <section className="pattern-soft relative isolate bg-white py-10 md:py-14">
+        <Ambient kind="orbs" />
+        <div className="container-cme grid items-start gap-10 lg:grid-cols-[1fr_27rem] xl:grid-cols-[1fr_30rem]">
+          {formEl}
+          {asideEl}
         </div>
       </section>
     </>

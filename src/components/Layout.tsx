@@ -47,7 +47,7 @@ function Shell() {
       <Navbar />
       <main id="main" ref={mainRef} tabIndex={-1}>
         <div key={pathname} className="page-enter">
-        <Suspense fallback={<div className="min-h-[60vh]" role="status" aria-live="polite"><span className="sr-only">{t.nav.loading}</span></div>}>
+        <Suspense fallback={<div className="min-h-[100svh]" role="status" aria-live="polite"><span className="sr-only">{t.nav.loading}</span></div>}>
           <Outlet />
         </Suspense>
         </div>

@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { Eye, Target, Handshake, Check } from "lucide-react";
+import { Eye, Target, Handshake, Check, CircleCheckBig } from "lucide-react";
 import { ConsultCard, CTA, Heading, LLink, Section, Wave } from "../components/ui";
 import { GoldWave } from "../components/GoldWave";
 import { useLang } from "../lib/i18n";
@@ -21,25 +21,15 @@ export default function About() {
 
       {hasTabs && <ConsultancyTabs />}
 
+      {a.extra ? <MissionVision /> : (
       <section className={`relative z-10 pb-14 ${hasTabs ? "pt-16 md:pt-24" : "-mt-6 pt-0 md:-mt-24"}`}>
         <div className="container-cme grid gap-x-6 gap-y-14 md:grid-cols-3">
-          {a.cards.map((c, i) => {
-            const Icon = icons[i];
-            return (
-              <article key={c.title} className="gold-frame relative flex flex-col overflow-visible rounded-[1.6rem] bg-white text-center">
-                <span className="icon-orb absolute -top-9 start-1/2 z-10 grid h-[4.5rem] w-[4.5rem] -translate-x-1/2 place-items-center rounded-full border-[3px] border-white bg-gradient-to-b from-gold-300 via-gold-400 to-gold-600 text-white shadow-lg rtl:translate-x-1/2">
-                  <Icon className="h-8 w-8" aria-hidden />
-                </span>
-                <div className="flex flex-1 flex-col items-center px-7 pb-24 pt-14">
-                  <h2 className="text-xl font-bold uppercase leading-tight text-navy-900 md:text-[1.6rem]">{c.title}</h2>
-                  <p className="mt-4 text-[0.95rem] leading-relaxed text-navy-900/85">{c.text}</p>
-                </div>
-                <GoldWave className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full overflow-hidden rounded-b-[1.6rem]" />
-              </article>
-            );
-          })}
+          {a.cards.map((c, i) => (
+            <InfoCard key={c.title} Icon={icons[i]} title={c.title} text={c.text} className="" />
+          ))}
         </div>
       </section>
+      )}
 
       <Section tone="cream">
         <h2 className="text-center text-2xl font-extrabold text-navy-900 md:text-4xl">{a.valuesTitle}</h2>
@@ -74,12 +64,125 @@ export default function About() {
   );
 }
 
+function InfoCard({ Icon, title, text, className = "" }: { Icon: typeof Eye; title: string; text: string; className?: string }) {
+  return (
+    <article className={`gold-frame relative flex flex-col overflow-visible rounded-[1.6rem] bg-white text-center ${className}`}>
+      <span className="icon-orb absolute -top-9 start-1/2 z-10 grid h-[4.5rem] w-[4.5rem] -translate-x-1/2 place-items-center rounded-full border-[3px] border-white bg-gradient-to-b from-gold-300 via-gold-400 to-gold-600 text-white shadow-lg rtl:translate-x-1/2">
+        <Icon className="h-8 w-8" aria-hidden />
+      </span>
+      <div className="flex flex-1 flex-col items-center px-7 pb-24 pt-14">
+        <h2 className="text-xl font-bold uppercase leading-tight text-navy-900 md:text-[1.6rem]">{title}</h2>
+        <p className="mt-4 text-[0.95rem] leading-relaxed text-navy-900/85">{text}</p>
+      </div>
+      <GoldWave className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full overflow-hidden rounded-b-[1.6rem]" />
+    </article>
+  );
+}
+
+/** English frames 02.01-02.03: Our Mission and Our Vision side by side, then the wide Our Approach card. */
+function MissionVision() {
+  const { t } = useLang();
+  const x = t.about.extra!;
+  return (
+    <section className="relative z-10 pb-14 pt-20 md:pt-28">
+      <div className="container-cme">
+        <div className="grid gap-x-6 gap-y-14 md:grid-cols-2">
+          <InfoCard Icon={Target} title={x.mission.title} text={x.mission.text} />
+          <InfoCard Icon={Eye} title={x.vision.title} text={x.vision.text} />
+        </div>
+        <article className="gold-frame relative mt-20 overflow-visible rounded-[1.6rem] bg-white md:mt-24">
+          <span className="icon-orb absolute -top-9 start-1/2 z-10 grid h-[4.5rem] w-[4.5rem] -translate-x-1/2 place-items-center rounded-full border-[3px] border-white bg-gradient-to-b from-gold-300 via-gold-400 to-gold-600 text-white shadow-lg rtl:translate-x-1/2">
+            <Handshake className="h-8 w-8" aria-hidden />
+          </span>
+          <div className="px-6 pb-28 pt-14 md:px-14">
+            <h2 className="text-center text-xl font-bold uppercase leading-tight text-navy-900 md:text-[1.6rem]">{x.approach.title}</h2>
+            <p className="mt-6 text-pretty leading-relaxed text-navy-900/90 md:text-justify">{x.approach.intro}</p>
+            <div className="mt-6 space-y-6">
+              {x.approach.items.map((it) => (
+                <div key={it.title}>
+                  <h3 className="font-bold text-navy-900">{it.title}</h3>
+                  <p className="mt-1 text-pretty leading-relaxed text-navy-900/90 md:text-justify">{it.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <GoldWave className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full overflow-hidden rounded-b-[1.6rem]" />
+        </article>
+      </div>
+    </section>
+  );
+}
+
+function TrainingPanel() {
+  const { t } = useLang();
+  const x = t.about.extra!.training;
+  return (
+    <>
+      <Heading a={x.titleA} hi={x.titleRed} className="md:text-[2.5rem]" />
+      <span className="mt-3 block h-0.5 w-44 bg-gradient-to-r from-gold-500 to-transparent rtl:bg-gradient-to-l" aria-hidden />
+      <h3 className="mt-8 text-2xl font-medium text-navy-900 md:text-[1.9rem]">{x.subtitle}</h3>
+      <div className="mt-4 max-w-[62rem] space-y-5 leading-[1.7] text-navy-900 md:text-[1.05rem]">
+        {x.intro.map((p) => <p key={p}>{p}</p>)}
+      </div>
+      <ul className="mt-6 space-y-5">
+        {x.items.map((it) => (
+          <li key={it.title} className="flex items-start gap-3">
+            <CircleCheckBig className="mt-1 h-6 w-6 shrink-0 text-brand-red" aria-hidden />
+            <div>
+              <h4 className="text-xl font-bold uppercase leading-tight text-navy-900 md:text-[1.5rem]">{it.title}</h4>
+              <p className="mt-1 max-w-[60rem] leading-relaxed text-navy-900/90">{it.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-8 max-w-[62rem] space-y-5 leading-[1.7] text-navy-900 md:text-[1.05rem]">
+        {x.outro.map((p) => <p key={p}>{p}</p>)}
+      </div>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <CTA to={R.training}>{x.cta1}</CTA>
+        <CTA to={R.contact} variant="goldOutline" icon={false}>{x.cta2}</CTA>
+      </div>
+    </>
+  );
+}
+
+function LanguagePanel() {
+  const { t } = useLang();
+  const x = t.about.extra!.language;
+  const card = (c: { title: string; paragraphs: string[] }) => (
+    <article key={c.title} className="gold-frame flex flex-col rounded-[1.6rem] bg-navy-900 p-7 md:p-8">
+      <h3 className="font-display text-lg font-bold uppercase text-white">{c.title}</h3>
+      <div className="mt-3 space-y-5 text-[0.98rem] leading-relaxed text-gold-300">
+        {c.paragraphs.map((p) => <p key={p}>{p}</p>)}
+      </div>
+    </article>
+  );
+  return (
+    <>
+      <Heading a={x.titleA} hi={x.titleRed} className="md:text-[2.5rem]" />
+      <span className="mt-3 block h-0.5 w-44 bg-gradient-to-r from-gold-500 to-transparent rtl:bg-gradient-to-l" aria-hidden />
+      <h3 className="mt-8 text-2xl font-medium text-navy-900 md:text-[1.9rem]">{x.subtitle}</h3>
+      <div className="mt-4 max-w-[62rem] space-y-5 leading-[1.7] text-navy-900 md:text-[1.05rem]">
+        {x.intro.map((p) => <p key={p}>{p}</p>)}
+      </div>
+      <div className="mt-6 grid items-start gap-6 md:grid-cols-2">
+        {card(x.english)}
+        {card(x.german)}
+      </div>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <CTA to={R.contact}>{x.cta1}</CTA>
+        <CTA to={R.english} variant="goldOutline" icon={false}>{x.cta2}</CTA>
+      </div>
+    </>
+  );
+}
+
 /** English frame: full-width photograph of the two students with the Qatar-flag shape, title over a navy fade, white curve below. */
 function HeroPhoto() {
   const { t } = useLang();
   const a = t.about;
   return (
-    <section className="relative isolate overflow-hidden bg-navy-950 text-white">
+    <section className="relative isolate overflow-hidden rounded-b-[50%_clamp(2.5rem,7vw,6rem)] bg-navy-950 text-white">
       <img
         src={img.aboutStudents}
         {...wh(img.aboutStudents)}
@@ -89,7 +192,7 @@ function HeroPhoto() {
         className="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_30%]"
       />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,18,47,.05)_0%,rgba(0,18,47,.1)_28%,rgba(0,27,74,.82)_66%,#001b4a_100%)]" />
-      <div className="container-cme flex min-h-[34rem] flex-col justify-end pb-24 pt-52 text-center md:min-h-[min(58vw,52rem)] md:pb-36">
+      <div className="container-cme flex min-h-[34rem] flex-col justify-end pb-24 pt-52 text-center md:min-h-[min(58vw,52rem)] md:pb-28">
         <h1 className="mx-auto max-w-4xl text-balance text-3xl font-bold uppercase leading-tight sm:text-4xl md:text-[2.75rem]">
           <span className="in-up block" style={{ "--d": 150 } as React.CSSProperties}>
             {a.heroTitleA} <span className="text-gold-300">{a.heroTitleGold}</span>
@@ -101,7 +204,6 @@ function HeroPhoto() {
           {a.heroText}
         </p>
       </div>
-      <Wave fill="#ffffff" className="absolute inset-x-0 bottom-0 -mb-px" />
     </section>
   );
 }
@@ -193,6 +295,10 @@ function ConsultancyTabs() {
                   <CTA to={R.contact} variant="goldOutline" icon={false}>{a.consult.cta2}</CTA>
                 </div>
               </>
+            ) : a.extra && tab.key === "training" ? (
+              <TrainingPanel />
+            ) : a.extra && tab.key === "language" ? (
+              <LanguagePanel />
             ) : (
               <div className="grid gap-5 md:grid-cols-2">
                 {panelFor(tab.key).map((c) => (

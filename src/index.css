@@ -254,10 +254,11 @@ a.gold-frame:not(.tilt):hover img, article.gold-frame:hover img { transform: sca
 /* Faint gold geometric pattern in the top corner of white content pages (Figma inner pages) */
 .pattern-soft { position: relative; isolation: isolate; }
 .pattern-soft::before {
-  content: ""; position: absolute; top: 0; inset-inline-end: 0; width: min(60%, 760px); height: 520px; z-index: -1; opacity: .35; pointer-events: none;
-  background: url("./assets/images/pattern.webp") center / 360px repeat; filter: sepia(1) saturate(.9) brightness(1.6) opacity(.45);
-  -webkit-mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 70%);
+  content: ""; position: absolute; top: 0; inset-inline-end: 0; width: min(55%, 720px); height: 560px; z-index: -1; opacity: .5; pointer-events: none;
+  background: url("./assets/images/pattern.webp") center / 330px repeat;
+  -webkit-mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 72%); mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 72%);
 }
+[dir="rtl"] .pattern-soft::before { -webkit-mask-image: radial-gradient(ellipse at top left, #000 0%, transparent 72%); mask-image: radial-gradient(ellipse at top left, #000 0%, transparent 72%); }
 
 /* Partner logo strips (Figma 06): two rows that scroll slowly; paused on hover, static + wrapped for reduced motion. */
 @keyframes logo-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
@@ -267,3 +268,41 @@ a.gold-frame:not(.tilt):hover img, article.gold-frame:hover img { transform: sca
   .logo-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
   .logo-dup { display: none; }
 }
+
+/* ---------- Paper plane: smaller than before, then a slow float at rest (transform only) ---------- */
+.plane-img { x: -50px; y: -28px; width: 100px; height: 56px; }
+@media (max-width: 767px) { .plane-img { x: -62px; y: -35px; width: 124px; height: 70px; } } /* the whole drawing shrinks on phones, so the plane keeps a readable size */
+@keyframes plane-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  30% { transform: translate3d(3px, -7px, 0) rotate(1.8deg); }
+  60% { transform: translate3d(0, -10px, 0) rotate(0deg); }
+  82% { transform: translate3d(-3px, -4px, 0) rotate(-1.6deg); }
+}
+.plane-float { transform-box: fill-box; transform-origin: 50% 60%; animation: plane-float 10s cubic-bezier(.45, 0, .55, 1) infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .plane-float { animation: none; } }
+
+/* ---------- Ambient background layer (see components/Ambient.tsx) ---------- */
+.amb { position: absolute; inset: 0; z-index: -10; overflow: hidden; pointer-events: none; contain: paint;
+  --amb-dust: 168 134 63; --amb-dust-a: .8; --amb-glow-a: 217 191 130; --amb-glow-b: 196 162 92; --amb-glow-o: .36; --amb-orb: 217 191 130; --amb-orb-o: .12; --amb-ring: 196 162 92; --amb-ring-o: .45; }
+.amb[data-tone="navy"] { --amb-dust: 234 217 173; --amb-dust-a: .8; --amb-glow-a: 217 191 130; --amb-glow-b: 70 110 200; --amb-glow-o: .22; --amb-orb: 217 191 130; --amb-orb-o: .1; --amb-ring: 217 191 130; --amb-ring-o: .35; }
+.amb-item { position: absolute; left: var(--x); top: var(--y); }
+.amb-item > * { display: block; animation-play-state: paused; }
+.amb[data-live] .amb-item > * { animation-play-state: running; }
+.amb-dust { width: var(--s); height: var(--s); border-radius: 50%; background: rgb(var(--amb-dust)); box-shadow: 0 0 8px 1px rgb(var(--amb-dust) / .35); opacity: 0; animation: amb-rise var(--d) linear var(--delay) infinite; }
+.amb-glow { width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%; animation: amb-breathe var(--d) ease-in-out var(--delay) infinite alternate; }
+.amb-glow-a { background: radial-gradient(closest-side, rgb(var(--amb-glow-a) / var(--amb-glow-o)), transparent); }
+.amb-glow-b { background: radial-gradient(closest-side, rgb(var(--amb-glow-b) / calc(var(--amb-glow-o) * .55)), transparent); }
+.amb-orb { width: var(--s); height: var(--s); border-radius: 50%; border: 1px solid rgb(var(--amb-ring) / .16); background: radial-gradient(circle at 30% 30%, rgb(var(--amb-orb) / calc(var(--amb-orb-o) * 2)), rgb(var(--amb-orb) / calc(var(--amb-orb-o) * .5)) 75%); animation: amb-float var(--d) ease-in-out var(--delay) infinite alternate; }
+.amb-ring { width: var(--s); height: var(--s); border-radius: 50%; border: 1px solid rgb(var(--amb-ring) / var(--amb-ring-o)); animation: amb-float var(--d) ease-in-out var(--delay) infinite alternate; }
+@keyframes amb-rise { 0% { opacity: 0; transform: translate3d(0, 24px, 0); } 15%, 85% { opacity: var(--amb-dust-a); } 100% { opacity: 0; transform: translate3d(10px, -150px, 0); } }
+@keyframes amb-breathe { from { opacity: .75; transform: translate3d(-14px, -8px, 0) scale(1); } to { opacity: 1; transform: translate3d(16px, 10px, 0) scale(1.07); } }
+@keyframes amb-float { from { transform: translate3d(-8px, 10px, 0); } to { transform: translate3d(10px, -14px, 0); } }
+/* scroll-linked drift (Chrome / Edge): the shapes slide a little as the section passes through the screen */
+@supports (animation-timeline: view()) {
+  .amb-item { animation: amb-par linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  @keyframes amb-par { from { transform: translate3d(0, calc(var(--par, 40px) * -1), 0); } to { transform: translate3d(0, var(--par, 40px), 0); } }
+}
+@media (max-width: 767px) { .amb-md { display: none; } .amb-glow { --s: 260px; } }
+html[data-lite] .amb-dust, html[data-lite] .amb-md, html[data-lite] .amb-item { animation: none; }
+html[data-lite] .amb-dust { display: none; }
+@media (prefers-reduced-motion: reduce) { .amb-item, .amb-item > * { animation: none; } .amb-dust { display: none; } .amb-glow { opacity: .9; } }
