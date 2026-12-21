@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Ambient } from "./Ambient";
-import { wh, banner, cityImages } from "../lib/images";
+import { wh, banner, cityImages, cityPhotoCredits } from "../lib/images";
 import { useParallax } from "../lib/hooks";
 import { FrameWord, SplitWords } from "./motion";
 import { Link } from "react-router-dom";
@@ -8,7 +8,6 @@ import { ArrowRight, Check, Info } from "lucide-react";
 import type { ReactNode, ButtonHTMLAttributes } from "react";
 import { useLang } from "../lib/i18n";
 import { siteConfig } from "../lib/siteConfig";
-import { cityPhotoCredits } from "../data/photoCredits";
 
 /** Router link that keeps the visitor inside the current language. */
 export function LLink({ to, children, ...rest }: { to: string; children: ReactNode } & Omit<React.ComponentProps<typeof Link>, "to">) {
@@ -191,6 +190,11 @@ export function CityCard({ cityKey, name, text }: { cityKey: string; name: strin
     <li className="gold-frame group flex flex-col overflow-hidden rounded-[1.25rem] bg-navy-900 text-center text-white transition-shadow duration-300 hover:shadow-[0_14px_30px_-14px_rgba(0,27,74,.6)]">
       <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-gold-400">
         {photo && <img src={photo} alt={fill(s.cityPhotoAlt)} loading="lazy" decoding="async" width={640} height={360} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
+        {cityPhotoCredits[cityKey] && (
+          <a href={cityPhotoCredits[cityKey].href} target="_blank" rel="noopener noreferrer" dir="ltr" className="absolute bottom-0 end-0 rounded-ss-md bg-black/45 px-1.5 py-0.5 text-[0.6rem] leading-tight text-white/85 hover:text-white">
+            {cityPhotoCredits[cityKey].text}
+          </a>
+        )}
       </div>
       <div className="flex flex-1 flex-col px-4 pb-5 pt-4">
         <h3 className="text-base font-bold uppercase tracking-wide">{name}</h3>
@@ -200,26 +204,5 @@ export function CityCard({ cityKey, name, text }: { cityKey: string; name: strin
         </LLink>
       </div>
     </li>
-  );
-}
-
-/** Attribution for the city photos that come from Wikimedia Commons (required by their CC licences). */
-export function PhotoCredits() {
-  const { t } = useLang();
-  const s = t.studyAbroad;
-  const nameOf = (key: string) => t.cities.find((c) => c.key === key)?.name ?? key;
-  return (
-    <details className="mx-auto mt-4 max-w-3xl text-center text-xs text-navy-900/70">
-      <summary className="inline-flex min-h-9 cursor-pointer items-center font-semibold underline underline-offset-2 hover:text-navy-900">{s.photoCredits}</summary>
-      <p className="mt-2">{s.photoCreditsNote}</p>
-      <ul className="mt-2 space-y-1">
-        {Object.entries(cityPhotoCredits).map(([key, c]) => (
-          <li key={key}>
-            <span className="font-semibold">{nameOf(key)}</span>: <a href={c.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-navy-900"><bdi>{c.subject}</bdi></a>, <bdi>{c.author}</bdi>,{" "}
-            {c.licenseUrl ? <a href={c.licenseUrl} target="_blank" rel="noopener noreferrer license" className="underline hover:text-navy-900"><bdi>{c.license}</bdi></a> : <bdi>{c.license}</bdi>}
-          </li>
-        ))}
-      </ul>
-    </details>
   );
 }

@@ -125,6 +125,7 @@ function build(lang: KbLang, c: Content): Chunk[] {
   // ---------------- Study abroad
   const s = c.studyAbroad;
   add(R.studyAbroad, s.heroTitle, `${s.heroText} ${s.intro} ${s.introBold} ${s.stages.join(semi)}.`);
+  s.stages.forEach((st, i) => { if (s.stageText?.[i]) add(R.studyAbroad, st, s.stageText[i]); });
   add(R.studyAbroad, s.heroTitle, s.notice);
   add(R.studyAbroad, `${s.destTitleA} ${s.destTitleRed} ${s.destTitleB}`, s.destIntro);
   add(R.studyAbroad, `${s.chooseTitleA} ${s.chooseTitleRed}`, s.chooseText);
@@ -183,8 +184,8 @@ function build(lang: KbLang, c: Content): Chunk[] {
   for (const [slug, it] of Object.entries(t.items)) {
     const page = trainingPath(slug);
     const pageTitle = clean(it.title);
-    for (const card of it.cards as { title: string; skills?: string; value?: string }[]) {
-      add(page, `${pageTitle} – ${card.title}`, [card.skills && `${t.skillsLabel} ${card.skills}`, card.value && `${t.valueLabel} ${card.value}`].filter(Boolean).join(" ") || card.title, "course", pageTitle);
+    for (const card of it.cards as { title: string; skills?: string; value?: string; audience?: string }[]) {
+      add(page, `${pageTitle} – ${card.title}`, [card.skills && `${t.skillsLabel} ${card.skills}`, card.value && `${t.valueLabel} ${card.value}`, card.audience && `${t.audienceLabel} ${card.audience}`].filter(Boolean).join(" ") || card.title, "course", pageTitle);
     }
     bullets(page, pageTitle, (it.cards as { title: string }[]).map((x) => x.title), "course", pageTitle);
   }

@@ -76,6 +76,7 @@ export function TrainingHub() {
             </li>
           ))}
         </ul>
+        <p className="mt-6 max-w-4xl text-sm font-semibold text-navy-900 md:text-[0.95rem]">{tr.deliveryOutro}</p>
       </Section>
       <Section className="!pt-0"><ConsultCard title={tr.common.ctaTitle} text={tr.common.ctaText} /></Section>
     </>
@@ -112,6 +113,9 @@ export function TrainingDetail() {
                   )}
                   {card.value && (
                     <p className="mt-4 text-sm leading-relaxed text-white/90"><strong className="font-bold text-gold-300">{tr.valueLabel}</strong> {card.value}</p>
+                  )}
+                  {card.audience && (
+                    <p className="mt-4 text-sm leading-relaxed text-white/90"><strong className="font-bold text-gold-300">{tr.audienceLabel}</strong> {card.audience}</p>
                   )}
                 </div>
               </li>
