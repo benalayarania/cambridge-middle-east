@@ -3,7 +3,7 @@ import { Navigate, useParams } from "react-router-dom";
 import { GoldWave } from "../components/GoldWave";
 import { StudyAbroadTop } from "../components/StudyAbroadTop";
 import { CTA, Heading, PageHero, Section } from "../components/ui";
-import { areaImage, areaKey, areasFor, findArea, mbaPrograms, ugPsychology, type ProgrammeArea, type ProgrammeItem } from "../data/programmes";
+import { areaImage, areaKey, areasFor, findArea, mbaImages, mbaPrograms, pgPsychology, ugPsychology, type ProgrammeArea, type ProgrammeItem } from "../data/programmes";
 import { programmeName } from "../data/programmeNamesAr";
 import { useLang } from "../lib/i18n";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -11,7 +11,7 @@ import { programmePath, R, type Level } from "../lib/routes";
 
 const Rule = () => <span className="mt-3 block h-0.5 w-44 bg-gradient-to-r from-gold-500 to-transparent rtl:bg-gradient-to-l" aria-hidden />;
 
-/** Card from the Figma programme catalogue: navy, photo (undergraduate) or flat gold block (postgraduate / MBA), white uppercase title, red button. */
+/** Card from the Figma programme catalogue: navy, photo, white uppercase title, red button (a gold block only if a photo is missing). */
 function ProgrammeCard({ title, image, to, cta, pos }: { title: string; image?: string; to: string; cta: string; pos?: string }) {
   return (
     <li className="flex flex-col overflow-hidden rounded-[1.6rem] border-2 border-gold-400 bg-navy-900 text-white shadow-[0_8px_22px_rgba(0,18,47,.25)]">
@@ -46,7 +46,7 @@ function LevelCards({ level }: { level: Level }) {
         />
       ))}
       {level === "undergraduate" && <ProgrammeCard title={p.psychology} image={ugPsychology} to={R.contact} cta={t.buttons.enquire} />}
-      {level === "postgraduate" && <ProgrammeCard title={p.psychology} to={R.contact} cta={t.buttons.enquire} />}
+      {level === "postgraduate" && <ProgrammeCard title={p.psychology} image={pgPsychology} to={R.contact} cta={t.buttons.enquire} />}
     </ul>
   );
 }
@@ -108,8 +108,8 @@ export function ProgrammesHub() {
       <Section tone="navy">
         <h2 className="text-balance text-center text-2xl font-extrabold uppercase text-gold-300 md:text-4xl">{g.mbaTitle}</h2>
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {mbaPrograms.map((m) => (
-            <ProgrammeCard key={m} title={programmeName(m, t.lang)} to={R.contact} cta={t.buttons.enquire} />
+          {mbaPrograms.map((m, i) => (
+            <ProgrammeCard key={m} title={programmeName(m, t.lang)} image={mbaImages[i]} to={R.contact} cta={t.buttons.enquire} />
           ))}
         </ul>
       </Section>

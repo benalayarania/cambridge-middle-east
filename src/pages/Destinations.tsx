@@ -1,4 +1,4 @@
-import { CityCard, ConsultCard, CTA, PhotoCredits, Section } from "../components/ui";
+import { CityCard, ConsultCard, CTA, Section } from "../components/ui";
 import { DestinationCarousel } from "../components/DestinationCarousel";
 import { useLang } from "../lib/i18n";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -60,7 +60,6 @@ export default function Destinations() {
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {t.cities.map((c) => <CityCard key={c.key} cityKey={c.key} name={c.name} text={c.text} />)}
         </ul>
-        <PhotoCredits />
         <div className="mt-8 text-center"><CTA to={R.programmes} variant="goldOutline" icon={false}>{d.optionsCta}</CTA></div>
       </Section>
       <Section className="!pt-0"><ConsultCard title={t.about.ctaTitle} text={t.about.ctaText} /></Section>
