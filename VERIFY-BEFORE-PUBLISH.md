@@ -71,16 +71,17 @@ Source: the client's Word files "Contact us", "Frequently Asked Questions", "Stu
 - **14 programme photos added**: the 7 postgraduate subject cards and the 7 MBA cards had empty gold blocks (as in Figma). All CC0.
 - **Arabic** translations of the new texts (training details, stage descriptions, city texts) need a native-speaker check.
 
-## Founder review (21 Dec 2026): needs founder approval
+## Founder review (21 Dec 2026)
+**Rule: the client's documents are the trusted source.** Where they decide a point, the site follows them without further approval.
 Full list with explanations: `docs/Cambridge-Middle-East-Website-Deployment-and-Handover-Guide.pdf`, Part 2.
-1. Phone: document says +974 7750 0252, an earlier confirmation said 0232 (site uses 0252).
-2. "Guaranteed Admission in public universities" on the home destination cards has no conditions; the company documents tie the guarantee to the preparatory pathway.
+1. ~~Phone~~ SETTLED BY DOCUMENT: +974 7750 0252 ("Contact us").
+2. ~~Guarantee wording~~ SETTLED BY DOCUMENT: home cards now say "Guaranteed direct admission to a public university through our preparation pathway" ("Study abroad consultancy").
 3. Facebook (profile.php?id=) and LinkedIn (/in/) links look like personal profiles, not company pages.
 4. Partner and accreditation logos: confirm each relationship and permission to display the logo.
 5. "Draft content – to be confirmed" notes and "University list to be confirmed": supply lists or approve removal.
 6. Footer Terms / Privacy / Disclaimer are words without pages: supply texts or approve removal.
 7. Office address shows only "Doha, Qatar".
-8. Email optional on the form.
+8. ~~Form fields~~ SETTLED BY DOCUMENT: name, phone and area of interest required; email, date and message optional ("Contact us").
 9. Form service and receiving inbox.
 10. Replacing the current Manus website on cme-qatar.com.
 11. Native Arabic review of the new texts.
