@@ -115,9 +115,9 @@ export const en = {
     destText:
       "Germany offers internationally recognised universities and a wide range of academic programmes. We recommend options according to the student's academic profile, budget and language level.",
     destCards: [
-      { key: "nrw", label: "GERMANY – NRW", text: "Guaranteed Admission in public universities" },
-      { key: "berlin", label: "GERMANY – BERLIN", text: "Guaranteed Admission in public universities" },
-      { key: "cologne", label: "GERMANY – COLOGNE", text: "Guaranteed Admission in public universities" },
+      { key: "nrw", label: "GERMANY – NRW", text: "Guaranteed direct admission to a public university through our preparation pathway" },
+      { key: "berlin", label: "GERMANY – BERLIN", text: "Guaranteed direct admission to a public university through our preparation pathway" },
+      { key: "cologne", label: "GERMANY – COLOGNE", text: "Guaranteed direct admission to a public university through our preparation pathway" },
     ],
     whyTitle: "Why choose Cambridge Middle East",
     whySubtitle: "Clear guidance, from the first conversation to departure.",
