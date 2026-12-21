@@ -2,7 +2,7 @@
 // Items marked "draft" in the README were not readable in the Figma file and are
 // clearly flagged in the UI (see siteConfig.showDraftNotices).
 
-export interface TrainCard { title: string; skills?: string; value?: string }
+export interface TrainCard { title: string; skills?: string; value?: string; audience?: string }
 export interface TrainPage { title: string; titleA: string; titleRed: string; titleB: string; cards: TrainCard[] }
 
 export type AboutExtra = {
@@ -347,6 +347,15 @@ export const en = {
       "Student visa application support",
       "Pre-departure arrangements",
     ],
+    /** One description per stage, same order (client's "Study abroad consultancy" document). */
+    stageText: [
+      "We review students' academic certificates, transcripts, grades and educational backgrounds to determine their eligibility for higher education abroad. This assessment helps establish which study destinations and admission routes are suitable for their qualifications.",
+      "Based on the student's academic profile, preferred destination, budget and interests, we identify suitable universities and degree programs. We provide details of admission requirements, required subjects and grades, language proficiency, tuition fees and application deadlines.",
+      "We handle applications on behalf of students, including completing application forms, organizing and checking academic documents, preparing CVs and motivation letters where required, and submitting applications to the selected universities.",
+      "We communicate with universities regarding submitted applications, follow up on their progress and handle requests for additional documents or information. We also keep students informed about application updates and admission decisions. Where entrance examinations or interviews are required, we explain the process and provide preparation guidance.",
+      "Following admission, we guide students through the student visa application process. This includes explaining visa requirements, booking appointments, reviewing application forms, checking required documents and helping prepare supporting evidence for submission.",
+      "We assist students with practical preparations for studying abroad, including accommodation searches, university tuition deposits, required payments and other arrangements related to starting their studies overseas.",
+    ],
     notice: "Admission and visa decisions remain the responsibility of the relevant institutions and immigration authorities",
     destinationsCta: "Study Destinations in Germany",
     programmesCta: "Study Programs in Germany",
@@ -364,8 +373,6 @@ export const en = {
     askCity: "Ask about {city}",
     cityMessage: "I would like information about studying in {city}.",
     cityPhotoAlt: "View of {city}, Germany",
-    photoCredits: "Photo credits",
-    photoCreditsNote: "Photos of Hamm, Heide, Heidelberg, Karlsruhe, Leipzig, Leverkusen, Munich, Stuttgart and Tübingen are from Wikimedia Commons, cropped and resized. Adapted CC BY-SA photos are shared under the same licence.",
     applicationTitle: "Application guidance and admission support",
     applicationText:
       "Your advisor helps you understand what each university asks for, prepare your documents and keep track of deadlines, so that your application is complete and on time.",
@@ -403,7 +410,7 @@ export const en = {
         },
         {
           title: "ENGLISH-TO-GERMAN PATHWAYS",
-          text: "Selected study routes allow students to begin their academic studies in English while improving their German.",
+          text: "Selected study routes allow students to begin their academic studies in English while improving their German proficiency, before transitioning to German-taught instruction during their studies.",
         },
       ],
       degreesTitleA: "AVAILABLE",
@@ -476,27 +483,27 @@ export const en = {
     regionLabel: "Region",
   },
 
-  // Order matters: Arabic list must follow the same order. Figma clips these descriptions with an ellipsis; they were completed from the visible start of each sentence (Dec 2026).
+  // Order matters: Arabic list must follow the same order. Texts from the client's "Study abroad consultancy" document (Dec 2026).
   cities: [
-    { key: "berlin", name: "Berlin", text: "A multicultural capital with a wide range of universities, research institutes and a large international community." },
-    { key: "bonn", name: "Bonn", text: "An international city with a welcoming student atmosphere, home to a large university and several United Nations organisations." },
-    { key: "bremen", name: "Bremen", text: "A historic port city offering a lively student scene and a compact, easy-to-explore city centre." },
-    { key: "cologne", name: "Cologne", text: "A popular student destination known for its cathedral, its open-minded culture and one of Germany's largest universities." },
-    { key: "dresden", name: "Dresden", text: "A city combining historic architecture with a strong tradition in engineering, science and research." },
-    { key: "dusseldorf", name: "Düsseldorf", text: "An international city with excellent transport links and a strong business and creative community." },
-    { key: "furth", name: "Fürth", text: "A quieter city with convenient access to Nuremberg and the opportunities of the wider metropolitan region." },
-    { key: "geilenkirchen", name: "Geilenkirchen", text: "A smaller city suited to students who prefer a calm setting, close to Aachen and the Dutch border." },
-    { key: "gera", name: "Gera", text: "A more affordable alternative to larger cities, located in the state of Thuringia in eastern Germany." },
-    { key: "hamburg", name: "Hamburg", text: "A major international city offering a diverse range of universities and a strong maritime and media economy." },
-    { key: "hamm", name: "Hamm", text: "A smaller city with a residential atmosphere on the eastern edge of the Ruhr area in North Rhine-Westphalia." },
-    { key: "heide", name: "Heide", text: "A small northern German town offering a calm study environment in Schleswig-Holstein, near the North Sea coast." },
-    { key: "heidelberg", name: "Heidelberg", text: "A historic academic city with an international community and the oldest university in present-day Germany." },
-    { key: "karlsruhe", name: "Karlsruhe", text: "A student-friendly city known for technology, engineering and research." },
-    { key: "leipzig", name: "Leipzig", text: "A dynamic student city with a growing cultural scene and one of Germany's oldest universities." },
-    { key: "leverkusen", name: "Leverkusen", text: "A well-connected city in the Rhine-Ruhr region, located between Cologne and Düsseldorf." },
-    { key: "munich", name: "Munich", text: "A major international destination with a strong economy and well-known universities." },
-    { key: "stuttgart", name: "Stuttgart", text: "An important centre for engineering and the automotive industry in south-west Germany." },
-    { key: "tubingen", name: "Tübingen", text: "A picturesque university town on the Neckar river with a long academic tradition." },
+    { key: "berlin", name: "Berlin", text: "A multicultural capital with a wide range of cultural activities, international communities and career opportunities." },
+    { key: "bonn", name: "Bonn", text: "An international city with a welcoming student environment and access to cultural, academic and professional networks." },
+    { key: "bremen", name: "Bremen", text: "A historic port city offering a lively student atmosphere and a relatively compact urban environment." },
+    { key: "cologne", name: "Cologne", text: "A popular student destination known for its cultural diversity, active social life and strong transport connections." },
+    { key: "dresden", name: "Dresden", text: "A city combining historic architecture with modern technology, research and cultural opportunities." },
+    { key: "dusseldorf", name: "Düsseldorf", text: "An international city with excellent transport links, a diverse population and access to a major business region." },
+    { key: "furth", name: "Fürth", text: "A quieter city with convenient access to Nuremberg and the wider metropolitan area." },
+    { key: "geilenkirchen", name: "Geilenkirchen", text: "A smaller city suited to students who prefer a quieter residential setting and access to nearby towns." },
+    { key: "gera", name: "Gera", text: "A more affordable alternative to larger German cities, with a calmer environment for student life." },
+    { key: "hamburg", name: "Hamburg", text: "A major international city offering a diverse cultural scene, extensive transport connections and opportunities in several industries." },
+    { key: "hamm", name: "Hamm", text: "A smaller city with a residential atmosphere and convenient rail connections to other parts of North Rhine-Westphalia." },
+    { key: "heide", name: "Heide", text: "A small northern German town offering a peaceful setting for students who prefer life away from major urban centers." },
+    { key: "heidelberg", name: "Heidelberg", text: "A historic academic city with an international atmosphere, attractive surroundings and a strong research culture." },
+    { key: "karlsruhe", name: "Karlsruhe", text: "A student-friendly city known for technology and innovation, with good connections to other parts of southwestern Germany." },
+    { key: "leipzig", name: "Leipzig", text: "A dynamic student city with a growing cultural scene, relatively relaxed urban atmosphere and diverse communities." },
+    { key: "leverkusen", name: "Leverkusen", text: "A well-connected city in the Rhine-Ruhr region, offering access to nearby commercial centers and larger neighboring cities." },
+    { key: "munich", name: "Munich", text: "A major international destination with a high standard of living, extensive cultural opportunities and a strong employment market." },
+    { key: "stuttgart", name: "Stuttgart", text: "An important center for engineering and technology, with access to professional opportunities and surrounding towns." },
+    { key: "tubingen", name: "Tübingen", text: "A picturesque university town with a close-knit student community and a strong academic atmosphere." },
   ],
 
   languages: {
@@ -541,7 +548,7 @@ export const en = {
     englishPage: {
       heroTitle: "ENGLISH AND GERMAN LANGUAGE COURSES",
       paragraphs: [
-        "Cambridge Middle East provides **General English courses at all six CEFR levels**, from A1 (Beginner) to C2 (Proficient), following the Cambridge Interchange curriculum. The lessons cover grammar, vocabulary, speaking, listening, reading and writing, with opportunities to use English in practical situations.",
+        "CME provides **General English courses at all six CEFR levels**, from A1 (Beginner) to C2 (Proficient), following the Cambridge Interchange curriculum. The lessons cover grammar, vocabulary, speaking, listening, reading and writing, with opportunities to use English in practical situations.",
         "Before joining a course, each student takes a **FREE PLACEMENT TEST** to establish their current level and ensure they are placed in a suitable class. Lessons are delivered in small groups, combining explanations and language exercises with practical activities. Students who prefer individual instruction can also book private sessions. At the end of each level, an assessment measures their progress and helps determine whether they are ready to move to the next level.",
       ],
       programmesTitleA: "SPECIALIZED",
@@ -549,9 +556,9 @@ export const en = {
       programmesIntro:
         "Alongside General English, Cambridge Middle East offers the following programs for learners with specific language and professional development goals:",
       programmes: [
-        { key: "conversational", title: "CONVERSATIONAL ENGLISH", text: "Develop speaking fluency, pronunciation and listening skills through guided discussion." },
-        { key: "ieltsAcademic", title: "IELTS ACADEMIC PREPARATION", text: "Preparation for all four IELTS components: Listening, Reading, Writing and Speaking." },
-        { key: "celta", title: "CELTA PREPARATION", text: "Preparation for candidates intending to undertake the Certificate in Teaching English to Speakers of Other Languages." },
+        { key: "conversational", title: "CONVERSATIONAL ENGLISH", text: "Develop speaking fluency, pronunciation and listening skills through guided discussions, interactive exercises and everyday communication scenarios." },
+        { key: "ieltsAcademic", title: "IELTS ACADEMIC PREPARATION", text: "Preparation for all four IELTS components (Listening, Reading, Writing and Speaking), with practice in examination question types, task requirements and test-taking techniques." },
+        { key: "celta", title: "CELTA PREPARATION", text: "Preparation for candidates intending to undertake the Certificate in Teaching English to Speakers of Other Languages (CELTA). The course covers teaching methodology, lesson planning and classroom practice. Cambridge Middle East provides preparation only; registration, assessment and certification are handled by an authorized CELTA provider." },
       ],
       instructorsTitleA: "OUR ENGLISH",
       instructorsTitleRed: "INSTRUCTORS",
@@ -579,13 +586,13 @@ export const en = {
     germanPage: {
       heroTitle: "ENGLISH AND GERMAN LANGUAGE COURSES",
       paragraphs: [
-        "Cambridge Middle East offers **German language courses from beginner (A1) to upper-intermediate (B2)**, following structured bilingual curricula. Each level builds on the previous one, developing speaking, listening, reading and writing alongside grammar, vocabulary and sentence structure. Lessons combine language instruction with practical exercises to help learners use German in everyday conversations and more formal academic or professional situations.",
+        "Cambridge Middle East offers **German language courses from beginner (A1) to upper-intermediate (B2)**, following structured inlingua curricula. Each level builds on the previous one, developing speaking, listening, reading and writing alongside grammar, vocabulary and sentence structure. Lessons combine language instruction with practical exercises to help learners use German in everyday conversations and more formal academic or professional situations.",
         "Courses are suitable for students preparing to meet German language requirements for university admission, candidates working towards **Goethe-Zertifikat examinations** and individuals who wish to develop German language skills for work, study or personal purposes. Instruction is structured according to the learner's level, with progression assessed throughout the course.",
       ],
       instructorsTitleGold: "OUR",
       instructorsTitleWhite: "GERMAN INSTRUCTORS",
       instructorsText:
-        "Our German teaching team consists of university graduates in German Language and Literature, with specialized pedagogical training from the Goethe-Institut's DLL (Deutsch Lehren Lernen) programs. They are trained in the delivery of bilingual German curricula from A1 to B2 and in preparing students for Goethe-Zertifikat examinations. Their teaching covers the language skills required at each level, including speaking, listening, reading, writing, grammar and vocabulary. The team's professional achievements also include Goethe-Institut recognition for teaching excellence and contributions to student workshops.",
+        "Our German teaching team consists of university graduates in German Language and Literature, with specialized pedagogical training through the Goethe-Institut's DLL (Deutsch Lehren Lernen) programs. They are trained in the delivery of bilingual German curricula from A1 to B2 and in preparing students for Goethe-Zertifikat examinations. Their teaching covers the language skills required at each level, including speaking, listening, reading, writing, grammar and vocabulary. The team's professional achievements also include Goethe-Institut recognition for teaching excellence and contributions to student workshops.",
     },
   },
 
@@ -603,14 +610,16 @@ export const en = {
     deliveryText:
       "Corporate training can be arranged for individual departments or mixed employee groups, depending on the organization's requirements. Before delivery, the training objectives, participant profiles and expected outcomes can be discussed to identify the most relevant programs.",
     requestLabel: "Organizations can request:",
+    deliveryOutro: "For course details, schedules and corporate training proposals, contact Cambridge Middle East.",
     delivery: [
       { title: "INDIVIDUAL PROGRAMS", text: "Focused training in a specific professional or technical area." },
       { title: "COMBINED TRAINING PACKAGES", text: "A selection of related programs for departments or employee groups." },
       { title: "IN-HOUSE TRAINING", text: "Training sessions arranged for an organization's employees at an agreed location." },
-      { title: "CUSTOMIZED CORPORATE PROGRAMS", text: "Course content and practical exercises adapted to the organization's operations and staff." },
+      { title: "CUSTOMIZED CORPORATE PROGRAMS", text: "Course content and practical exercises adapted to the organization's operations, staff responsibilities and training priorities." },
     ],
     skillsLabel: "Key skills:",
     valueLabel: "Added value:",
+    audienceLabel: "Designed for:",
     back: "Back",
     cardsPending: "Course details to be supplied.",
     common: {
@@ -622,60 +631,60 @@ export const en = {
         title: "BUSINESS AND WORKPLACE SKILL",
         titleA: "BUSINESS AND WORKPLACE", titleRed: "SKILL", titleB: "",
         cards: [
-          { title: "BUSINESS COMMUNICATION AND PROFESSIONAL WRITING", skills: "Workplace communication, professional email writing, report writing, business correspondence, written clarity and communication etiquette.", value: "Enables participants to communicate information accurately, write professional docume…" },
-          { title: "TIME MANAGEMENT AND WORKPLACE PRODUCTIVITY" },
-          { title: "TEAMWORK AND COLLABORATION", skills: "Team communication, collaborative problem-solving, role allocation, coordination, active listening and accountability.", value: "Improves coordination between colleagues, supports shared responsibility and helps teams work towards common objectives.…" },
-          { title: "EMOTIONAL INTELLIGENCE IN THE WORKPLACE", skills: "Self-awareness, emotional regulation, empathy, interpersonal communication, relationship management and professional conduct.", value: "Helps participants manage workplace interactions, respond constructively to difficult situations and maintain effective professional relati…" },
-          { title: "PROBLEM-SOLVING AND DECISION-MAKING", skills: "Problem identification, root-cause analysis, critical thinking, evaluation of alternatives, risk assessment and decision-making.", value: "Equips participants with a structured approach to workplace challenges and helps them make informed decisions. …" },
-          { title: "CUSTOMER SERVICE EXCELLENCE", skills: "Customer communication, active listening, handling complaints, service recovery, customer needs assessment and professional interaction.", value: "Strengthens the quality and consistency of customer interactions and helps or…" },
+          { title: "BUSINESS COMMUNICATION AND PROFESSIONAL WRITING", skills: "Workplace communication, professional email writing, report writing, business correspondence, written clarity and communication etiquette.", value: "Enables participants to communicate information accurately, write professional documents and handle routine business correspondence more effectively.", audience: "Administrative staff, office employees, team members, fresh graduates and professionals in client-facing roles." },
+          { title: "TIME MANAGEMENT AND WORKPLACE PRODUCTIVITY", skills: "Task prioritization, workload planning, goal setting, deadline management, scheduling and productivity techniques.", value: "Helps participants organize competing responsibilities, reduce avoidable delays and manage their working time more effectively.", audience: "Employees, supervisors, administrative professionals, team leaders and managers." },
+          { title: "TEAMWORK AND COLLABORATION", skills: "Team communication, collaborative problem-solving, role allocation, coordination, active listening and accountability.", value: "Improves coordination between colleagues, supports shared responsibility and helps teams work towards common objectives.", audience: "Employees, project teams, supervisors and professionals working in collaborative environments." },
+          { title: "EMOTIONAL INTELLIGENCE IN THE WORKPLACE", skills: "Self-awareness, emotional regulation, empathy, interpersonal communication, relationship management and professional conduct.", value: "Helps participants manage workplace interactions, respond constructively to difficult situations and maintain effective professional relationships.", audience: "Employees, supervisors, customer-facing staff, team leaders and managers." },
+          { title: "PROBLEM-SOLVING AND DECISION-MAKING", skills: "Problem identification, root-cause analysis, critical thinking, evaluation of alternatives, risk assessment and decision-making.", value: "Equips participants with a structured approach to workplace challenges and helps them make informed decisions.", audience: "Professionals, supervisors, department coordinators, team leaders and managers." },
+          { title: "CUSTOMER SERVICE EXCELLENCE", skills: "Customer communication, active listening, handling complaints, service recovery, customer needs assessment and professional interaction.", value: "Strengthens the quality and consistency of customer interactions and helps organizations improve service delivery and customer satisfaction.", audience: "Customer service representatives, receptionists, sales staff, front-office employees and service managers." },
         ],
       },
       "office-administration-digital-skills": {
         title: "OFFICE ADMINISTRATION AND DIGITAL SKILLS",
         titleA: "OFFICE ADMINISTRATION AND", titleRed: "DIGITAL SKILLS", titleB: "",
         cards: [
-          { title: "OFFICE ADMINISTRATION AND EXECUTIVE SECRETARIAL SKILLS" },
-          { title: "MICROSOFT EXCEL ESSENTIALS" },
-          { title: "ADVANCED MICROSOFT EXCEL" },
-          { title: "POWER BI AND BUSINESS REPORTING" },
-          { title: "ARTIFICIAL INTELLIGENCE IN THE WORKPLACE" },
-          { title: "DIGITAL OFFICE MANAGEMENT AND DOCUMENT CONTROL" },
+          { title: "OFFICE ADMINISTRATION AND EXECUTIVE SECRETARIAL SKILLS", skills: "Office coordination, document management, appointment scheduling, meeting arrangements, correspondence, filing and administrative procedures.", value: "Improves the organization of daily office operations and prepares participants to handle administrative responsibilities efficiently.", audience: "Administrative assistants, secretaries, office coordinators, executive assistants and aspiring administrative professionals." },
+          { title: "MICROSOFT EXCEL ESSENTIALS", skills: "Spreadsheet creation, data entry, formatting, basic formulas, functions, sorting, filtering and simple charts.", value: "Enables participants to organize information, perform routine calculations and prepare clear spreadsheets for everyday business tasks.", audience: "Beginners, administrative staff, office employees, students and professionals who use spreadsheets in their work." },
+          { title: "ADVANCED MICROSOFT EXCEL", skills: "Advanced formulas, lookup functions, conditional formatting, PivotTables, data validation, data analysis and spreadsheet automation techniques.", value: "Helps participants process larger datasets, automate repetitive calculations and produce more detailed business reports.", audience: "Finance and accounting staff, analysts, administrators, reporting officers and Excel users with basic working knowledge." },
+          { title: "POWER BI AND BUSINESS REPORTING", skills: "Data importing, data transformation, data modelling, report development, dashboard creation, data visualization and interpreting business indicators.", value: "Enables participants to turn business data into visual reports that support performance monitoring and management decisions.", audience: "Business analysts, reporting officers, managers, finance professionals and employees responsible for monitoring performance." },
+          { title: "ARTIFICIAL INTELLIGENCE IN THE WORKPLACE", skills: "Using AI productivity tools, prompt writing, document drafting, information summarization, content generation, research assistance and responsible AI use.", value: "Introduces practical ways to use AI tools for routine work, improve task efficiency and support content and information management while considering accuracy and data privacy.", audience: "Administrative professionals, managers, educators, business owners, marketing staff and employees interested in workplace AI applications." },
+          { title: "DIGITAL OFFICE MANAGEMENT AND DOCUMENT CONTROL", skills: "Electronic filing, document classification, version control, records management, digital collaboration tools and information organization.", value: "Helps organizations maintain accessible, organized and traceable records while reducing time spent searching for documents.", audience: "Office administrators, document controllers, executive assistants, records officers and administrative teams." },
         ],
       },
       "hr-business-operations": {
         title: "HUMAN RESOURCES AND BUSINESS OPERATIONS",
         titleA: "HUMAN RESOURCES AND BUSINESS", titleRed: "OPERATIONS", titleB: "",
         cards: [
-          { title: "HUMAN RESOURCES MANAGEMENT" },
-          { title: "RECRUITMENT AND SELECTION" },
-          { title: "DIGITAL MARKETING" },
-          { title: "SALES MANAGEMENT AND CUSTOMER RELATIONSHIP MANAGEMENT (CRM)" },
-          { title: "BUSINESS OPERATIONS AND PROCESS IMPROVEMENT" },
-          { title: "MARKETING STRATEGY AND BRAND MANAGEMENT" },
+          { title: "HUMAN RESOURCES MANAGEMENT", skills: "HR functions, workforce planning, employee records, HR policies, employee relations, performance administration and HR procedures.", value: "Provides a practical understanding of core HR operations and the administrative processes that support effective workforce management.", audience: "HR assistants, HR officers, administrative professionals, supervisors and individuals pursuing an HR career." },
+          { title: "RECRUITMENT AND SELECTION", skills: "Job description preparation, candidate sourcing, CV screening, interview planning, competency-based interviewing and candidate evaluation.", value: "Helps participants structure recruitment activities and assess applicants against job requirements more consistently.", audience: "HR professionals, recruitment officers, hiring managers, business owners and department heads." },
+          { title: "DIGITAL MARKETING", skills: "Digital marketing planning, audience targeting, social media marketing, content strategy, search engine optimization (SEO), online advertising and campaign performance measurement.", value: "Develops the ability to plan and assess digital campaigns, reach relevant audiences and measure marketing results.", audience: "Marketing professionals, social media coordinators, entrepreneurs, business owners and communication teams." },
+          { title: "SALES MANAGEMENT AND CUSTOMER RELATIONSHIP MANAGEMENT (CRM)", skills: "Sales planning, lead management, customer profiling, sales pipeline monitoring, CRM systems, sales reporting and customer retention.", value: "Helps participants organize sales activities, maintain customer records and monitor opportunities throughout the sales process.", audience: "Sales representatives, account managers, business development officers, sales supervisors and entrepreneurs." },
+          { title: "BUSINESS OPERATIONS AND PROCESS IMPROVEMENT", skills: "Business process mapping, workflow analysis, operational planning, resource coordination, performance monitoring and process improvement.", value: "Helps participants identify operational inefficiencies, improve workflows and coordinate routine business activities.", audience: "Operations officers, department coordinators, supervisors, business owners and operations managers." },
+          { title: "MARKETING STRATEGY AND BRAND MANAGEMENT", skills: "Market research, competitor analysis, customer segmentation, brand positioning, marketing objectives, campaign planning and brand communication.", value: "Helps participants connect marketing activities with business objectives and maintain consistent brand positioning across communication channels.", audience: "Marketing officers, brand coordinators, entrepreneurs, business development professionals and marketing managers." },
         ],
       },
       "leadership-management": {
         title: "LEADERSHIP AND MANAGEMENT",
         titleA: "", titleRed: "LEADERSHIP", titleB: "AND MANAGEMENT",
         cards: [
-          { title: "LEADERSHIP AND TEAM MANAGEMENT" },
-          { title: "NEGOTIATION, INFLUENCE AND CONFLICT RESOLUTION" },
-          { title: "STRATEGIC THINKING AND DECISION-MAKING" },
-          { title: "PERFORMANCE MANAGEMENT AND EFFECTIVE FEEDBACK" },
-          { title: "CHANGE MANAGEMENT AND ORGANIZATIONAL ADAPTABILITY" },
-          { title: "EFFECTIVE MEETING MANAGEMENT" },
+          { title: "LEADERSHIP AND TEAM MANAGEMENT", skills: "Leadership styles, delegation, team coordination, motivation, accountability, communication and team performance monitoring.", value: "Prepares participants to manage team responsibilities, guide employees and maintain focus on departmental objectives.", audience: "Team leaders, supervisors, department heads, managers and professionals preparing for leadership roles." },
+          { title: "NEGOTIATION, INFLUENCE AND CONFLICT RESOLUTION", skills: "Negotiation planning, persuasive communication, stakeholder management, conflict analysis, mediation techniques and reaching agreements.", value: "Helps participants handle disagreements, negotiate professional arrangements and manage challenging workplace discussions constructively.", audience: "Managers, supervisors, HR professionals, sales representatives, procurement staff and business development teams." },
+          { title: "STRATEGIC THINKING AND DECISION-MAKING", skills: "Strategic analysis, objective setting, business environment assessment, scenario planning, risk evaluation and decision frameworks.", value: "Develops the ability to assess business challenges, evaluate opportunities and contribute to longer-term organizational planning.", audience: "Senior professionals, department heads, business owners, managers and emerging leaders." },
+          { title: "PERFORMANCE MANAGEMENT AND EFFECTIVE FEEDBACK", skills: "Performance objectives, key performance indicators (KPIs), performance reviews, feedback techniques, performance monitoring and development planning.", value: "Helps managers evaluate employee performance, communicate expectations and identify areas for improvement and professional development.", audience: "HR professionals, line managers, supervisors, team leaders and department heads." },
+          { title: "CHANGE MANAGEMENT AND ORGANIZATIONAL ADAPTABILITY", skills: "Change planning, stakeholder communication, resistance management, employee engagement, transition planning and monitoring implementation.", value: "Helps managers guide teams through organizational changes and address practical challenges during implementation.", audience: "Managers, HR professionals, project managers, department heads and organizational development teams." },
+          { title: "EFFECTIVE MEETING MANAGEMENT", skills: "Meeting planning, agenda preparation, time management, facilitation, discussion management, minute-taking and action-point follow-up.", value: "Improves meeting structure, keeps discussions focused and ensures decisions and assigned responsibilities are documented.", audience: "Executive assistants, secretaries, administrative staff, project coordinators, supervisors and managers." },
         ],
       },
       "project-management-career-development": {
         title: "PROJECT MANAGEMENT AND CAREER DEVELOPMENT",
         titleA: "PROJECT MANAGEMENT AND CAREER", titleRed: "DEVELOPMENT", titleB: "",
         cards: [
-          { title: "PROJECT MANAGEMENT FUNDAMENTALS" },
-          { title: "ENTREPRENEURSHIP AND BUSINESS PLANNING" },
-          { title: "PUBLIC SPEAKING AND PRESENTATION SKILLS" },
-          { title: "CV WRITING AND JOB INTERVIEW TECHNIQUES" },
-          { title: "TRAIN THE TRAINER" },
-          { title: "CAREER READINESS AND PROFESSIONAL WORKPLACE ETIQUETTE" },
+          { title: "PROJECT MANAGEMENT FUNDAMENTALS", skills: "Project planning, scope definition, scheduling, resource allocation, budgeting fundamentals, risk identification and progress monitoring.", value: "Gives participants a structured approach to organizing project activities, tracking progress and managing resources against agreed objectives.", audience: "Project coordinators, team leaders, administrators, supervisors, entrepreneurs and professionals involved in project work." },
+          { title: "ENTREPRENEURSHIP AND BUSINESS PLANNING", skills: "Business idea evaluation, market research, customer identification, business model development, financial planning, marketing strategy and business plan preparation.", value: "Helps aspiring entrepreneurs assess business opportunities and prepare a structured plan before launching or developing a venture.", audience: "Aspiring entrepreneurs, startup founders, small business owners, freelancers and professionals planning a business venture." },
+          { title: "PUBLIC SPEAKING AND PRESENTATION SKILLS", skills: "Presentation planning, speech structure, audience engagement, verbal communication, visual presentation, voice control and handling questions.", value: "Builds participants' ability to present information clearly and communicate ideas confidently in professional settings.", audience: "Students, graduates, trainers, sales professionals, managers and employees who deliver presentations." },
+          { title: "CV WRITING AND JOB INTERVIEW TECHNIQUES", skills: "CV structuring, achievement-based writing, tailoring applications to job descriptions, interview preparation, answering competency-based questions and professional self-presentation.", value: "Helps job seekers prepare relevant application documents and approach recruitment interviews with a clearer understanding of employer expectations.", audience: "University students, fresh graduates, job seekers, career changers and professionals seeking new opportunities." },
+          { title: "TRAIN THE TRAINER", skills: "Training needs analysis, learning objectives, session planning, instructional techniques, learner engagement, assessment methods and training evaluation.", value: "Prepares participants to design and deliver structured training sessions and assess whether learning objectives have been achieved.", audience: "Aspiring trainers, in-house trainers, HR and learning and development professionals, supervisors and subject-matter specialists." },
+          { title: "CAREER READINESS AND PROFESSIONAL WORKPLACE ETIQUETTE", skills: "Workplace conduct, professional communication, business etiquette, workplace adaptability, teamwork, personal responsibility and professional networking.", value: "Helps participants understand employer expectations and prepare for the practical and interpersonal demands of entering or progressing in the workplace.", audience: "University students, fresh graduates, interns, entry-level employees and individuals returning to employment." },
         ],
       },
     } as Record<string, TrainPage>,
@@ -820,7 +829,7 @@ export const en = {
       fullNamePlaceholder: "Enter Full Name",
       phone: "Phone Number",
       email: "Email address",
-      service: "How can we help you?",
+      service: "Area of Interest",
       servicePlaceholder: "Select a service",
       services: {
         training: "Training Program",

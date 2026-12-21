@@ -19,11 +19,14 @@ export function StudyAbroadTop({ active, children }: { active: "destinations" | 
           <p className="mt-6 max-w-[62rem] text-base leading-relaxed text-navy-900 md:text-lg">
             {s.intro} <strong>{s.introBold}</strong>
           </p>
-          <ul className="mt-6 space-y-4 md:space-y-5">
-            {s.stages.map((x) => (
-              <li key={x} className="flex items-center gap-4 font-display text-lg font-bold uppercase leading-tight text-navy-900 md:text-[1.75rem]">
-                <CircleCheck className="h-7 w-7 shrink-0 text-brand-red md:h-8 md:w-8" strokeWidth={1.75} aria-hidden />
-                <span>{x}</span>
+          <ul className="mt-6 space-y-5 md:space-y-6">
+            {s.stages.map((x, i) => (
+              <li key={x} className="flex items-start gap-4">
+                <CircleCheck className="mt-0.5 h-7 w-7 shrink-0 text-brand-red md:h-8 md:w-8" strokeWidth={1.75} aria-hidden />
+                <div>
+                  <h3 className="font-display text-lg font-bold uppercase leading-tight text-navy-900 md:text-[1.75rem]">{x}</h3>
+                  {s.stageText?.[i] && <p className="mt-2 max-w-[60rem] text-sm leading-relaxed text-navy-900/85 md:text-base">{s.stageText[i]}</p>}
+                </div>
               </li>
             ))}
           </ul>

@@ -36,9 +36,9 @@ test("02 specific service question (IELTS)", async () => {
 
 test("03 contact information is exact and confirmed", async () => {
   const r = await ask("What is your phone number and email?");
-  assert.match(r.answer, /\+974 7750 0232/);
+  assert.match(r.answer, /\+974 7750 0252/);
   assert.match(r.answer, /info@cme-qatar\.com/);
-  assert.match(r.answer, /wa\.me\/97477500232/);
+  assert.match(r.answer, /wa\.me\/97477500252/);
   assert.doesNotMatch(r.answer, /0212/);
   assert.deepEqual(paths(r), ["/contact"]);
 });
@@ -97,7 +97,7 @@ test("10 answer not on the website → honest, no invention, points to the team"
   const r = await ask("Do you sell travel insurance policies?");
   assert.equal(r.mode, "notfound");
   assert.match(r.answer, /couldn't find that/i);
-  assert.match(r.answer, /\+974 7750 0232/);
+  assert.match(r.answer, /\+974 7750 0252/);
 });
 
 test("11 misspelled question still finds the services", async () => {
@@ -161,7 +161,7 @@ test("knowledge base: built from the site content, only real routes, confirmed p
   for (const c of kb) assert.ok(ok.has(c.page), `unknown page ${c.page}`);
   assert.ok(kb.some((c) => c.lang === "ar") && kb.some((c) => c.lang === "en"));
   assert.ok(!kb.some((c) => /0212/.test(c.text)), "old phone number must not be present");
-  assert.ok(kb.filter((c) => c.kind === "contact").every((c) => /7750 0232/.test(c.text) || c.heading.length > 0));
+  assert.ok(kb.filter((c) => c.kind === "contact").every((c) => /7750 0252/.test(c.text) || c.heading.length > 0));
 });
 
 test("retrieval: relevant vs not relevant", () => {
@@ -284,7 +284,7 @@ test("Arabic site: English question → Arabic reply with Arabic page links", as
 test("Arabic site: English contact question and greeting → Arabic", async () => {
   const c = await ask("What is your phone number?", [], null, "ar");
   assert.equal(c.lang, "ar");
-  assert.match(c.answer, /\+974 7750 0232/);
+  assert.match(c.answer, /\+974 7750 0252/);
   const g = await ask("hello", [], null, "ar");
   assert.equal(g.lang, "ar");
   assert.match(g.answer, /[\u0600-\u06FF]/);
