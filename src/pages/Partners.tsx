@@ -12,20 +12,20 @@ import atlas from "../assets/images/partners/atlas.webp";
 import cbs from "../assets/images/partners/cbs.webp";
 import duolingo from "../assets/images/partners/duolingo.webp";
 
-interface Logo { name: string; nameAr?: string; src: string; h: string }
+interface Logo { name: string; nameAr?: string; src: string; h: string; w: number; ht: number } // w/ht = intrinsic pixels (reserves the width, so the moving strip never jumps)
 /** Logos from the Figma frame "06. Accreditation Partners" (two rows, left to right). */
 const rowOne: Logo[] = [
-  { name: "UNESCO Chair", nameAr: "كرسي اليونسكو", src: unesco, h: "h-20 md:h-24" },
-  { name: "Cambridge Training College Britain", nameAr: "كلية كامبريدج للتدريب، بريطانيا", src: cambridge, h: "h-12 md:h-16" },
-  { name: "Istanbul Aydın University", nameAr: "جامعة إسطنبول أيدن", src: aydin, h: "h-24 md:h-28" },
-  { name: "SRH", src: srh, h: "h-20 md:h-24" },
+  { name: "UNESCO Chair", nameAr: "كرسي اليونسكو", src: unesco, h: "h-20 md:h-24", w: 425, ht: 317 },
+  { name: "Cambridge Training College Britain", nameAr: "كلية كامبريدج للتدريب، بريطانيا", src: cambridge, h: "h-12 md:h-16", w: 285, ht: 84 },
+  { name: "Istanbul Aydın University", nameAr: "جامعة إسطنبول أيدن", src: aydin, h: "h-24 md:h-28", w: 386, ht: 386 },
+  { name: "SRH", src: srh, h: "h-20 md:h-24", w: 296, ht: 229 },
 ];
 const rowTwo: Logo[] = [
-  { name: "British Council", nameAr: "المجلس الثقافي البريطاني", src: britishCouncil, h: "h-16 md:h-20" },
-  { name: "IELTS", src: ielts, h: "h-14 md:h-[4.5rem]" },
-  { name: "Atlas University", nameAr: "جامعة أطلس", src: atlas, h: "h-24 md:h-28" },
-  { name: "CBS International Business School", nameAr: "كلية CBS الدولية للأعمال", src: cbs, h: "h-16 md:h-20" },
-  { name: "Duolingo English Test", nameAr: "اختبار Duolingo للغة الإنجليزية", src: duolingo, h: "h-24 md:h-28" },
+  { name: "British Council", nameAr: "المجلس الثقافي البريطاني", src: britishCouncil, h: "h-16 md:h-20", w: 324, ht: 159 },
+  { name: "IELTS", src: ielts, h: "h-14 md:h-[4.5rem]", w: 480, ht: 181 },
+  { name: "Atlas University", nameAr: "جامعة أطلس", src: atlas, h: "h-24 md:h-28", w: 320, ht: 318 },
+  { name: "CBS International Business School", nameAr: "كلية CBS الدولية للأعمال", src: cbs, h: "h-16 md:h-20", w: 313, ht: 160 },
+  { name: "Duolingo English Test", nameAr: "اختبار Duolingo للغة الإنجليزية", src: duolingo, h: "h-24 md:h-28", w: 333, ht: 396 },
 ];
 
 function LogoRow({ logos, reverse = false, label }: { logos: Logo[]; reverse?: boolean; label: string }) {
@@ -40,7 +40,7 @@ function LogoRow({ logos, reverse = false, label }: { logos: Logo[]; reverse?: b
           const dup = i >= logos.length;
           return (
             <li key={i} aria-hidden={dup || undefined} className={`flex shrink-0 items-center justify-center px-8 md:px-14 ${dup ? "logo-dup" : ""}`}>
-              <img src={l.src} alt={dup ? "" : (lang === "ar" && l.nameAr) || l.name} loading="lazy" className={`${l.h} w-auto max-w-none object-contain`} />
+              <img src={l.src} width={l.w} height={l.ht} alt={dup ? "" : (lang === "ar" && l.nameAr) || l.name} decoding="async" className={`${l.h} w-auto max-w-none object-contain`} />
             </li>
           );
         })}

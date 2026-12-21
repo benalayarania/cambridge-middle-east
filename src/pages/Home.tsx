@@ -107,7 +107,7 @@ export default function Home() {
             <p className="mt-4 text-2xl font-light text-navy-900 md:whitespace-nowrap md:text-[1.75rem]">{h.destSubtitle}</p>
             <p className="mt-3 max-w-xl text-navy-900/85">{h.destText}</p>
           </div>
-          <div className="pointer-events-none -mx-2 mt-2 md:absolute md:-top-10 md:end-0 md:mx-0 md:mt-0 md:w-[46%]" aria-hidden data-no-reveal>
+          <div className="pointer-events-none mt-5 max-md:pe-6 md:absolute md:-top-10 md:end-0 md:mt-0 md:w-[46%]" aria-hidden data-no-reveal>
             <FlyingPlane />
           </div>
         </div>

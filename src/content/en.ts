@@ -5,6 +5,18 @@
 export interface TrainCard { title: string; skills?: string; value?: string }
 export interface TrainPage { title: string; titleA: string; titleRed: string; titleB: string; cards: TrainCard[] }
 
+export type AboutExtra = {
+  training: { titleA: string; titleRed: string; subtitle: string; intro: string[]; items: { title: string; text: string }[]; outro: string[]; cta1: string; cta2: string };
+  language: {
+    titleA: string; titleRed: string; subtitle: string; intro: string[];
+    english: { title: string; paragraphs: string[] }; german: { title: string; paragraphs: string[] };
+    cta1: string; cta2: string;
+  };
+  mission: { title: string; text: string };
+  vision: { title: string; text: string };
+  approach: { title: string; intro: string; items: { title: string; text: string }[] };
+};
+
 export const en = {
   lang: "en",
   dir: "ltr",
@@ -65,6 +77,10 @@ export const en = {
     legal: ["Terms", "Privacy", "Disclaimer"],
     quickLinks: "Explore",
     follow: "Follow us",
+    followTitle: "Follow us",
+    whatsappCommunity: "Join our WhatsApp Community",
+    social: { whatsapp: "WhatsApp Community Group", facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", linkedin: "LinkedIn", youtube: "YouTube" },
+    opensNewTab: "(opens in a new tab)",
   },
 
   home: {
@@ -170,6 +186,79 @@ export const en = {
         text: "We begin with a one-to-one consultation, agree a plan with you and support each step until your goals are met.",
       },
     ],
+    /** English-only blocks taken verbatim from Figma 02.01-02.03 (Arabic frame has none of them). */
+    extra: {
+      training: {
+        titleA: "CORPORATE AND PROFESSIONAL",
+        titleRed: "TRAINING",
+        subtitle: "Training and development",
+        intro: [
+          "Our approach begins with understanding the organisation's objectives or the individual's professional development goals. Based on these needs, CME helps identify relevant training areas and suitable programs from its training portfolio and partner network.",
+          "Our training portfolio covers a broad range of professional and administrative disciplines, including:",
+        ],
+        items: [
+          { title: "BUSINESS AND MANAGEMENT", text: "Leadership, strategic management, business communication, negotiation, and decision-making." },
+          { title: "OFFICE ADMINISTRATION", text: "Office management, executive secretarial skills, business correspondence, and document management." },
+          { title: "DIGITAL AND IT SKILLS", text: "Microsoft Office, Excel, Power BI, digital productivity, and the use of AI tools in the workplace." },
+          { title: "HUMAN RESOURCES", text: "Recruitment, talent management, performance evaluation, and HR administration." },
+          { title: "MARKETING AND SALES", text: "Digital marketing, customer relationship management, sales techniques, and marketing strategy." },
+          { title: "PROJECT MANAGEMENT", text: "Project planning, execution, monitoring, and risk management." },
+          { title: "SPECIALISED PROFESSIONAL FIELDS", text: "Supply chain management, education, healthcare administration, occupational health and safety, hospitality, tourism, and other professional disciplines." },
+        ],
+        outro: [
+          "Through collaborations with external training providers, including Cambridge Training College Britain (CTC Britain), CME can facilitate access to additional specialized training programs.",
+          "Training opportunities can be explored by individuals seeking to strengthen their professional skills or by organisations looking for development solutions for their employees.",
+        ],
+        cta1: "Explore Training Programs",
+        cta2: "Request Training Information",
+      },
+      language: {
+        titleA: "LANGUAGE",
+        titleRed: "TRAINING",
+        subtitle: "Language training and examination support",
+        intro: [
+          "Cambridge Middle East supports learners seeking to develop their German and English language proficiency for academic, professional, and personal purposes.",
+          "Whether preparing for university admission, pursuing international career opportunities, or working towards an internationally recognised language certificate, CME helps learners identify suitable learning pathways based on their current proficiency and objectives.",
+        ],
+        english: {
+          title: "ENGLISH LANGUAGE",
+          paragraphs: [
+            "English language learning opportunities include General English, Conversational English, and preparation for internationally recognised English proficiency examinations including CELTA and IELTS.",
+            "Through its affiliate registration arrangements with the British Council and Duolingo, CME also facilitates student registration for IELTS and the Duolingo English Test.",
+            "Students planning to study abroad can receive guidance on identifying the appropriate examination based on the language requirements of their chosen university and academic program.",
+          ],
+        },
+        german: {
+          title: "GERMAN LANGUAGE",
+          paragraphs: [
+            "German language learning pathways cover different proficiency levels, from beginner to advanced, with a focus on developing the skills needed for higher education, employment, and everyday communication in German-speaking environments.",
+            "For students planning to study in Germany, CME helps identify the language proficiency requirements of their selected institutions and provides guidance on the appropriate learning and examination pathway, including preparation for recognised German language examinations.",
+          ],
+        },
+        cta1: "Enquire About Language Courses",
+        cta2: "IELTS and Duolingo Registration",
+      },
+      mission: {
+        title: "OUR MISSION",
+        text: "To bridge the gap between ambition and opportunity by connecting students with international higher education, learners with language education, and organisations with professional training that advances their goals.",
+      },
+      vision: {
+        title: "OUR VISION",
+        text: "To establish Cambridge Middle East as a trusted name in education consultancy and professional training in Qatar, building lasting international relationships and contributing to a more skilled, globally connected community.",
+      },
+      approach: {
+        title: "OUR APPROACH",
+        intro:
+          "To bridge the gap between ambition and opportunity by connecting students with international higher education, learners with language education, and organisations with professional training that advances their goals.",
+        items: [
+          { title: "Understanding Before Recommending", text: "We begin by understanding the academic, professional or organisational requirements behind every enquiry. This allows us to identify relevant options rather than offer one-size-fits-all solutions." },
+          { title: "A Network Built on Relationships", text: "We develop partnerships with universities, educational institutions and training providers to connect our clients with established institutions and recognised learning pathways." },
+          { title: "Information You Can Rely On", text: "We refer to official university admission criteria, examination requirements and training provider information, giving clients a clearer understanding of their available options." },
+          { title: "Honest and Clear Communication", text: "We explain what our services cover, how each process works and what clients can expect, without making promises beyond our responsibility." },
+          { title: "Speak with Our Team", text: "Whether you are considering a university degree abroad, looking to improve your German or English, or exploring training for your workforce, Cambridge Middle East is ready to discuss your next step." },
+        ],
+      },
+    } as AboutExtra | undefined,
     valuesTitle: "Our values",
     values: [
       { title: "Integrity", text: "We give honest advice, including when it is not what you hoped to hear." },
@@ -596,6 +685,7 @@ export const en = {
   faq: {
     heroTitle: "FREQUENTLY ASKED QUESTIONS",
     subtitle: "Common questions about services, applications and courses.",
+    studyHeading: "Studying in Germany",
     categories: [
       {
         name: "Our services",
@@ -615,16 +705,56 @@ export const en = {
         name: "Study abroad",
         items: [
           {
-            q: "What does study abroad consultancy include?",
-            a: "Support covers academic assessment, university and programme selection, application preparation and submission, the admission process, student visa application support and pre-departure arrangements.",
+            q: "Can I study in Germany with a Qatari high school diploma?",
+            a: "Yes. Students holding a Qatari high school qualification can pursue higher education in Germany, depending on their diploma type, academic results and subjects studied. Cambridge Middle East reviews each student's qualifications against the relevant admission requirements, determines their eligibility and identifies suitable options, including direct university entry or a foundation and preparatory year where necessary.",
           },
           {
-            q: "Do you guarantee admission?",
-            a: "No. Admission and visa decisions are made by universities and the relevant authorities. We help you prepare the strongest and most complete application possible.",
+            q: "Can I study in Germany without speaking German?",
+            a: "Yes. Germany offers degree programs taught entirely in English, allowing students to apply without prior German proficiency if they meet the academic and English-language requirements. Cambridge Middle East identifies suitable English-taught programs and explains the language requirements for each option. For students interested in studying in German, we also provide guidance on German-language preparation and available English-to-German study pathways.",
           },
           {
-            q: "Which country do you advise on?",
-            a: "Our study abroad consultancy focuses on universities in Germany.",
+            q: "What is a foundation or preparatory year?",
+            a: "A foundation or preparatory year is intended for students whose secondary school qualifications do not meet the direct entry requirements for undergraduate studies in Germany. Cambridge Middle East evaluates whether this pathway is necessary and identifies suitable preparation options based on the student's academic background, intended degree and language proficiency. We also explain the progression requirements before the student applies.",
+          },
+          {
+            q: "Can a preparatory year lead to guaranteed admission to a public university?",
+            a: "Yes. Through our institutional partnerships, Cambridge Middle East offers access to a designated foundation and preparatory pathway that guarantees direct admission to a public university in Germany, provided students successfully complete the preparation program and meet the agreed academic, language and examination requirements. We assess eligibility, explain the progression conditions and coordinate the application process through our partners.",
+          },
+          {
+            q: "What is the difference between public and private universities in Germany?",
+            a: "Public and private universities differ in tuition fees, admission requirements, available programs and study arrangements. Public universities generally have lower tuition costs, although semester contributions and living expenses still apply. Private universities charge tuition fees that vary by institution and degree program. Cambridge Middle East helps students compare suitable options according to their academic qualifications, preferred field of study and budget before deciding where to apply.",
+          },
+          {
+            q: "Are all degree programs available in English?",
+            a: "No. The language of instruction depends on the individual degree program. Some are delivered entirely in English, while others require German proficiency. Cambridge Middle East checks the available language options and admission requirements for the programs under consideration, helping students select a study route that matches their current language level and academic plans.",
+          },
+          {
+            q: "What documents do I need to apply to a German university?",
+            a: "Document requirements vary according to the institution, program and applicant's educational background. Common requirements include:\n• Passport copy\n• High school certificate or previous degree\n• Academic transcripts\n• CV or résumé, where required\n• Proof of language proficiency\n• Motivation letter, where required\nSome programs may also require entrance examinations, interviews, portfolios, certified translations or other supporting documents. Cambridge Middle East reviews the applicable requirements, prepares the necessary application documents and checks the file before submission.",
+          },
+          {
+            q: "How much does it cost to study and live in Germany?",
+            a: "The total cost depends on the institution, degree program, study location and accommodation arrangements. Students should consider tuition fees, semester contributions where applicable, accommodation, health insurance, food, transportation and personal expenses. Cambridge Middle East provides guidance on tuition fees and expected living costs, helping students compare study options and identify pathways that are consistent with their available budget.",
+          },
+          {
+            q: "Does Cambridge Middle East handle university applications?",
+            a: "Yes. We manage the university application process on behalf of students. This includes identifying suitable programs, completing application forms, preparing academic documents, CVs and motivation letters where required, submitting applications through the relevant channels and following up with institutions. Students are kept informed of application progress and any additional requirements.",
+          },
+          {
+            q: "Does university admission guarantee a German student visa?",
+            a: "No. University admission and visa approval are separate procedures. Cambridge Middle East provides visa support that includes appointment booking, document preparation, application review and the organization of relevant supporting evidence. We guarantee a thorough review and strengthening of each student's visa file, addressing potential weaknesses and maximizing their chances of receiving visa approval. The final decision rests with the German authorities.",
+          },
+          {
+            q: "Can international students work while studying in Germany?",
+            a: "International students may work alongside their studies, subject to the conditions of their residence permit and the employment regulations in force in Germany. As part of our study-abroad guidance, Cambridge Middle East helps students understand the importance of checking the applicable work conditions and planning their employment commitments around their studies.",
+          },
+          {
+            q: "Does Cambridge Middle East assist with accommodation?",
+            a: "Yes. Cambridge Middle East assists students in searching for suitable accommodation according to their study location, budget and expected arrival date. We provide guidance on available housing options, rental arrangements and the practical considerations students should review before committing to accommodation.",
+          },
+          {
+            q: "Can Cambridge Middle East assist with the entire study-abroad process?",
+            a: "Yes. Cambridge Middle East provides support from the initial academic assessment through to the student's preparation for departure. Our services include study pathway selection, university applications and follow-up, admission guidance, visa appointment arrangements, visa-file preparation, tuition payment guidance and accommodation assistance. We coordinate the relevant steps according to each student's qualifications, chosen program and individual requirements.",
           },
         ],
       },
@@ -655,6 +785,11 @@ export const en = {
     moreTitle: "Do you have more questions?",
     submit: "Submit Questions",
     moreText: "Send us your question and an advisor will get back to you.",
+    ctaTitle: "HAVE QUESTIONS ABOUT STUDYING IN GERMANY?",
+    ctaLead: "Leave your question in the comments below or",
+    ctaPlaceholder: "Write a question.",
+    ctaButton: "Book your free consultation",
+    ctaTail: "with Cambridge Middle East. We'll be happy to guide you through your study options and application process.",
   },
 
   contact: {
