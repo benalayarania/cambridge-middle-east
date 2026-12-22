@@ -30,6 +30,7 @@ export const en = {
     about: "About us",
     services: "Our services",
     partners: "Partners & Accreditations",
+    destinations: "Destinations",
     faq: "FAQs",
     contact: "Contact us",
     menu: "Open menu",
@@ -86,17 +87,20 @@ export const en = {
   },
 
   home: {
+    /** Title tag and meta description from the client's "Home Page Content" document. */
+    seoTitle: "Education Consultancy in Doha | German University Admission",
+    seoDescription: "Education consultancy in Doha managing university selection, applications and visa preparation for Germany, providing German and English language courses to prepare students for their journey.",
     kicker: "Looking for a better future?",
     contactCta: "Contact us",
     titleA: "EDUCATION CONSULTANCY|IN DOHA FOR",
     titleGold: "ADMISSION",
     titleB: "TO GERMAN UNIVERSITIES",
-    text: "Cambridge Middle East Training & Consultations W.L.L. guides students and parents through every stage of admission to German universities: programme selection, application, visa preparation and language training.",
+    text: "Cambridge Middle East Training & Consultations W.L.L guides students and parents through every stage of admission to German universities: programme selection, application, visa preparation and language training.",
     cards: [
       {
         key: "studyAbroad",
         title: "STUDY ABROAD CONSULTANCY",
-        text: "Individual counselling on programmes, universities and admission requirements in Germany, with support through the application process.",
+        text: "Individual counselling on programmes, universities and admission requirements in Germany, with support through application and visa preparation.",
       },
       {
         key: "training",
@@ -106,7 +110,7 @@ export const en = {
       {
         key: "languages",
         title: "LANGUAGE TRAINING",
-        text: "Structured language programmes in English & German that prepare students and professionals for study, work and international environments.",
+        text: "Structured language programmes in English & German that prepare students and professionals for university admission, employment and international environments.",
       },
     ],
     destKickerA: "EXPLORE",
@@ -116,10 +120,11 @@ export const en = {
     destText:
       "Germany offers internationally recognised universities and a wide range of academic programmes. We recommend options according to the student's academic profile, budget and language level.",
     destCards: [
-      { key: "nrw", label: "GERMANY – NRW", text: "Guaranteed direct admission to a public university through our preparation pathway" },
-      { key: "berlin", label: "GERMANY – BERLIN", text: "Guaranteed direct admission to a public university through our preparation pathway" },
-      { key: "cologne", label: "GERMANY – COLOGNE", text: "Guaranteed direct admission to a public university through our preparation pathway" },
+      { key: "nrw", label: "GERMANY – NRW", text: "Guaranteed Admission in public universities" },
+      { key: "berlin", label: "GERMANY – BERLIN", text: "Guaranteed Admission in public universities" },
+      { key: "cologne", label: "GERMANY – COLOGNE", text: "Guaranteed Admission in public universities", alt: "Cologne Cathedral and Hohenzollern Bridge, Germany." },
     ],
+    beginCta: "Contact Us to Begin",
     whyTitle: "Why choose Cambridge Middle East",
     whySubtitle: "Clear guidance, from the first conversation to departure.",
     why: [
@@ -149,6 +154,8 @@ export const en = {
   },
 
   about: {
+    /** Title tag from the client's "About us Page" document. */
+    seoTitle: "About Cambridge Middle East | Education Consultancy Doha",
     heroTitle: "ABOUT CAMBRIDGE MIDDLE EAST",
     heroTitleA: "ABOUT",
     heroTitleGold: "CAMBRIDGE MIDDLE EAST",
@@ -165,7 +172,7 @@ export const en = {
       titleA: "CONSULTANCY",
       titleRed: "SERVICE",
       paragraphs: [
-        "Cambridge Middle East provides study abroad counseling and application support to students and families exploring international higher education opportunities.",
+        "Cambridge Middle East provides study abroad counselling and application support to students and families exploring international higher education opportunities.",
         "The process begins with an individual assessment of the student's academic qualifications, preferred field of study, destination, and budget. Based on this assessment, CME helps identify suitable universities and academic programs, explains admission requirements, and provides information on tuition fees, application deadlines, and available study pathways.",
         "Through its international education network, CME connects students with universities and educational institutions and assists them throughout the application process. This includes guidance on preparing application documents, completing university applications, communicating with institutions, and following up on admission decisions.",
         "Once an offer is received, students can also receive guidance on the next steps, including understanding student visa procedures, preparing the required documentation, and arranging their application in accordance with the relevant embassy or immigration authority requirements.",
@@ -177,15 +184,15 @@ export const en = {
     cards: [
       {
         title: "WHAT IS OUR VISION?",
-        text: "To be a trusted guide for students and professionals in the Middle East who want to study, train and grow internationally.",
+        text: "To establish Cambridge Middle East as a trusted name in education consultancy and professional training in Qatar, building lasting international relationships and contributing to a more skilled, globally connected community.",
       },
       {
         title: "WHAT IS OUR MISSION?",
-        text: "To give clear, honest and personalised guidance on education, language learning and professional development.",
+        text: "To bridge the gap between ambition and opportunity by connecting students with international higher education, learners with language education, and organisations with professional training that advances their goals.",
       },
       {
         title: "HOW DO WE WORK?",
-        text: "We begin with a one-to-one consultation, agree a plan with you and support each step until your goals are met.",
+        text: "We begin by understanding the academic, professional or organisational requirements behind every enquiry. This allows us to identify relevant options rather than offer one-size-fits-all solutions.",
       },
     ],
     /** English-only blocks taken verbatim from Figma 02.01-02.03 (Arabic frame has none of them). */
@@ -195,6 +202,7 @@ export const en = {
         titleRed: "TRAINING",
         subtitle: "Training and development",
         intro: [
+          "Cambridge Middle East supports individuals, companies, and institutions in identifying and accessing professional training and development opportunities that respond to their learning and workplace requirements.",
           "Our approach begins with understanding the organisation's objectives or the individual's professional development goals. Based on these needs, CME helps identify relevant training areas and suitable programs from its training portfolio and partner network.",
           "Our training portfolio covers a broad range of professional and administrative disciplines, including:",
         ],
@@ -208,7 +216,7 @@ export const en = {
           { title: "SPECIALISED PROFESSIONAL FIELDS", text: "Supply chain management, education, healthcare administration, occupational health and safety, hospitality, tourism, and other professional disciplines." },
         ],
         outro: [
-          "Through collaborations with external training providers, including Cambridge Training College Britain (CTC Britain), CME can facilitate access to additional specialized training programs.",
+          "Through collaborations with external training providers, including Cambridge Training College Britain (CTC Britain), CME can facilitate access to additional specialised training programs.",
           "Training opportunities can be explored by individuals seeking to strengthen their professional skills or by organisations looking for development solutions for their employees.",
         ],
         cta1: "Explore Training Programs",
@@ -250,31 +258,25 @@ export const en = {
       },
       approach: {
         title: "OUR APPROACH",
-        intro:
-          "To bridge the gap between ambition and opportunity by connecting students with international higher education, learners with language education, and organisations with professional training that advances their goals.",
+        intro: "",
         items: [
           { title: "Understanding Before Recommending", text: "We begin by understanding the academic, professional or organisational requirements behind every enquiry. This allows us to identify relevant options rather than offer one-size-fits-all solutions." },
           { title: "A Network Built on Relationships", text: "We develop partnerships with universities, educational institutions and training providers to connect our clients with established institutions and recognised learning pathways." },
           { title: "Information You Can Rely On", text: "We refer to official university admission criteria, examination requirements and training provider information, giving clients a clearer understanding of their available options." },
           { title: "Honest and Clear Communication", text: "We explain what our services cover, how each process works and what clients can expect, without making promises beyond our responsibility." },
-          { title: "Speak with Our Team", text: "Whether you are considering a university degree abroad, looking to improve your German or English, or exploring training for your workforce, Cambridge Middle East is ready to discuss your next step." },
         ],
       },
     } as AboutExtra | undefined,
-    valuesTitle: "Our values",
-    values: [
-      { title: "Integrity", text: "We give honest advice, including when it is not what you hoped to hear." },
-      { title: "Personal attention", text: "Every learner and every organisation has different needs." },
-      { title: "Clarity", text: "Plain information on options, steps and requirements." },
-      { title: "Respect", text: "For your time, your culture and your decisions." },
-    ],
-    advantagesTitle: "What you can expect",
-    advantages: [
-      "One-to-one counselling in English or Arabic",
-      "A clear step-by-step process for study applications",
-      "Language and professional training under one roof",
-      "A Doha-based team available for in-person meetings",
-    ],
+    valuesTitle: "",
+    values: [] as { title: string; text: string }[],
+    advantagesTitle: "",
+    advantages: [] as string[],
+    speak: {
+      title: "Speak with Our Team",
+      text: "Whether you are considering a university degree abroad, looking to improve your German or English, or exploring training for your workforce, Cambridge Middle East is ready to discuss your next step.",
+      cta1: "Contact Us",
+      cta2: "Discover Our Services",
+    },
     ctaTitle: "Ready to talk about your plans?",
     ctaText: "Explore our services or request a consultation with an advisor.",
   },
