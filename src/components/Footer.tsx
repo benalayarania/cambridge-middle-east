@@ -48,8 +48,16 @@ export function Footer() {
           <div className="lg:pe-10">
             <h2 className="mb-5 text-2xl font-bold uppercase"><FrameWord>{f.contactTitle}</FrameWord></h2>
             <ul className="space-y-1 text-sm text-white/90">
-              {c.phone && (
-                <li className="flex items-center gap-3"><Phone className="h-4 w-4 shrink-0 text-gold-400" aria-hidden /><a href={`tel:${c.phone.replace(/\s/g, "")}`} dir="ltr" className="foot-link inline-flex min-h-11 items-center">{c.phone}</a></li>
+              {c.phones.length > 0 && (
+                <li className="flex items-start gap-3">
+                  <Phone className="mt-3.5 h-4 w-4 shrink-0 text-gold-400" aria-hidden />
+                  <span className="sr-only">{f.telephone}</span>
+                  <span className="flex flex-col">
+                    {c.phones.map((n) => (
+                      <a key={n} href={`tel:${n.replace(/\s/g, "")}`} dir="ltr" className="foot-link inline-flex min-h-11 items-center self-start">{n}</a>
+                    ))}
+                  </span>
+                </li>
               )}
               {c.whatsapp && (
                 <li className="flex items-center gap-3"><WhatsApp className="h-4 w-4 shrink-0 text-gold-400" /><a href={c.whatsapp} target="_blank" rel="noopener noreferrer" className="foot-link inline-flex min-h-11 items-center">{f.whatsappChat}</a></li>

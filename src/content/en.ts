@@ -66,6 +66,7 @@ export const en = {
     carousel: { prev: "Previous destination", next: "Next destination", pause: "Pause automatic movement", play: "Resume automatic movement" },
   footer: {
     contactTitle: "Contact us",
+    telephone: "Telephone:",
     requestA: "REQUEST A",
     consultation: "CONSULTATION",
     requestText: "Submit your enquiry and an advisor from Cambridge Middle East will contact you.",
@@ -694,6 +695,9 @@ export const en = {
     heroTitle: "OUR PARTNERS AND ACCREDITATIONS",
     text: "Cambridge Middle East Training & Consultations W.L.L. has established partnerships and institutional relationships with universities, educational institutions and international training providers to expand the opportunities available to its students and clients. Through these collaborations, we facilitate access to university programs, language assessments, professional training and educational opportunities abroad. Our partnerships also support coordination with partner institutions and provide clients with direct access to relevant information, application procedures and available programs. We continue to build relationships with reputable institutions to broaden our service offerings and strengthen our educational and professional network.",
     logosLabel: "Partner and accreditation logos",
+    becomeTitle: "Become Our Partner",
+    emailLabel: "Email",
+    phoneLabel: "Phone",
   },
 
 
