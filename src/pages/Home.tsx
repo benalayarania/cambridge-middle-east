@@ -1,6 +1,6 @@
 import { useRef, type CSSProperties } from "react";
 import { Briefcase, GraduationCap, Languages, ShieldCheck, UserRound, Globe2, MapPin, type LucideIcon } from "lucide-react";
-import { CTA, Heading, Section, Wave } from "../components/ui";
+import { CTA, Heading, LLink, Section, Wave } from "../components/ui";
 import { FrameWord, SplitWords, TiltCard } from "../components/motion";
 import { GoldWave } from "../components/GoldWave";
 import { FlyingPlane } from "../components/FlyingPlane";
@@ -19,7 +19,7 @@ const d = (ms: number) => ({ "--d": ms }) as CSSProperties;
 export default function Home() {
   const { t } = useLang();
   const h = t.home;
-  usePageTitle();
+  usePageTitle(undefined, { full: h.seoTitle, description: h.seoDescription });
   const bg = useRef<HTMLDivElement>(null);
   const person = useRef<HTMLDivElement>(null);
   useParallax(bg, 0.22);
@@ -112,7 +112,10 @@ export default function Home() {
           </div>
         </div>
         <div className="mt-4 md:mt-2" data-no-reveal>
-          <DestinationCarousel items={h.destCards} title={`${h.destKickerA} ${h.destKickerGold} ${h.destKickerB}`} />
+          <DestinationCarousel items={h.destCards} title={`${h.destKickerA} ${h.destKickerGold} ${h.destKickerB}`.trim()} />
+          <div className="mt-3 text-center">
+            <LLink to={R.contact} className="inline-flex min-h-11 items-center font-bold text-brand-red underline-offset-4 hover:underline">{h.beginCta}</LLink>
+          </div>
         </div>
       </Section>
 

@@ -110,7 +110,8 @@ function build(lang: KbLang, c: Content): Chunk[] {
 
   // ---------------- About
   add(R.about, c.about.heroTitle, c.about.heroText);
-  c.about.consult.paragraphs.forEach((p) => add(R.about, `${c.about.consult.titleA} ${c.about.consult.titleRed}`, p));
+  // one passage: the Arabic text is the client's own wording, with fewer paragraphs than the English one
+  add(R.about, `${c.about.consult.titleA} ${c.about.consult.titleRed}`, c.about.consult.paragraphs.join(" "));
   c.about.cards.forEach((x) => add(R.about, x.title, x.text));
   c.about.values.forEach((x) => add(R.about, `${c.about.valuesTitle}: ${x.title}`, x.text));
   bullets(R.about, c.about.advantagesTitle, c.about.advantages as unknown as string[]);

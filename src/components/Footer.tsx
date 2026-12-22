@@ -30,6 +30,8 @@ export function Footer() {
   const { t, lang } = useLang();
   const f = t.footer;
   const s = f.social;
+  const phones = c.footerPhones[lang === "ar" ? "ar" : "en"];
+  const phonePairs = Array.from({ length: Math.ceil(phones.length / 2) }, (_, i) => phones.slice(i * 2, i * 2 + 2)); // two numbers per line, as in the document
   const socials = [
     { href: c.whatsappCommunity, label: s.whatsapp, Icon: WhatsApp },
     { href: c.facebook, label: s.facebook, Icon: Facebook },
@@ -48,13 +50,20 @@ export function Footer() {
           <div className="lg:pe-10">
             <h2 className="mb-5 text-2xl font-bold uppercase"><FrameWord>{f.contactTitle}</FrameWord></h2>
             <ul className="space-y-1 text-sm text-white/90">
-              {c.phones.length > 0 && (
+              {phonePairs.length > 0 && (
                 <li className="flex items-start gap-3">
                   <Phone className="mt-3.5 h-4 w-4 shrink-0 text-gold-400" aria-hidden />
                   <span className="sr-only">{f.telephone}</span>
                   <span className="flex flex-col">
-                    {c.phones.map((n) => (
-                      <a key={n} href={`tel:${n.replace(/\s/g, "")}`} dir="ltr" className="foot-link inline-flex min-h-11 items-center self-start">{n}</a>
+                    {phonePairs.map((pair) => (
+                      <span key={pair.join()} dir="ltr" className="flex flex-wrap items-center gap-x-2 self-start">
+                        {pair.map((n, i) => (
+                          <span key={n} className="inline-flex items-center gap-x-2">
+                            {i > 0 && <span className="text-gold-400" aria-hidden>|</span>}
+                            <a href={`tel:${n.replace(/\s/g, "")}`} className="foot-link inline-flex min-h-11 items-center">{n}</a>
+                          </span>
+                        ))}
+                      </span>
                     ))}
                   </span>
                 </li>
