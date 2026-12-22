@@ -40,9 +40,9 @@ test("03 contact information is exact and confirmed", async () => {
   assert.match(r.answer, /\+974 7750 0252/);
   assert.match(r.answer, /info@cme-qatar\.com/);
   assert.match(r.answer, /wa\.me\/97477500252/);
-  // the English numbers from the client's document, and no Arabic-only number
+  // the client's three numbers; the partnership number is only on the Partners page
   for (const n of contactInfo.footerPhones.en) assert.ok(r.answer.includes(n), n);
-  assert.doesNotMatch(r.answer, /0373|0232/);
+  assert.doesNotMatch(r.answer, /0232/);
   assert.deepEqual(paths(r), ["/contact"]);
 });
 

@@ -10,6 +10,8 @@ export const siteConfig = {
   phone: contactInfo.phone,
   /** Telephone numbers shown in the footer, per language. */
   footerPhones: contactInfo.footerPhones as { en: readonly string[]; ar: readonly string[] },
+  /** The same numbers, one array per displayed line. */
+  phoneLines: contactInfo.phoneLines as readonly (readonly string[])[],
   /** Contact for organisations that want to become partners. */
   partnerEmail: contactInfo.partnership.email,
   partnerPhone: contactInfo.partnership.phone,

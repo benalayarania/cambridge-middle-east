@@ -1,11 +1,12 @@
 /** Confirmed company contact details. Shared by the website and the AI assistant's server, so they can never disagree. */
 export const contactInfo = {
   phone: "+974 7750 0252",
-  /** Telephone numbers per language, as in the client's "Home Page Content" document (22 Dec 2026):
-   *  English = the document's black footer, Arabic = its red footer. Used by the footer, the Contact page and the chat assistant. */
-  footerPhones: {
-    en: ["+974 7750 0252", "+974 7750 0212"],
-    ar: ["+974 7750 0212", "+974 7750 0232", "+974 7750 0252", "+974 7750 0373"],
+  /** Telephone numbers, the same in English and Arabic (client's message, 22 Dec 2026, 13:20), laid out as the client wrote them:
+   *  first line +974 7750 0212, second line +974 7750 0252 | +974 7750 0373. Used by the footer, the Contact page and the chat assistant. */
+  phoneLines: [["+974 7750 0212"], ["+974 7750 0252", "+974 7750 0373"]],
+  get footerPhones() {
+    const all = this.phoneLines.flat();
+    return { en: all, ar: all };
   },
   /** "Become our partner" contact on the Partners & Accreditations page (provided by the client, 22 Dec 2026). */
   partnership: { email: "benchaouchsouhir@cme-qatar.com", phone: "+974 7750 0232" },
