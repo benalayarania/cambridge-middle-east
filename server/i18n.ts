@@ -16,7 +16,7 @@ export const S = {
     ar: "يبدو هذا سؤالًا عامًا لا يتعلق بكامبريدج ميدل إيست. أجيب الآن من محتوى الموقع فقط (لا يوجد نموذج ذكاء اصطناعي متصل) ولم أجد الإجابة فيه. يمكن لفريقنا مساعدتك مباشرة:",
   } as L,
   contactHead: { en: "You can reach Cambridge Middle East here:", fr: "Vous pouvez joindre Cambridge Middle East ici :", ar: "يمكنك التواصل مع كامبريدج ميدل إيست عبر:" } as L,
-  phone: { en: "Phone / WhatsApp", fr: "Téléphone / WhatsApp", ar: "الهاتف / واتساب" } as L,
+  phone: { en: "Phone", fr: "Téléphone", ar: "الهاتف" } as L, // WhatsApp has its own link on the same line
   email: { en: "Email", fr: "E-mail", ar: "البريد الإلكتروني" } as L,
   address: { en: "Office", fr: "Bureau", ar: "المكتب" } as L,
   office: { en: "Doha, Qatar", fr: "Doha, Qatar", ar: "الدوحة، قطر" } as L,
@@ -57,10 +57,13 @@ export const SUGGESTIONS_BY_PAGE: Record<string, Record<Lang, string[]>> = {
 /** Site path in the reply language (the Arabic site lives under /ar). */
 const lp = (path: string, lang: Lang) => (lang === "ar" ? (path === "/" ? "/ar" : `/ar${path}`) : path);
 
+/** The telephone numbers shown on the site in that language (Arabic site: its own list). */
+const phonesFor = (lang: Lang) => contactInfo.footerPhones[lang === "ar" ? "ar" : "en"].join(" | ");
+
 export function contactAnswer(lang: Lang): string {
   return [
     S.contactHead[lang],
-    `- ${S.phone[lang]}: ${contactInfo.phone} — [${lang === "ar" ? "واتساب" : "WhatsApp"}](${contactInfo.whatsapp})`,
+    `- ${S.phone[lang]}: ${phonesFor(lang)} — [${lang === "ar" ? "واتساب" : "WhatsApp"}](${contactInfo.whatsapp})`,
     `- ${S.email[lang]}: ${contactInfo.email}`,
     `- ${S.address[lang]}: ${S.office[lang]} — [${S.maps[lang]}](${contactInfo.mapsUrl})`,
     `- [${S.form[lang]}](${lp(R.contact, lang)})`,
@@ -74,7 +77,7 @@ const formLink = (lang: Lang, service?: FormService) => lp(R.contact, lang) + (s
 /** Step-by-step: how to request a service. Never says anything is booked: the team confirms. */
 export function registerAnswer(lang: Lang, service?: FormService): string {
   const f = formLink(lang, service);
-  const wa = contactInfo.whatsapp, tel = contactInfo.phone;
+  const wa = contactInfo.whatsapp, tel = phonesFor(lang);
   return {
     en: `**How to request a service**\n1. Choose the service: [study in Germany](${lp(R.studyAbroad, lang)}), [language courses](${lp(R.languages, lang)}) or [training](${lp(R.training, lang)}).\n2. Fill in the short [enquiry form](${f}): your name, phone, email and the service you need. A preferred date and a message are optional.\n3. Our team contacts you to discuss your goals, the next steps and any documents you may need (see the [FAQ](${lp(R.faq, lang)}) for the usual university documents).\n\nSending the form is a request, not a confirmed booking: the team confirms the details with you. You can also message us on [WhatsApp](${wa}) or call ${tel}.`,
     fr: `**Comment demander un service**\n1. Choisissez le service : [études en Allemagne](${lp(R.studyAbroad, lang)}), [cours de langues](${lp(R.languages, lang)}) ou [formation](${lp(R.training, lang)}).\n2. Remplissez le court [formulaire](${f}) : nom, téléphone, e-mail et service souhaité. La date souhaitée et le message sont facultatifs.\n3. Notre équipe vous contacte pour parler de vos objectifs, des prochaines étapes et des documents éventuels (voir la [FAQ](${lp(R.faq, lang)})).\n\nL'envoi du formulaire est une demande, pas une réservation confirmée : l'équipe confirme les détails avec vous. Vous pouvez aussi nous écrire sur [WhatsApp](${wa}) ou appeler le ${tel}.`,
