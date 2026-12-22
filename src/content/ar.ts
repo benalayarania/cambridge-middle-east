@@ -66,7 +66,7 @@ export const ar: Content = {
     followTitle: "تابعنا",
     whatsappCommunity: "انضم إلى مجتمعنا على واتساب",
     whatsappChat: "تحدث معنا عبر واتساب",
-    social: { whatsapp: "مجموعة مجتمع واتساب", facebook: "فيسبوك", instagram: "إنستغرام", tiktok: "تيك توك", linkedin: "لينكدإن", youtube: "يوتيوب" },
+    social: { whatsapp: "مجموعة مجتمع واتساب", facebook: "فيسبوك", instagram: "إنستغرام", tiktok: "تيك توك", linkedin: "لينكدإن" },
     opensNewTab: "(يفتح في تبويب جديد)",
   },
 

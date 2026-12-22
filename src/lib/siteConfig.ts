@@ -23,8 +23,6 @@ export const siteConfig = {
   instagram: contactInfo.social.instagram,
   tiktok: contactInfo.social.tiktok,
   linkedin: contactInfo.social.linkedin,
-  /** No YouTube account was provided: the icon is only shown once a URL is entered here. */
-  youtube: "",
   /** Exact office location on Google Maps (opens the Maps app on phones). */
   mapsUrl: contactInfo.mapsUrl,
   /** Public address of the live site, e.g. "https://www.example.com". Needed for canonical, hreflang and social-preview image links. */
