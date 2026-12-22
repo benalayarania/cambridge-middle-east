@@ -29,8 +29,7 @@ export function Footer() {
   const { t, lang } = useLang();
   const f = t.footer;
   const s = f.social;
-  const phones = c.footerPhones[lang === "ar" ? "ar" : "en"];
-  const phonePairs = Array.from({ length: Math.ceil(phones.length / 2) }, (_, i) => phones.slice(i * 2, i * 2 + 2)); // two numbers per line, as in the document
+  const phonePairs = c.phoneLines; // lines as the client wrote them
   const socials = [
     { href: c.whatsappCommunity, label: s.whatsapp, Icon: WhatsApp },
     { href: c.facebook, label: s.facebook, Icon: Facebook },

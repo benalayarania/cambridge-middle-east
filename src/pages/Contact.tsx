@@ -52,8 +52,8 @@ function MiniCalendar({ value, onChange, lang, label }: { value: string; onChang
 
 export default function Contact() {
   const { t, lang, path } = useLang();
-  const phones = siteConfig.footerPhones[lang === "ar" ? "ar" : "en"];
-  const phonePairs = Array.from({ length: Math.ceil(phones.length / 2) }, (_, i) => phones.slice(i * 2, i * 2 + 2)); // two per line, as in the footer
+  const phonePairs = siteConfig.phoneLines; // lines as in the footer
+  const phones = phonePairs.flat();
   const c = t.contact;
   const isAr = lang === "ar";
   usePageTitle(c.title);
