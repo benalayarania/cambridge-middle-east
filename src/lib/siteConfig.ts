@@ -8,6 +8,11 @@ import { contactInfo } from "./contactInfo";
 export const siteConfig = {
   /** From the Figma footer/contact frames — confirmed by the client. */
   phone: contactInfo.phone,
+  /** All telephone numbers shown in the footer. */
+  phones: contactInfo.phones as readonly string[],
+  /** Contact for organisations that want to become partners. */
+  partnerEmail: contactInfo.partnership.email,
+  partnerPhone: contactInfo.partnership.phone,
   /** confirmed by the client. */
   whatsapp: contactInfo.whatsapp,
   /** confirmed by the client. */
