@@ -14,6 +14,7 @@ import { getKnowledge, knownPaths } from "../knowledge";
 import { search, isRelevant } from "../retrieval";
 import { RateLimiter, passageIsSafe, sanitizeAnswer, validateBody, looksLikeInjection } from "../security";
 import { mockProvider, createProvider } from "../providers";
+import { contactInfo } from "../../src/lib/contactInfo";
 import type { ChatMessage, LlmProvider } from "../types";
 
 const ask = (q: string, history: ChatMessage[] = [], provider: LlmProvider | null = null, ui?: string) =>
@@ -39,7 +40,9 @@ test("03 contact information is exact and confirmed", async () => {
   assert.match(r.answer, /\+974 7750 0252/);
   assert.match(r.answer, /info@cme-qatar\.com/);
   assert.match(r.answer, /wa\.me\/97477500252/);
-  assert.doesNotMatch(r.answer, /0212/);
+  // the English numbers from the client's document, and no Arabic-only number
+  for (const n of contactInfo.footerPhones.en) assert.ok(r.answer.includes(n), n);
+  assert.doesNotMatch(r.answer, /0373|0232/);
   assert.deepEqual(paths(r), ["/contact"]);
 });
 
@@ -160,7 +163,9 @@ test("knowledge base: built from the site content, only real routes, confirmed p
   const ok = knownPaths();
   for (const c of kb) assert.ok(ok.has(c.page), `unknown page ${c.page}`);
   assert.ok(kb.some((c) => c.lang === "ar") && kb.some((c) => c.lang === "en"));
-  assert.ok(!kb.some((c) => /0212/.test(c.text)), "old phone number must not be present");
+  // only the numbers the client's documents give, each language with its own list
+  const known = new Set([...contactInfo.footerPhones.en, ...contactInfo.footerPhones.ar, contactInfo.partnership.phone]);
+  for (const c of kb) for (const n of c.text.match(/\+974 \d{4} \d{4}/g) ?? []) assert.ok(known.has(n), `unknown number ${n}`);
   assert.ok(kb.filter((c) => c.kind === "contact").every((c) => /7750 0252/.test(c.text) || c.heading.length > 0));
 });
 
