@@ -199,7 +199,7 @@ function build(lang: KbLang, c: Content): Chunk[] {
 
   // ---------------- Contact (from siteConfig, never invented)
   const contactBits = [
-    siteConfig.phone && `${c.contact.phoneLabel} ${siteConfig.phone}`,
+    `${c.contact.phoneLabel} ${siteConfig.footerPhones[lang === "ar" ? "ar" : "en"].join(" | ")}`,
     siteConfig.whatsapp && `${lang === "ar" ? "واتساب" : "WhatsApp"}: ${siteConfig.whatsapp}`,
     siteConfig.email && `${c.contact.emailLabel} ${siteConfig.email}`,
     `${c.footer.address}`,

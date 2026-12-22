@@ -1,8 +1,8 @@
 /** Confirmed company contact details. Shared by the website and the AI assistant's server, so they can never disagree. */
 export const contactInfo = {
   phone: "+974 7750 0252",
-  /** Footer telephone numbers per language, in pairs as in the client's "Home Page Content" document (22 Dec 2026):
-   *  English = the document's black footer, Arabic = its red footer. */
+  /** Telephone numbers per language, as in the client's "Home Page Content" document (22 Dec 2026):
+   *  English = the document's black footer, Arabic = its red footer. Used by the footer, the Contact page and the chat assistant. */
   footerPhones: {
     en: ["+974 7750 0252", "+974 7750 0212"],
     ar: ["+974 7750 0212", "+974 7750 0232", "+974 7750 0252", "+974 7750 0373"],
