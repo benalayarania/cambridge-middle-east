@@ -122,7 +122,7 @@ export function Footer() {
       <div className="border-t border-gold-400/40 bg-white pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
         <div className="container-cme flex flex-col items-center justify-between gap-3 text-center text-xs text-navy-900/80 sm:flex-row sm:text-start">
           <LLink to={R.home} aria-label={t.siteName} className="inline-flex min-h-11 items-center"><img src={logo} alt="" width={102} height={40} className="h-10 w-auto" /></LLink>
-          <p className="max-w-sm sm:text-end">© {new Date().getFullYear()} {t.legalName}. {f.rights}</p>
+          <p className="max-w-sm sm:text-end">© {new Date().getFullYear()} {t.legalName.replace(/\.$/, "")}. {f.rights}</p>
         </div>
       </div>
     </footer>
