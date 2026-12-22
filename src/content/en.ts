@@ -82,7 +82,7 @@ export const en = {
     followTitle: "Follow us",
     whatsappCommunity: "Join our WhatsApp Community",
     whatsappChat: "Chat with us on WhatsApp",
-    social: { whatsapp: "WhatsApp Community Group", facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", linkedin: "LinkedIn", youtube: "YouTube" },
+    social: { whatsapp: "WhatsApp Community Group", facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", linkedin: "LinkedIn" },
     opensNewTab: "(opens in a new tab)",
   },
 

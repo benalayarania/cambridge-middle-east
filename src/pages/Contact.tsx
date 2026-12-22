@@ -52,6 +52,8 @@ function MiniCalendar({ value, onChange, lang, label }: { value: string; onChang
 
 export default function Contact() {
   const { t, lang, path } = useLang();
+  const phones = siteConfig.footerPhones[lang === "ar" ? "ar" : "en"];
+  const phonePairs = Array.from({ length: Math.ceil(phones.length / 2) }, (_, i) => phones.slice(i * 2, i * 2 + 2)); // two per line, as in the footer
   const c = t.contact;
   const isAr = lang === "ar";
   usePageTitle(c.title);
@@ -241,7 +243,24 @@ export default function Contact() {
               <p className="mt-4 text-sm leading-relaxed text-white/90">{c.infoText}</p>
               <ul className="mt-5 space-y-1 text-sm">
                 {siteConfig.email && <li className="flex items-center gap-3"><Mail className="h-4 w-4 shrink-0 text-gold-300" aria-hidden /><span>{c.emailLabel}</span> <a className="inline-flex min-h-9 items-center hover:text-gold-300" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>}
-                {siteConfig.phone && <li className="flex items-center gap-3"><Phone className="h-4 w-4 shrink-0 text-gold-300" aria-hidden /><span>{c.phoneLabel}</span> <a dir="ltr" className="inline-flex min-h-9 items-center hover:text-gold-300" href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>{siteConfig.phone}</a></li>}
+                {phones.length > 0 && (
+                  <li className="flex items-start gap-3">
+                    <Phone className="mt-2.5 h-4 w-4 shrink-0 text-gold-300" aria-hidden />
+                    <span className="min-h-9 py-2">{c.phoneLabel}</span>
+                    <span className="flex flex-col">
+                      {phonePairs.map((pair) => (
+                        <span key={pair.join()} dir="ltr" className="flex items-center gap-x-2 self-start whitespace-nowrap">
+                          {pair.map((n, i) => (
+                            <span key={n} className="inline-flex items-center gap-x-2">
+                              {i > 0 && <span className="text-gold-300" aria-hidden>|</span>}
+                              <a className="inline-flex min-h-9 items-center hover:text-gold-300" href={`tel:${n.replace(/\s/g, "")}`}>{n}</a>
+                            </span>
+                          ))}
+                        </span>
+                      ))}
+                    </span>
+                  </li>
+                )}
                 {siteConfig.whatsapp && <li className="flex items-center gap-3"><MessageCircle className="h-4 w-4 shrink-0 text-gold-300" aria-hidden /><a className="inline-flex min-h-9 items-center font-semibold underline underline-offset-2 hover:text-gold-300" href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer">{t.footer.whatsappChat}</a></li>}
               </ul>
               <div className="mt-3"><LocationCard variant="inline" /></div>
