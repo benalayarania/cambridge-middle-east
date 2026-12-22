@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import { Mail, Phone } from "lucide-react";
+import { siteConfig } from "../lib/siteConfig";
 import { useLang } from "../lib/i18n";
 import { usePageTitle } from "../lib/usePageTitle";
 import heroImg from "../assets/images/partners/hero.webp";
@@ -68,6 +70,30 @@ export default function Partners() {
           <LogoRow logos={rowOne} label={p.logosLabel} />
           <LogoRow logos={rowTwo} reverse label={p.logosLabel} />
         </div>
+        {(siteConfig.partnerEmail || siteConfig.partnerPhone) && (
+          <div className="container-cme mt-12 md:mt-16">
+            <div className="mx-auto max-w-2xl rounded-2xl bg-navy-900 px-6 py-8 text-center text-white md:px-10 md:py-10">
+              <h2 className="text-2xl font-extrabold uppercase md:text-3xl">{p.becomeTitle}</h2>
+              <span className="mx-auto mt-3 block h-0.5 w-28 bg-gradient-to-r from-transparent via-gold-400 to-transparent" aria-hidden />
+              <ul className="mt-6 flex flex-col items-center justify-center gap-3 text-sm sm:flex-row sm:gap-8 md:text-base">
+                {siteConfig.partnerEmail && (
+                  <li className="flex items-center gap-3">
+                    <Mail className="h-5 w-5 shrink-0 text-gold-400" aria-hidden />
+                    <span className="sr-only">{p.emailLabel}</span>
+                    <a href={`mailto:${siteConfig.partnerEmail}`} className="inline-flex min-h-11 items-center break-all hover:text-gold-300 focus-visible:text-gold-300">{siteConfig.partnerEmail}</a>
+                  </li>
+                )}
+                {siteConfig.partnerPhone && (
+                  <li className="flex items-center gap-3">
+                    <Phone className="h-5 w-5 shrink-0 text-gold-400" aria-hidden />
+                    <span className="sr-only">{p.phoneLabel}</span>
+                    <a href={`tel:${siteConfig.partnerPhone.replace(/\s/g, "")}`} dir="ltr" className="inline-flex min-h-11 items-center hover:text-gold-300 focus-visible:text-gold-300">{siteConfig.partnerPhone}</a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          </div>
+        )}
       </section>
     </>
   );
