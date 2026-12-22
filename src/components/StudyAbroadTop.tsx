@@ -16,9 +16,12 @@ export function StudyAbroadTop({ active, children }: { active: "destinations" | 
         <div id="stages" className="scroll-mt-28">
           <Heading a={s.titleA} hi={s.titleRed} className="md:text-[2.5rem]" />
           <span className="mt-3 block h-0.5 w-44 bg-gradient-to-r from-gold-500 to-transparent rtl:bg-gradient-to-l" aria-hidden />
-          <p className="mt-6 max-w-[62rem] text-base leading-relaxed text-navy-900 md:text-lg">
-            {s.intro} <strong>{s.introBold}</strong>
-          </p>
+          {/* paragraphs are separated by a blank line; the bold line follows the last one */}
+          <div className="mt-6 max-w-[62rem] space-y-4 text-base leading-relaxed text-navy-900 md:text-lg">
+            {s.intro.split("\n\n").map((p, i, all) => (
+              <p key={i}>{p}{i === all.length - 1 && <> <strong>{s.introBold}</strong></>}</p>
+            ))}
+          </div>
           <ul className="mt-6 space-y-5 md:space-y-6">
             {s.stages.map((x, i) => (
               <li key={x} className="flex items-start gap-4">
