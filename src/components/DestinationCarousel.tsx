@@ -6,7 +6,7 @@ import { usePrefersReducedMotion } from "../lib/hooks";
 import { destImage, wh } from "../lib/images";
 import { R } from "../lib/routes";
 
-interface Item { key: string; label: string; text: string; unis?: string[]; /** detail variant: short introduction and an enquiry link */ intro?: string; ask?: { label: string; message: string } }
+interface Item { key: string; label: string; text: string; /** describes the photo for screen readers */ alt?: string; unis?: string[]; /** detail variant: short introduction and an enquiry link */ intro?: string; ask?: { label: string; message: string } }
 
 const AUTO_MS = 4200;
 const TWEEN_MS = 1000;
@@ -188,7 +188,7 @@ export function DestinationCarousel({
     cards.push(
       <article key={v} className="dest-card overflow-hidden rounded-[1.1rem] bg-navy-900 text-white" style={style} aria-hidden={!isCenter || undefined}>
         <div className="relative">
-          <img src={destImage[item.key]} {...wh(destImage[item.key])} sizes={detail ? "800px" : "420px"} alt="" draggable={false} className={`w-full select-none object-cover ${detail ? "aspect-[800/430]" : "aspect-[5/3]"}`} />
+          <img src={destImage[item.key]} {...wh(destImage[item.key])} sizes={detail ? "800px" : "420px"} alt={isCenter ? item.alt ?? "" : ""} draggable={false} className={`w-full select-none object-cover ${detail ? "aspect-[800/430]" : "aspect-[5/3]"}`} />
                   </div>
         {detail ? (
           <div className="flex flex-col items-center px-5 pb-8 pt-5 text-center">
