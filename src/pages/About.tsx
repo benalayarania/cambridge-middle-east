@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { Eye, Target, Handshake, Check, CircleCheckBig } from "lucide-react";
-import { ConsultCard, CTA, Heading, LLink, Section, Wave } from "../components/ui";
+import { CTA, Heading, LLink, Section, Wave } from "../components/ui";
 import { GoldWave } from "../components/GoldWave";
 import { useLang } from "../lib/i18n";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -12,7 +12,7 @@ const icons = [Eye, Target, Handshake];
 export default function About() {
   const { t } = useLang();
   const a = t.about;
-  usePageTitle(a.heroTitle);
+  usePageTitle(a.heroTitle, { full: a.seoTitle });
   const hasTabs = a.tabs.length > 0;
   const photoHero = a.heroTitleB !== ""; // the Arabic design has its own hero, with the title on one line
   return (
@@ -31,7 +31,7 @@ export default function About() {
       </section>
       )}
 
-      <Section tone="cream">
+      {a.values.length > 0 && <Section tone="cream">
         <h2 className="text-center text-2xl font-extrabold text-navy-900 md:text-4xl">{a.valuesTitle}</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {a.values.map((v) => (
@@ -41,9 +41,9 @@ export default function About() {
             </div>
           ))}
         </div>
-      </Section>
+      </Section>}
 
-      <Section>
+      {a.advantages.length > 0 && <Section>
         <div className="grid items-center gap-8 md:grid-cols-2">
           <img src={img.portrait} {...wh(img.portrait)} alt="" loading="lazy" className="gold-frame aspect-[4/3] w-full rounded-3xl object-cover" />
           <div>
@@ -57,9 +57,18 @@ export default function About() {
             </ul>
           </div>
         </div>
-      </Section>
+      </Section>}
 
-      <Section className="!pt-0"><ConsultCard title={a.ctaTitle} text={a.ctaText} /></Section>
+      <Section className="!pt-0">
+        <div className="pattern-bg relative overflow-hidden rounded-3xl border border-gold-400/60 bg-navy-900 p-8 text-center text-white md:p-12">
+          <h2 className="text-2xl font-extrabold text-gold-400 md:text-3xl">{a.speak.title}</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-white/85">{a.speak.text}</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <CTA to={R.contact}>{a.speak.cta1}</CTA>
+            <CTA to={R.services} variant="outlineLight" icon={false}>{a.speak.cta2}</CTA>
+          </div>
+        </div>
+      </Section>
     </>
   );
 }
@@ -96,7 +105,7 @@ function MissionVision() {
           </span>
           <div className="px-6 pb-28 pt-14 md:px-14">
             <h2 className="text-center text-xl font-bold uppercase leading-tight text-navy-900 md:text-[1.6rem]">{x.approach.title}</h2>
-            <p className="mt-6 text-pretty leading-relaxed text-navy-900/90 md:text-justify">{x.approach.intro}</p>
+            {x.approach.intro && <p className="mt-6 text-pretty leading-relaxed text-navy-900/90 md:text-justify">{x.approach.intro}</p>}
             <div className="mt-6 space-y-6">
               {x.approach.items.map((it) => (
                 <div key={it.title}>

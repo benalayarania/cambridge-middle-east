@@ -23,7 +23,7 @@ export function useSeo() {
     const main = document.getElementById("main");
     if (!main) return;
     const update = () => {
-      const tagged = main.querySelector<HTMLElement>("[data-seo-description]")?.textContent?.trim();
+      const tagged = document.documentElement.dataset.seoDescription || main.querySelector<HTMLElement>("[data-seo-description]")?.textContent?.trim();
       const fallback = [...main.querySelectorAll("p")].map((p) => p.textContent?.trim() ?? "").find((x) => x.length >= 60);
       const description = (tagged || fallback || t.home.text).slice(0, 200);
       const title = document.title;
