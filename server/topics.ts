@@ -53,6 +53,12 @@ const faq = (l: TopicLang, key: RegExp) => {
   throw new Error(`FAQ entry missing: ${key}`);
 };
 
+/** Guaranteed admission applies only to North Rhine-Westphalia (client's instruction, 29 Dec 2026): the listed cities that are in that state. */
+const NRW = ["bonn", "cologne", "dusseldorf", "geilenkirchen", "hamm", "leverkusen"];
+const nrwCities = (l: TopicLang) => content[l].cities.filter((c) => NRW.includes(c.key)).map((c) => c.name);
+/** Opening sentence when the question names a city outside that state. */
+const outsideNrw = (q: string) => { const i = cityIn(q, false); return i >= 0 && !NRW.includes(en.cities[i].key) ? i : -1; };
+
 interface Topic { id: string; page: string; when: (q: string) => boolean; en: (q: string) => string; ar: (q: string) => string; notfound?: boolean }
 
 const topics: Topic[] = [
@@ -131,15 +137,15 @@ const topics: Topic[] = [
   },
   {
     id: "field-in-city", page: R.programmes,
-    when: (q) => cityIn(q, false) >= 0 && (/\bstud(y|ying)\b|programmes?|programs?|bachelor|master|degree/i.test(q) || /دراسة|أدرس|ادرس|برنامج|برامج|بكالوريوس|ماجستير|تخصص/.test(q)),
+    when: (q) => !/guarante|مضمون|ضمان|تضمن/i.test(q) && cityIn(q, false) >= 0 && (/\bstud(y|ying)\b|programmes?|programs?|bachelor|master|degree/i.test(q) || /دراسة|أدرس|ادرس|برنامج|برامج|بكالوريوس|ماجستير|تخصص/.test(q)),
     en: (q) => `${en.cities[cityIn(q, false)].name} is one of our study destinations in Germany. Which programmes are open to you there depends on the institution, the language of instruction and the intake, so our advisors check this for your profile before you apply.\n\nYou can browse the fields of study [here](${R.programmes}), or [send us your field and level](/contact?service=studyAbroad) and we will look into it for you.`,
     ar: (q) => `${ar.cities[cityIn(q, false)].name} من وجهات الدراسة لدينا في ألمانيا. ويعتمد توفر البرامج فيها على المؤسسة ولغة التدريس ودورة الالتحاق، لذلك يتحقق مستشارونا من ذلك بحسب ملفك قبل التقديم.\n\nيمكنك تصفّح مجالات الدراسة [هنا](${link(R.programmes, "ar")})، أو [إرسال تخصصك ومستواك إلينا](/ar/contact?service=studyAbroad) وسنبحث الأمر من أجلك.`,
   },
   {
     id: "guaranteed-admission", page: R.programmes,
     when: (q) => /guarantee/i.test(q) && !/visa|\bjobs?\b|result|score|pass\b|money|refund/i.test(q) || /(قبول|القبول)[^؟?]{0,15}مضمون|مضمون[^؟?]{0,15}(قبول|القبول)|تضمنون القبول|ضمان القبول/.test(q),
-    en: () => "It can be, under clear conditions. Through our institutional partners, we offer a designated foundation and preparatory pathway that guarantees direct admission to a public university in Germany, provided you complete the preparation programme and meet the agreed academic, language and examination requirements.\n\nWe first assess your eligibility and explain the conditions to you. For other routes, the decision rests with each university.",
-    ar: () => "نعم، ضمن شروط واضحة. من خلال شركائنا المؤسسيين، نوفّر مسارًا تأسيسيًا وتحضيريًا محددًا يضمن القبول المباشر في إحدى الجامعات الحكومية في ألمانيا، بشرط إكمال برنامج الإعداد بنجاح واستيفاء المتطلبات الأكاديمية واللغوية ومتطلبات الاختبارات المتفق عليها.\n\nنقيّم أهليتك أولًا ونوضّح لك الشروط. أما في المسارات الأخرى، فيعود القرار إلى كل جامعة.",
+    en: (q) => (outsideNrw(q) >= 0 ? `Not in ${en.cities[outsideNrw(q)].name}: guaranteed admission is available only in the cities of North Rhine-Westphalia (NRW).` : "Yes, in the cities of North Rhine-Westphalia (NRW), under clear conditions.") + ` There, our designated foundation and preparatory pathway guarantees direct admission to a public university, provided you complete the preparation programme and meet the agreed academic, language and examination requirements.\n\nThe NRW cities among our destinations are ${nrwCities("en").join(", ")}. We first assess your eligibility and explain the conditions to you. For other cities and routes, the decision rests with each university.`,
+    ar: (q) => (outsideNrw(q) >= 0 ? `ليس في ${ar.cities[outsideNrw(q)].name}، فالقبول المضمون متاح فقط في مدن ولاية شمال الراين وستفاليا (NRW).` : "نعم، في مدن ولاية شمال الراين وستفاليا (NRW) وضمن شروط واضحة.") + ` فهناك نوفّر مسارًا تأسيسيًا وتحضيريًا محددًا يضمن القبول المباشر في إحدى الجامعات الحكومية، بشرط إكمال برنامج الإعداد بنجاح واستيفاء المتطلبات الأكاديمية واللغوية ومتطلبات الاختبارات المتفق عليها.\n\nومدن هذه الولاية ضمن وجهاتنا هي: ${nrwCities("ar").join("، ")}. نقيّم أهليتك أولًا ونوضّح لك الشروط. أما في المدن والمسارات الأخرى، فيعود القرار إلى كل جامعة.`,
   },
   {
     id: "documents", page: R.faq,

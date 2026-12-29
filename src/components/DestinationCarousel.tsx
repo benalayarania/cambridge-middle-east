@@ -186,10 +186,10 @@ export function DestinationCarousel({
           <div className="flex flex-col items-center px-5 pb-8 pt-5 text-center">
             <h3 className="font-display text-sm font-bold uppercase sm:text-lg md:text-[1.6rem]">{item.label}</h3>
             {item.intro && <p className="mx-auto mt-3 max-w-xl text-pretty text-xs leading-relaxed text-white/85 sm:text-sm md:text-base">{item.intro}</p>}
-            <p className="mt-5 flex items-center justify-center gap-3 text-start text-sm font-bold text-gold-300 md:text-lg">
+            {item.text && <p className="mt-5 flex items-center justify-center gap-3 text-start text-sm font-bold text-gold-300 md:text-lg">
               <GraduationCap className="h-8 w-8 shrink-0 md:h-10 md:w-10" strokeWidth={1.4} aria-hidden />
               {item.text}
-            </p>
+            </p>}
             {item.ask && (
               <LLink
                 to={`${R.contact}?service=studyAbroad`}
