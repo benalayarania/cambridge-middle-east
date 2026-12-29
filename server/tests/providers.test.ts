@@ -59,12 +59,13 @@ test("openai-compatible adapter (OpenAI, Groq, Ollama …)", async () => {
   f.close();
 });
 
-test("vendor HTTP errors become a graceful website-only answer (key never echoed)", async () => {
+test("vendor HTTP errors become a graceful answer without a model (key never echoed)", async () => {
   const f = await fake(() => ({ status: 429, json: { error: { message: "quota exceeded for key o-secret-123" } } }));
   const { provider } = createProvider({ AI_PROVIDER: "openai", OPENAI_API_KEY: "o-secret-123", AI_MODEL: "m1", OPENAI_BASE_URL: `${f.base}/v1` });
   const r = await answer([{ role: "user", content: "Do you offer IELTS preparation?" }], "en", { provider, log: () => {} });
   assert.equal(r.mode, "extractive");
-  assert.match(r.answer, /temporarily unavailable/);
+  assert.match(r.answer, /IELTS/);
+  assert.doesNotMatch(r.answer, /unavailable|quota/i);
   assert.ok(!JSON.stringify(r).includes("o-secret-123"));
   f.close();
 });

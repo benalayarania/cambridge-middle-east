@@ -1,10 +1,8 @@
 import { useRef, type CSSProperties } from "react";
 import { Briefcase, GraduationCap, Languages, ShieldCheck, UserRound, Globe2, MapPin, type LucideIcon } from "lucide-react";
-import { CTA, Heading, LLink, Section, Wave } from "../components/ui";
+import { CTA, Section, Wave } from "../components/ui";
 import { FrameWord, SplitWords, TiltCard } from "../components/motion";
 import { GoldWave } from "../components/GoldWave";
-import { FlyingPlane } from "../components/FlyingPlane";
-import { DestinationCarousel } from "../components/DestinationCarousel";
 import { useLang } from "../lib/i18n";
 import { useParallax } from "../lib/hooks";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -98,26 +96,6 @@ export default function Home() {
           })}
         </div>
       </section>
-
-      <Section className="overflow-hidden">
-        <div className="relative">
-          <div className="relative z-10 md:max-w-[66%]">
-            <Heading a={h.destKickerA} hi={h.destKickerGold} b={h.destKickerB} className="md:whitespace-nowrap md:text-[2.5rem]" />
-            <span className="mt-3 block h-0.5 w-full max-w-[22rem] bg-gradient-to-r from-gold-500 via-gold-300 to-transparent rtl:bg-gradient-to-l" aria-hidden />
-            <p className="mt-4 text-2xl font-light text-navy-900 md:whitespace-nowrap md:text-[1.75rem]">{h.destSubtitle}</p>
-            <p className="mt-3 max-w-xl text-navy-900/85">{h.destText}</p>
-          </div>
-          <div className="pointer-events-none mt-5 max-md:pe-6 md:absolute md:-top-10 md:end-0 md:mt-0 md:w-[46%]" aria-hidden data-no-reveal>
-            <FlyingPlane />
-          </div>
-        </div>
-        <div className="mt-4 md:mt-2" data-no-reveal>
-          <DestinationCarousel items={h.destCards} title={`${h.destKickerA} ${h.destKickerGold} ${h.destKickerB}`.trim()} />
-          <div className="mt-3 text-center">
-            <LLink to={R.contact} className="inline-flex min-h-11 items-center font-bold text-brand-red underline-offset-4 hover:underline">{h.beginCta}</LLink>
-          </div>
-        </div>
-      </Section>
 
       <Section tone="cream">
         <div className="text-center">

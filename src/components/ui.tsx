@@ -4,7 +4,7 @@ import { wh, banner, cityImages, cityPhotoCredits } from "../lib/images";
 import { useParallax } from "../lib/hooks";
 import { FrameWord, SplitWords } from "./motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Info } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import type { ReactNode, ButtonHTMLAttributes } from "react";
 import { useLang } from "../lib/i18n";
 import { siteConfig } from "../lib/siteConfig";
@@ -70,16 +70,6 @@ export function Wave({ flip = false, fill = "#001b4a", className = "" }: { flip?
       <path d="M0,60 C240,0 470,108 740,64 C990,24 1210,8 1440,52" fill="none" stroke={`url(#${id})`} strokeWidth="5" />
       <path d="M0,76 C240,16 470,124 740,80 C990,40 1210,24 1440,68" fill="none" stroke={`url(#${id})`} strokeWidth="2" opacity=".7" />
     </svg>
-  );
-}
-
-export function DraftBadge({ show = true }: { show?: boolean }) {
-  const { t } = useLang();
-  if (!siteConfig.showDraftNotices || !show) return null;
-  return (
-    <p className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-gold-500/60 bg-gold-300/30 px-3 py-1 text-xs font-medium text-navy-900">
-      <Info className="h-3.5 w-3.5" aria-hidden /> {t.draftNotice}
-    </p>
   );
 }
 

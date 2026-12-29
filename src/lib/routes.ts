@@ -4,7 +4,6 @@ export const R = {
   about: "/about",
   services: "/services",
   studyAbroad: "/study-abroad",
-  destinations: "/destinations",
   programmes: "/study-abroad/programmes",
   undergraduate: "/study-abroad/programmes/undergraduate",
   postgraduate: "/study-abroad/programmes/postgraduate",
@@ -17,6 +16,9 @@ export const R = {
   contact: "/contact",
   confirmation: "/confirmation",
 } as const;
+
+/** Study destinations are a section of the Study Abroad Consultancy page (the old /destinations address redirects here). */
+export const STUDY_DESTINATIONS = `${R.studyAbroad}#destinations`;
 
 export const programmePath = (level: Level, slug: string) => `${R.programmes}/${level}/${slug}`;
 export const trainingPath = (slug: string) => `${R.training}/${slug}`;

@@ -1,7 +1,9 @@
 import { lazy } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
+import { useLang } from "./lib/i18n";
+import { STUDY_DESTINATIONS } from "./lib/routes";
 
 // Everything except the landing page is split into its own chunk and loaded when first visited.
 const About = lazy(() => import("./pages/About"));
@@ -10,7 +12,6 @@ const StudyAbroad = lazy(() => import("./pages/StudyAbroad"));
 const ProgrammesHub = lazy(() => import("./pages/Programmes").then((m) => ({ default: m.ProgrammesHub })));
 const ProgrammeLevel = lazy(() => import("./pages/Programmes").then((m) => ({ default: m.ProgrammeLevel })));
 const ProgrammeDetail = lazy(() => import("./pages/Programmes").then((m) => ({ default: m.ProgrammeDetail })));
-const Destinations = lazy(() => import("./pages/Destinations"));
 const LanguagesHub = lazy(() => import("./pages/Languages").then((m) => ({ default: m.LanguagesHub })));
 const LanguagePage = lazy(() => import("./pages/Languages").then((m) => ({ default: m.LanguagePage })));
 const TrainingHub = lazy(() => import("./pages/Training").then((m) => ({ default: m.TrainingHub })));
@@ -20,6 +21,12 @@ const Faq = lazy(() => import("./pages/Faq"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Confirmation = lazy(() => import("./pages/Confirmation"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+
+/** Old links and bookmarks to /destinations keep working. */
+function OldDestinations() {
+  const { path } = useLang();
+  return <Navigate to={path(STUDY_DESTINATIONS)} replace />;
+}
 
 // The same page tree is mounted twice: English at "/" and Arabic at "/ar".
 const pages = (
@@ -33,7 +40,7 @@ const pages = (
     <Route path="study-abroad/programmes/undergraduate/:slug" element={<ProgrammeDetail level="undergraduate" />} />
     <Route path="study-abroad/programmes/postgraduate" element={<ProgrammeLevel level="postgraduate" />} />
     <Route path="study-abroad/programmes/postgraduate/:slug" element={<ProgrammeDetail level="postgraduate" />} />
-    <Route path="destinations" element={<Destinations />} />
+    <Route path="destinations" element={<OldDestinations />} />
     <Route path="language-courses" element={<LanguagesHub />} />
     <Route path="language-courses/english" element={<LanguagePage which="english" />} />
     <Route path="language-courses/german" element={<LanguagePage which="german" />} />

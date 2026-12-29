@@ -1,6 +1,6 @@
 // English content. Arabic lives in ar.ts and must satisfy the same `Content` type.
 // Items marked "draft" in the README were not readable in the Figma file and are
-// clearly flagged in the UI (see siteConfig.showDraftNotices).
+// listed in VERIFY-BEFORE-PUBLISH.md. Unfinished text is never shown to visitors.
 
 export interface TrainCard { title: string; skills?: string; value?: string; audience?: string }
 export interface TrainPage { title: string; titleA: string; titleRed: string; titleB: string; cards: TrainCard[] }
@@ -23,14 +23,12 @@ export const en = {
   siteName: "Cambridge Middle East",
   legalName: "Cambridge Middle East Training & Consultations W.L.L.",
   skip: "Skip to main content",
-  draftNotice: "Draft content – to be confirmed",
 
   nav: {
     home: "Home",
     about: "About us",
     services: "Our services",
     partners: "Partners & Accreditations",
-    destinations: "Destinations",
     faq: "FAQs",
     contact: "Contact us",
     menu: "Open menu",
@@ -43,7 +41,6 @@ export const en = {
   serviceMenu: {
     overview: "All services",
     studyAbroad: "Study Abroad Consultancy",
-    destinations: "Study Destinations",
     english: "English Language Courses",
     german: "German Language Courses",
     training: "Professional & Corporate Training",
@@ -53,7 +50,6 @@ export const en = {
     contact: "Contact us",
     enquire: "Enquire Now",
     learnMore: "Learn more",
-    viewAll: "View All Destinations",
     back: "Back",
     submit: "Confirm",
     sending: "Sending…",
@@ -113,18 +109,6 @@ export const en = {
         text: "Structured language programmes in English & German that prepare students and professionals for university admission, employment and international environments.",
       },
     ],
-    destKickerA: "EXPLORE",
-    destKickerGold: "STUDY",
-    destKickerB: "DESTINATIONS",
-    destSubtitle: "Discover countries, universities and study options",
-    destText:
-      "Germany offers internationally recognised universities and a wide range of academic programmes. We recommend options according to the student's academic profile, budget and language level.",
-    destCards: [
-      { key: "nrw", label: "GERMANY – NRW", text: "Guaranteed Admission in public universities" },
-      { key: "berlin", label: "GERMANY – BERLIN", text: "Guaranteed Admission in public universities" },
-      { key: "cologne", label: "GERMANY – COLOGNE", text: "Guaranteed Admission in public universities", alt: "Cologne Cathedral and Hohenzollern Bridge, Germany." },
-    ],
-    beginCta: "Contact Us to Begin",
     whyTitle: "Why choose Cambridge Middle East",
     whySubtitle: "Clear guidance, from the first conversation to departure.",
     why: [
@@ -452,15 +436,17 @@ export const en = {
   },
 
 
+  /** Shown inside the Study Abroad Consultancy page. */
   destinations: {
-    heroTitle: "STUDY DESTINATIONS",
-    titleA: "CHOOSE YOUR DESTINATION",
-    titleB: "BEGIN YOUR NEXT CHAPTER",
-    uniLabel: "UNIVERSITIES AVAILABLE",
-    uniPending: "University list to be confirmed",
-    nextDest: "Next destination",
-    intro:
-      "Germany offers international students a wide choice of cities and regions. Here are the destinations we advise on, with the studying options in each.",
+    subtitle: "Discover countries, universities and study options",
+    text:
+      "Germany offers internationally recognised universities and a wide range of academic programmes. We recommend options according to the student's academic profile, budget and language level.",
+    cards: [
+      { key: "nrw", label: "GERMANY – NRW", text: "Guaranteed Admission in public universities" },
+      { key: "berlin", label: "GERMANY – BERLIN", text: "Guaranteed Admission in public universities" },
+      { key: "cologne", label: "GERMANY – COLOGNE", text: "Guaranteed Admission in public universities", alt: "Cologne Cathedral and Hohenzollern Bridge, Germany." },
+    ],
+    beginCta: "Contact Us to Begin",
     featured: [
       {
         key: "nrw",
@@ -481,9 +467,6 @@ export const en = {
     optionsTitle: "STUDY OPTIONS",
     optionsText:
       "Study options differ by city and university. Tell us your subject and level and we will help you find suitable programmes in your preferred destinations.",
-    optionsCta: "Browse study programmes",
-    allTitle: "More study cities in Germany",
-    regionLabel: "Region",
   },
 
   // Order matters: Arabic list must follow the same order. Texts from the client's "Study abroad consultancy" document (Dec 2026).
@@ -624,7 +607,6 @@ export const en = {
     valueLabel: "Added value:",
     audienceLabel: "Designed for:",
     back: "Back",
-    cardsPending: "Course details to be supplied.",
     common: {
       ctaTitle: "Talk to us about this programme",
       ctaText: "Tell us about your team or your goals and we will suggest the right format.",

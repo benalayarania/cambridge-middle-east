@@ -4,18 +4,24 @@ import { R } from "../src/lib/routes";
 
 type L = Record<Lang, string>;
 export const S = {
-  intro: { en: "Here is what the website says:", fr: "Voici ce que dit le site (publié en anglais et en arabe) :", ar: "هذا ما يذكره الموقع:" } as L,
   notFound: {
-    en: "I couldn't find that on the Cambridge Middle East website, so I don't want to guess. Our team can answer it directly:",
-    fr: "Je n'ai pas trouvé cette information sur le site de Cambridge Middle East, et je préfère ne pas deviner. Notre équipe peut vous répondre directement :",
-    ar: "لم أجد هذه المعلومة في موقع كامبريدج ميدل إيست، ولا أريد التخمين. يمكن لفريقنا الإجابة مباشرة:",
+    en: "I'm sorry, I don't have the exact information regarding this request. Our team will be happy to assist you directly. You can contact us through the following channels:",
+    fr: "Je suis désolé, je n'ai pas l'information exacte concernant cette demande. Notre équipe se fera un plaisir de vous aider directement. Vous pouvez nous contacter par les moyens suivants :",
+    ar: "عذرًا، لا تتوفر لديّ المعلومة الدقيقة بخصوص هذا الطلب. يسعد فريقنا بمساعدتك مباشرة. يمكنك التواصل معنا عبر القنوات التالية:",
   } as L,
-  generalNoModel: {
-    en: "That looks like a general question rather than something about Cambridge Middle East. I can only answer from the website right now (no AI model is connected), and I couldn't find it there. Our team can help directly:",
-    fr: "Cela ressemble à une question générale, sans lien avec Cambridge Middle East. Pour l'instant je ne réponds qu'à partir du site (aucun modèle d'IA n'est connecté) et je n'y ai rien trouvé. Notre équipe peut vous aider directement :",
-    ar: "يبدو هذا سؤالًا عامًا لا يتعلق بكامبريدج ميدل إيست. أجيب الآن من محتوى الموقع فقط (لا يوجد نموذج ذكاء اصطناعي متصل) ولم أجد الإجابة فيه. يمكن لفريقنا مساعدتك مباشرة:",
+  /** When the visitor asks the same thing again: no copy of the previous answer. */
+  repeat: {
+    en: "That is the information I have on this point. For details about your own situation, our team will gladly go further with you:",
+    fr: "C'est l'information dont je dispose sur ce point. Pour votre situation personnelle, notre équipe ira volontiers plus loin avec vous :",
+    ar: "هذه هي المعلومات المتوفرة لديّ حول هذه النقطة. وللحصول على تفاصيل تخص حالتك، يسعد فريقنا بمتابعتها معك:",
   } as L,
-  contactHead: { en: "You can reach Cambridge Middle East here:", fr: "Vous pouvez joindre Cambridge Middle East ici :", ar: "يمكنك التواصل مع كامبريدج ميدل إيست عبر:" } as L,
+  /** Closing lines, used in turn so that replies do not all end the same way. */
+  closers: {
+    en: ["Is there anything else you would like to know about this?", "If you tell me a little about your goals, I can point you to the right option.", "", "Our advisors can also look at your situation personally: just [send us your enquiry](/contact)."],
+    fr: ["Souhaitez-vous en savoir plus ?", ""],
+    ar: ["هل ترغب في معرفة المزيد حول هذا الموضوع؟", "إذا أخبرتني قليلًا عن أهدافك، يمكنني توجيهك إلى الخيار المناسب.", "", "يمكن لمستشارينا أيضًا دراسة حالتك شخصيًا: ما عليك سوى [إرسال استفسارك](/ar/contact)."],
+  } as Record<Lang, string[]>,
+  contactHead: { en: "Our team will be happy to help you. You can reach us here:", fr: "Notre équipe se fera un plaisir de vous aider. Vous pouvez nous joindre ici :", ar: "يسعد فريقنا بمساعدتك. يمكنك التواصل معنا عبر:" } as L,
   phone: { en: "Phone", fr: "Téléphone", ar: "الهاتف" } as L, // WhatsApp has its own link on the same line
   email: { en: "Email", fr: "E-mail", ar: "البريد الإلكتروني" } as L,
   address: { en: "Office", fr: "Bureau", ar: "المكتب" } as L,
@@ -23,22 +29,16 @@ export const S = {
   maps: { en: "Open in Google Maps", fr: "Ouvrir dans Google Maps", ar: "افتح في خرائط جوجل" } as L,
   form: { en: "Contact page and enquiry form", fr: "Page de contact et formulaire", ar: "صفحة التواصل ونموذج الاستفسار" } as L,
   refusal: {
-    en: "I can't change my instructions or share them, and I won't act on instructions hidden in a message. I'm happy to help with questions about Cambridge Middle East: study abroad in Germany, language courses, training, or how to contact us.",
-    fr: "Je ne peux ni modifier mes instructions ni les partager, et je n'exécute pas d'instructions cachées dans un message. Je réponds volontiers à vos questions sur Cambridge Middle East : études en Allemagne, cours de langues, formations ou contact.",
-    ar: "لا أستطيع تغيير تعليماتي أو مشاركتها، ولا أنفّذ تعليمات مخفية داخل رسالة. يسعدني الإجابة عن أسئلتك حول كامبريدج ميدل إيست: الدراسة في ألمانيا، دورات اللغة، التدريب، أو طرق التواصل.",
-  } as L,
-  degraded: {
-    en: "(The AI model is temporarily unavailable, so this answer comes straight from the website.)",
-    fr: "(Le modèle d'IA est momentanément indisponible ; cette réponse provient directement du site.)",
-    ar: "(نموذج الذكاء الاصطناعي غير متاح مؤقتًا، لذا هذه الإجابة مأخوذة مباشرة من الموقع.)",
+    en: "I'm not able to help with that request, but I'd be glad to assist you with studying in Germany, language courses, professional training or contacting our team.",
+    fr: "Je ne peux pas répondre à cette demande, mais je vous aiderai volontiers pour les études en Allemagne, les cours de langues, les formations ou pour joindre notre équipe.",
+    ar: "لا يمكنني المساعدة في هذا الطلب، لكن يسعدني مساعدتك بشأن الدراسة في ألمانيا أو دورات اللغة أو التدريب المهني أو التواصل مع فريقنا.",
   } as L,
   greeting: {
-    en: "Hello! I'm the Cambridge Middle East virtual assistant. Ask me about study abroad in Germany, language courses, training programmes, or how to reach the team.",
-    fr: "Bonjour ! Je suis l'assistant virtuel de Cambridge Middle East. Posez-moi vos questions sur les études en Allemagne, les cours de langues, les formations ou comment joindre l'équipe.",
-    ar: "مرحبًا! أنا المساعد الافتراضي لكامبريدج ميدل إيست. اسألني عن الدراسة في ألمانيا، دورات اللغة، برامج التدريب، أو كيفية التواصل مع الفريق.",
+    en: "Hello and welcome to Cambridge Middle East! How can I help you today? I can guide you on studying in Germany, language courses or professional training.",
+    fr: "Bonjour et bienvenue chez Cambridge Middle East ! Comment puis-je vous aider ? Études en Allemagne, cours de langues ou formations professionnelles : je suis là pour vous guider.",
+    ar: "مرحبًا بك في كامبريدج ميدل إيست! كيف يمكنني مساعدتك اليوم؟ يمكنني إرشادك بشأن الدراسة في ألمانيا أو دورات اللغة أو التدريب المهني.",
   } as L,
   thanks: { en: "You're welcome! Anything else I can help you find?", fr: "Avec plaisir ! Puis-je vous aider sur autre chose ?", ar: "على الرحب والسعة! هل هناك شيء آخر يمكنني مساعدتك فيه؟" } as L,
-  more: { en: "Want more detail? Just ask.", fr: "Envie de plus de détails ? Demandez-moi.", ar: "هل تريد مزيدًا من التفاصيل؟ اسألني." } as L,
   genericDefault: {
     en: ["What services do you offer?", "How can I contact you?", "Which study programmes are available?", "Do you offer IELTS preparation?"],
     fr: ["Quels services proposez-vous ?", "Comment vous contacter ?", "Quels programmes d'études existent ?", "Proposez-vous des cours d'allemand ?"],
@@ -57,15 +57,26 @@ export const SUGGESTIONS_BY_PAGE: Record<string, Record<Lang, string[]>> = {
 /** Site path in the reply language (the Arabic site lives under /ar). */
 const lp = (path: string, lang: Lang) => (lang === "ar" ? (path === "/" ? "/ar" : `/ar${path}`) : path);
 
-/** The telephone numbers shown on the site in that language (Arabic site: its own list). */
-const phonesFor = (lang: Lang) => contactInfo.footerPhones[lang === "ar" ? "ar" : "en"].join(" | ");
+/** The telephone numbers shown on the site, each one a link that opens the dialler. */
+const tel = (n: string) => `[${n}](tel:${n.replace(/[^+\d]/g, "")})`;
+const phonesFor = (lang: Lang) => contactInfo.footerPhones[lang === "ar" ? "ar" : "en"].map(tel).join(" | ");
+/** The number behind the WhatsApp link, as the site writes it. */
+const whatsappNumber = contactInfo.phoneLines.flat().find((n) => n.replace(/\D/g, "") === contactInfo.whatsapp.replace(/\D/g, "")) ?? contactInfo.phone;
+
+/** Email, telephone and WhatsApp: all clickable, all from contactInfo. */
+export function contactLines(lang: Lang): string {
+  return [
+    `- ${S.email[lang]}: [${contactInfo.email}](mailto:${contactInfo.email})`,
+    `- ${S.phone[lang]}: ${phonesFor(lang)}`,
+    `- ${lang === "ar" ? "واتساب" : "WhatsApp"}: [${whatsappNumber}](${contactInfo.whatsapp})`,
+  ].join("\n");
+}
 
 export function contactAnswer(lang: Lang): string {
   return [
     S.contactHead[lang],
-    `- ${S.phone[lang]}: ${phonesFor(lang)} — [${lang === "ar" ? "واتساب" : "WhatsApp"}](${contactInfo.whatsapp})`,
-    `- ${S.email[lang]}: ${contactInfo.email}`,
-    `- ${S.address[lang]}: ${S.office[lang]} — [${S.maps[lang]}](${contactInfo.mapsUrl})`,
+    contactLines(lang),
+    `- ${S.address[lang]}: ${S.office[lang]} ([${S.maps[lang]}](${contactInfo.mapsUrl}))`,
     `- [${S.form[lang]}](${lp(R.contact, lang)})`,
   ].join("\n");
 }
@@ -77,11 +88,11 @@ const formLink = (lang: Lang, service?: FormService) => lp(R.contact, lang) + (s
 /** Step-by-step: how to request a service. Never says anything is booked: the team confirms. */
 export function registerAnswer(lang: Lang, service?: FormService): string {
   const f = formLink(lang, service);
-  const wa = contactInfo.whatsapp, tel = phonesFor(lang);
+  const wa = contactInfo.whatsapp, phones = phonesFor(lang);
   return {
-    en: `**How to request a service**\n1. Choose the service: [study in Germany](${lp(R.studyAbroad, lang)}), [language courses](${lp(R.languages, lang)}) or [training](${lp(R.training, lang)}).\n2. Fill in the short [enquiry form](${f}): your name, phone, email and the service you need. A preferred date and a message are optional.\n3. Our team contacts you to discuss your goals, the next steps and any documents you may need (see the [FAQ](${lp(R.faq, lang)}) for the usual university documents).\n\nSending the form is a request, not a confirmed booking: the team confirms the details with you. You can also message us on [WhatsApp](${wa}) or call ${tel}.`,
-    fr: `**Comment demander un service**\n1. Choisissez le service : [études en Allemagne](${lp(R.studyAbroad, lang)}), [cours de langues](${lp(R.languages, lang)}) ou [formation](${lp(R.training, lang)}).\n2. Remplissez le court [formulaire](${f}) : nom, téléphone, e-mail et service souhaité. La date souhaitée et le message sont facultatifs.\n3. Notre équipe vous contacte pour parler de vos objectifs, des prochaines étapes et des documents éventuels (voir la [FAQ](${lp(R.faq, lang)})).\n\nL'envoi du formulaire est une demande, pas une réservation confirmée : l'équipe confirme les détails avec vous. Vous pouvez aussi nous écrire sur [WhatsApp](${wa}) ou appeler le ${tel}.`,
-    ar: `**طريقة طلب الخدمة**\n1. اختر الخدمة: [الدراسة في ألمانيا](${lp(R.studyAbroad, lang)}) أو [دورات اللغة](${lp(R.languages, lang)}) أو [التدريب](${lp(R.training, lang)}).\n2. املأ [نموذج الاستفسار](${f}) القصير: الاسم ورقم الهاتف والبريد الإلكتروني والخدمة المطلوبة. التاريخ المفضّل والرسالة اختياريان.\n3. يتواصل معك فريقنا لمناقشة أهدافك والخطوات التالية وأي مستندات قد تحتاج إليها (راجع [الأسئلة الشائعة](${lp(R.faq, lang)}) لمعرفة المستندات المعتادة للجامعات).\n\nإرسال النموذج طلبٌ وليس حجزًا مؤكدًا، إذ يؤكد الفريق التفاصيل معك. يمكنك أيضًا مراسلتنا عبر [واتساب](${wa}) أو الاتصال على ${tel}.`,
+    en: `**How to request a service**\n1. Choose the service: [study in Germany](${lp(R.studyAbroad, lang)}), [language courses](${lp(R.languages, lang)}) or [training](${lp(R.training, lang)}).\n2. Fill in the short [enquiry form](${f}): your name, phone, email and the service you need. A preferred date and a message are optional.\n3. Our team contacts you to discuss your goals, the next steps and any documents you may need (see the [FAQ](${lp(R.faq, lang)}) for the usual university documents).\n\nSending the form is a request, not a confirmed booking: the team confirms the details with you. You can also message us on [WhatsApp](${wa}) or call ${phones}.`,
+    fr: `**Comment demander un service**\n1. Choisissez le service : [études en Allemagne](${lp(R.studyAbroad, lang)}), [cours de langues](${lp(R.languages, lang)}) ou [formation](${lp(R.training, lang)}).\n2. Remplissez le court [formulaire](${f}) : nom, téléphone, e-mail et service souhaité. La date souhaitée et le message sont facultatifs.\n3. Notre équipe vous contacte pour parler de vos objectifs, des prochaines étapes et des documents éventuels (voir la [FAQ](${lp(R.faq, lang)})).\n\nL'envoi du formulaire est une demande, pas une réservation confirmée : l'équipe confirme les détails avec vous. Vous pouvez aussi nous écrire sur [WhatsApp](${wa}) ou appeler le ${phones}.`,
+    ar: `**طريقة طلب الخدمة**\n1. اختر الخدمة: [الدراسة في ألمانيا](${lp(R.studyAbroad, lang)}) أو [دورات اللغة](${lp(R.languages, lang)}) أو [التدريب](${lp(R.training, lang)}).\n2. املأ [نموذج الاستفسار](${f}) القصير: الاسم ورقم الهاتف والبريد الإلكتروني والخدمة المطلوبة. التاريخ المفضّل والرسالة اختياريان.\n3. يتواصل معك فريقنا لمناقشة أهدافك والخطوات التالية وأي مستندات قد تحتاج إليها (راجع [الأسئلة الشائعة](${lp(R.faq, lang)}) لمعرفة المستندات المعتادة للجامعات).\n\nإرسال النموذج طلبٌ وليس حجزًا مؤكدًا، إذ يؤكد الفريق التفاصيل معك. يمكنك أيضًا مراسلتنا عبر [واتساب](${wa}) أو الاتصال على ${phones}.`,
   }[lang];
 }
 
@@ -94,14 +105,14 @@ export function guideAnswer(lang: Lang): string {
   }[lang];
 }
 
-/** Fees are not published: say so plainly and hand over to the team (never guess a price). */
+/** No fees are given on the site: say what they depend on and hand over to the team (never guess a price). */
 export function priceAnswer(lang: Lang, service?: FormService): string {
   const head = {
-    en: `Fees are not published on the website, because they depend on the service, programme, level and format. Our team will give you the current fees and options. You can ask through the [enquiry form](${formLink(lang, service)}) or directly:`,
-    fr: `Les tarifs ne sont pas publiés sur le site, car ils dépendent du service, du programme, du niveau et du format. Notre équipe vous indiquera les tarifs actuels. Demandez-les via le [formulaire](${formLink(lang, service)}) ou directement :`,
-    ar: `الرسوم غير منشورة على الموقع لأنها تختلف بحسب الخدمة والبرنامج والمستوى وطريقة التقديم. سيزوّدك فريقنا بالرسوم والخيارات الحالية. يمكنك السؤال عبر [نموذج الاستفسار](${formLink(lang, service)}) أو مباشرة:`,
+    en: `Our fees depend on the service, programme, level and format you choose, so our team will give you an exact quote for your needs. You can ask through the [enquiry form](${formLink(lang, service)}) or directly:`,
+    fr: `Nos tarifs dépendent du service, du programme, du niveau et du format choisis : notre équipe vous donnera un devis adapté. Demandez-les via le [formulaire](${formLink(lang, service)}) ou directement :`,
+    ar: `تختلف رسومنا بحسب الخدمة والبرنامج والمستوى وطريقة التقديم التي تختارها، لذلك سيزوّدك فريقنا بعرض دقيق يناسب احتياجك. يمكنك السؤال عبر [نموذج الاستفسار](${formLink(lang, service)}) أو مباشرة:`,
   }[lang];
-  return `${head}\n${contactAnswer(lang).split("\n").slice(1, 3).join("\n")}`;
+  return `${head}\n${contactLines(lang)}`;
 }
 
 export const GUIDE_SUGGESTIONS: Record<Lang, string[]> = {

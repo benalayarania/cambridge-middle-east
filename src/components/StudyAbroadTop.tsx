@@ -2,7 +2,7 @@ import { CircleCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { BannerHero, CTA, Heading, Section } from "./ui";
 import { useLang } from "../lib/i18n";
-import { R } from "../lib/routes";
+import { R, STUDY_DESTINATIONS } from "../lib/routes";
 
 /** Banner + "STUDY ABROAD" intro + the two tab buttons shared by Study Abroad (destinations tab) and Study Programs (programs tab). */
 export function StudyAbroadTop({ active, children }: { active: "destinations" | "programmes"; children?: ReactNode }) {
@@ -35,7 +35,7 @@ export function StudyAbroadTop({ active, children }: { active: "destinations" | 
           </ul>
           <p className="mx-auto mt-8 max-w-4xl text-center text-[0.7rem] font-bold uppercase tracking-wide text-brand-red underline underline-offset-4 md:text-xs">{s.notice}</p>
           <div className="mx-auto mt-6 grid max-w-[62rem] gap-3 sm:grid-cols-2">
-            <CTA to={R.destinations} variant={active === "destinations" ? "red" : "goldOutline"} icon={active === "destinations"} className="w-full" aria-current={active === "destinations" ? "page" : undefined}>{s.destinationsCta}</CTA>
+            <CTA to={STUDY_DESTINATIONS} variant={active === "destinations" ? "red" : "goldOutline"} icon={active === "destinations"} className="w-full" aria-current={active === "destinations" ? "page" : undefined}>{s.destinationsCta}</CTA>
             <CTA to={R.programmes} variant={active === "programmes" ? "red" : "goldOutline"} icon={active === "programmes"} className="w-full" aria-current={active === "programmes" ? "page" : undefined}>{s.programmesCta}</CTA>
           </div>
         </div>

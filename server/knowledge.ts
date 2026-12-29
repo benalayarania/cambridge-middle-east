@@ -24,9 +24,11 @@ export interface Chunk {
   pageTitle: string;
   heading: string;
   text: string;
-  kind: "page" | "faq" | "contact" | "programme" | "course";
+  kind: "page" | "faq" | "contact" | "programme" | "course" | "city";
   /** Passage ends with "…" in the design source: the assistant must not guess the missing part. */
   incomplete?: boolean;
+  /** FAQ answers: the complete text with its line breaks, because the searchable passages are cut into parts. */
+  full?: string;
 }
 
 type Content = typeof en;
@@ -70,7 +72,6 @@ function build(lang: KbLang, c: Content): Chunk[] {
     [R.about]: c.nav.about,
     [R.services]: c.services.heroTitle,
     [R.studyAbroad]: c.serviceMenu.studyAbroad,
-    [R.destinations]: c.serviceMenu.destinations,
     [R.programmes]: c.programmes.heroTitle,
     [R.undergraduate]: c.programmes.levels.undergraduate.title,
     [R.postgraduate]: c.programmes.levels.postgraduate.title,
@@ -93,6 +94,7 @@ function build(lang: KbLang, c: Content): Chunk[] {
       chunks.push({
         id: `${lang}:${n++}`, lang, src, page, pageTitle: pageTitle ?? titles[page] ?? c.siteName, heading: clean(heading), text: part, kind,
         incomplete: isIncomplete(part) || undefined,
+        full: kind === "faq" ? text : undefined,
       });
     }
   };
@@ -102,8 +104,6 @@ function build(lang: KbLang, c: Content): Chunk[] {
   // ---------------- Company, home
   add(R.home, c.siteName, `${c.legalName}. ${c.home.text}`);
   c.home.cards.forEach((x) => add(R.home, x.title, x.text));
-  add(R.home, c.home.destKickerGold + " " + c.home.destKickerB, `${c.home.destSubtitle}. ${c.home.destText}`);
-  c.home.destCards.forEach((x) => add(R.home, x.label, x.text));
   c.home.why.forEach((x) => add(R.home, `${c.home.whyTitle}: ${x.title}`, x.text));
   c.home.features.forEach((x) => add(R.home, x.title, x.text));
   add(R.home, c.home.partnersTitle, c.home.partnersText);
@@ -132,7 +132,11 @@ function build(lang: KbLang, c: Content): Chunk[] {
   add(R.studyAbroad, `${s.chooseTitleA} ${s.chooseTitleRed}`, s.chooseText);
   add(R.studyAbroad, s.applicationTitle, s.applicationText);
   add(R.studyAbroad, s.programmesTitle, s.programmesIntro);
-  c.cities.forEach((x) => add(R.studyAbroad, x.name, `${x.name}: ${x.text}`));
+  const d = c.destinations;
+  add(R.studyAbroad, `${s.destTitleA} ${s.destTitleRed} ${s.destTitleB}`, d.text);
+  d.featured.forEach((x) => add(R.studyAbroad, x.title, x.text));
+  add(R.studyAbroad, d.optionsTitle, d.optionsText);
+  c.cities.forEach((x) => add(R.studyAbroad, x.name, `${x.name}: ${x.text}`, "city"));
 
   // ---------------- Programmes hub + levels + subject areas
   const g = c.programmes.page;
@@ -151,12 +155,6 @@ function build(lang: KbLang, c: Content): Chunk[] {
     const list = a.items.map((it) => (it.sub ? `${name(it.label)} (${it.sub.map(name).join(comma)})` : name(it.label))).join(semi);
     add(page, `${level} – ${title}`, list, "programme", title);
   }
-
-  // ---------------- Destinations
-  const d = c.destinations;
-  add(R.destinations, d.heroTitle, d.intro);
-  d.featured.forEach((x) => add(R.destinations, x.title, x.text));
-  add(R.destinations, d.optionsTitle, d.optionsText);
 
   // ---------------- Languages
   const l = c.languages;
@@ -230,6 +228,11 @@ export function inLanguage(chunks: Chunk[], lang: KbLang): Chunk[] {
 
 export function contactChunk(lang: KbLang): Chunk | undefined {
   return getKnowledge().find((x) => x.lang === lang && x.kind === "contact");
+}
+
+/** Page name shown on the link under an answer. */
+export function pageTitleOf(page: string, lang: KbLang): string | undefined {
+  return getKnowledge().find((x) => x.lang === lang && x.page === page)?.pageTitle;
 }
 
 /** Every path the assistant is allowed to link to (English paths; Arabic is the same under /ar). */

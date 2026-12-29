@@ -1,6 +1,6 @@
 import { Navigate, useParams } from "react-router-dom";
 import { ChevronDown, ChevronLeft, CircleCheck } from "lucide-react";
-import { ConsultCard, CTA, DraftBadge, Section } from "../components/ui";
+import { ConsultCard, CTA, Section } from "../components/ui";
 import { DestinationCarousel } from "../components/DestinationCarousel";
 import { useLang } from "../lib/i18n";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -91,13 +91,11 @@ export function TrainingDetail() {
   const c = idx >= 0 ? tr.items[slug] : undefined;
   usePageTitle(c?.title);
   if (!c) return <Navigate to={`${t.lang === "ar" ? "/ar" : ""}/404`} replace />;
-  const pending = c.cards.some((x) => !x.skills);
 
   return (
     <>
       <Section className="pattern-soft !pb-6 !pt-8 md:!pt-12">
         <Title a={c.titleA} red={c.titleRed} b={c.titleB} />
-        {pending && siteConfig.showDraftNotices && <div className="mt-4 flex flex-wrap items-center gap-x-3"><DraftBadge /><span className="mb-4 text-xs text-navy-900/70">{tr.cardsPending}</span></div>}
         <ul className="mx-auto mt-8 grid max-w-5xl gap-6 md:grid-cols-2 md:gap-x-8 md:gap-y-9">
           {c.cards.map((card, i) => {
             const photo = trainingCards[i];

@@ -2,6 +2,7 @@ import type { ChatMessage } from "./types";
 import { knownPaths } from "./knowledge";
 import type { Lang } from "./language";
 import { contactInfo } from "../src/lib/contactInfo";
+import { STUDY_DESTINATIONS } from "../src/lib/routes";
 
 export const LIMITS = { bodyBytes: 16 * 1024, messages: 12, messageChars: 1000, answerChars: 2200 };
 
@@ -73,11 +74,14 @@ export function sanitizeAnswer(raw: string, lang: Lang, canary?: string): string
   if (canary && s.includes(canary)) return "";
   const paths = knownPaths();
   const okAbs = new Set<string>([contactInfo.whatsapp, contactInfo.mapsUrl]);
+  const okTel = new Set<string>(contactInfo.footerPhones.en.map((n) => `tel:${n.replace(/[^+\d]/g, "")}`));
   // markdown links
   s = s.replace(/\[([^\]]{1,120})\]\(([^)\s]{1,300})\)/g, (_m, label: string, url: string) => {
     const u = url.replace(/^\/ar(?=\/|$)/, "") || "/";
+    if (u === STUDY_DESTINATIONS) return `[${label}](${toLangHref(u, lang)})`;
     if (paths.has(u)) return `[${label}](${toLangHref(u, lang)})`;
     if (okAbs.has(url)) return `[${label}](${url})`;
+    if (okTel.has(url)) return `[${label}](${url})`;
     if (url === `mailto:${contactInfo.email}`) return `[${label}](${url})`;
     return label;
   });

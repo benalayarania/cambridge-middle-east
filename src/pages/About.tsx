@@ -5,7 +5,7 @@ import { GoldWave } from "../components/GoldWave";
 import { useLang } from "../lib/i18n";
 import { usePageTitle } from "../lib/usePageTitle";
 import { img, wh } from "../lib/images";
-import { R } from "../lib/routes";
+import { R, STUDY_DESTINATIONS } from "../lib/routes";
 
 const icons = [Eye, Target, Handshake];
 
@@ -300,7 +300,7 @@ function ConsultancyTabs() {
                   {a.consult.paragraphs.map((p) => <p key={p}>{p}</p>)}
                 </div>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <CTA to={R.destinations}>{a.consult.cta1}</CTA>
+                  <CTA to={STUDY_DESTINATIONS}>{a.consult.cta1}</CTA>
                   <CTA to={R.contact} variant="goldOutline" icon={false}>{a.consult.cta2}</CTA>
                 </div>
               </>

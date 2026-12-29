@@ -45,7 +45,7 @@ test("choosing a service lists the three services and asks one question", async 
 
 test("fees are never guessed, but the cost of living in Germany comes from the FAQ", async () => {
   const fee = await ask("en", "How much is the IELTS course fee?");
-  assert.match(fee.answer, /not published/);
+  assert.match(fee.answer, /exact quote/);
   assert.doesNotMatch(fee.answer, /\b(QAR|QR|\$|€|EUR|USD)\s?\d/);
   assert.match(fee.answer, /service=languages/);
   const living = await ask("en", "How much does it cost to study and live in Germany?");
@@ -63,10 +63,10 @@ test("off-topic questions are not matched to unrelated website words", async () 
   assert.equal(r.mode, "notfound");
 });
 
-test("English typed on the Arabic site still finds the answer (in Arabic)", async () => {
+test("English typed on the Arabic site is answered in English", async () => {
   const r = await ask("ar", "I want to study in Berlin");
   assert.notEqual(r.mode, "notfound");
-  assert.match(r.answer, /برلين/);
+  assert.match(r.answer, /Berlin/);
 });
 
 test("an Arabic follow-up starting with وما borrows the previous topic", async () => {

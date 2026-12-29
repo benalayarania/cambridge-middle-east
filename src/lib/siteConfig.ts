@@ -31,6 +31,4 @@ export const siteConfig = {
   siteUrl: ((import.meta.env.VITE_SITE_URL as string | undefined) ?? "").replace(/\/$/, ""),
   /** POST endpoint that receives the consultation form as JSON (e.g. Formspree, your own API). */
   formEndpoint: (import.meta.env.VITE_FORM_ENDPOINT as string | undefined) ?? "",
-  /** Show small "draft content" badges on pages whose text could not be read from Figma. */
-  showDraftNotices: true,
 };
