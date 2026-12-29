@@ -1,13 +1,15 @@
 import { useRef, type CSSProperties } from "react";
 import { Briefcase, GraduationCap, Languages, ShieldCheck, UserRound, Globe2, MapPin, type LucideIcon } from "lucide-react";
-import { CTA, Section, Wave } from "../components/ui";
+import { CTA, Heading, LLink, Section, Wave } from "../components/ui";
 import { FrameWord, SplitWords, TiltCard } from "../components/motion";
 import { GoldWave } from "../components/GoldWave";
+import { FlyingPlane } from "../components/FlyingPlane";
+import { DestinationCarousel } from "../components/DestinationCarousel";
 import { useLang } from "../lib/i18n";
 import { useParallax } from "../lib/hooks";
 import { usePageTitle } from "../lib/usePageTitle";
 import { img, serviceImage, wh } from "../lib/images";
-import { R } from "../lib/routes";
+import { R, STUDY_DESTINATIONS } from "../lib/routes";
 
 const cardIcons: Record<string, LucideIcon> = { studyAbroad: GraduationCap, training: Briefcase, languages: Languages };
 const cardLinks: Record<string, string> = { studyAbroad: R.studyAbroad, training: R.training, languages: R.languages };
@@ -17,6 +19,8 @@ const d = (ms: number) => ({ "--d": ms }) as CSSProperties;
 export default function Home() {
   const { t } = useLang();
   const h = t.home;
+  const dest = t.destinations;
+  const sa = t.studyAbroad;
   usePageTitle(undefined, { full: h.seoTitle, description: h.seoDescription });
   const bg = useRef<HTMLDivElement>(null);
   const person = useRef<HTMLDivElement>(null);
@@ -96,6 +100,35 @@ export default function Home() {
           })}
         </div>
       </section>
+
+      {/* Preview of the study destinations: three cards; every city is on the Study Abroad Consultancy page */}
+      <Section className="overflow-hidden">
+        <div className="relative">
+          <div className="relative z-10 md:max-w-[66%]">
+            <Heading a={h.destKickerA} hi={h.destKickerGold} b={h.destKickerB} className="md:whitespace-nowrap md:text-[2.5rem]" />
+            <span className="mt-3 block h-0.5 w-full max-w-[22rem] bg-gradient-to-r from-gold-500 via-gold-300 to-transparent rtl:bg-gradient-to-l" aria-hidden />
+            <p className="mt-4 text-2xl font-light text-navy-900 md:whitespace-nowrap md:text-[1.75rem]">{dest.subtitle}</p>
+            <p className="mt-3 max-w-xl text-navy-900/85">{dest.text}</p>
+          </div>
+          <div className="pointer-events-none mt-5 max-md:pe-6 md:absolute md:-top-10 md:end-0 md:mt-0 md:w-[46%]" aria-hidden data-no-reveal>
+            <FlyingPlane />
+          </div>
+        </div>
+        <div className="mt-4 md:mt-2" data-no-reveal>
+          <DestinationCarousel
+            variant="home"
+            items={dest.cards.map((c) => {
+              const f = dest.featured.find((x) => x.key === c.key);
+              return { ...c, intro: f?.text, ask: { label: "", message: sa.cityMessage.replace("{city}", f?.title ?? c.label) } };
+            })}
+            title={`${h.destKickerA} ${h.destKickerGold} ${h.destKickerB}`.trim()}
+          />
+          <div className="mt-6 text-center"><CTA to={STUDY_DESTINATIONS} variant="goldOutline" icon={false}>{t.buttons.viewAll}</CTA></div>
+          <div className="mt-3 text-center">
+            <LLink to={R.contact} className="inline-flex min-h-11 items-center font-bold text-brand-red underline-offset-4 hover:underline">{dest.beginCta}</LLink>
+          </div>
+        </div>
+      </Section>
 
       <Section tone="cream">
         <div className="text-center">

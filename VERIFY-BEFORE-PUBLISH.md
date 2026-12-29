@@ -91,4 +91,5 @@ Full list with explanations: `docs/Cambridge-Middle-East-Website-Deployment-and-
 
 - "University list to be confirmed" and "Draft content – to be confirmed" are no longer shown anywhere. The notes above that mention them are history.
 - Study Destinations is now part of Study Abroad Consultancy (`/study-abroad#destinations`).
+- The homepage shows a three-card preview (NRW, Berlin, Cologne) again; the full list stays in Study Abroad Consultancy. No menu entry.
 - Guaranteed admission applies ONLY to the cities of North Rhine-Westphalia (instruction of 29 Dec 2026; it replaces the wording of the client's documents). The NRW and Cologne cards show it, the Berlin card does not. The FAQ and the assistant give the conditions: completing the preparatory pathway and meeting its requirements.

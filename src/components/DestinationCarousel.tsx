@@ -21,10 +21,11 @@ const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
 export function DestinationCarousel({
   items, title, variant = "detail", imageOf, hrefOf, ctaLabel,
 }: {
-  items: Item[]; title: string; variant?: "detail" | "training";
+  items: Item[]; title: string; variant?: "home" | "detail" | "training";
   imageOf?: (key: string) => string; hrefOf?: (key: string) => string; ctaLabel?: string;
 }) {
   const training = variant === "training";
+  const home = variant === "home";
   const { t, isRtl } = useLang();
   const reduce = usePrefersReducedMotion();
   const n = items.length;
@@ -66,12 +67,12 @@ export function DestinationCarousel({
   useLayoutEffect(() => {
     const el = stage.current;
     if (!el) return;
-    const measure = () => setCardW(training ? clamp(el.clientWidth * 0.62, 230, 440) : clamp(el.clientWidth * 0.72, 250, 800));
+    const measure = () => setCardW(training ? clamp(el.clientWidth * 0.62, 230, 440) : home ? clamp(el.clientWidth * 0.68, 230, 420) : clamp(el.clientWidth * 0.72, 250, 800));
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [training]);
+  }, [training, home]);
 
   const tweenTo = useCallback((target: number, ms = TWEEN_MS) => {
     cancelAnimationFrame(raf.current);
@@ -181,8 +182,27 @@ export function DestinationCarousel({
     cards.push(
       <article key={v} className="dest-card overflow-hidden rounded-[1.1rem] bg-navy-900 text-white" style={style} aria-hidden={!isCenter || undefined}>
         <div className="relative">
-          <img src={destImage[item.key]} {...wh(destImage[item.key])} sizes="800px" alt={item.alt ?? ""} draggable={false} className="aspect-[800/430] w-full select-none object-cover" />
+          <img src={destImage[item.key]} {...wh(destImage[item.key])} sizes={home ? "420px" : "800px"} alt={item.alt ?? ""} draggable={false} className={`w-full select-none object-cover ${home ? "aspect-[5/3]" : "aspect-[800/430]"}`} />
                   </div>
+        {home ? (
+          <div className="flex flex-col items-center p-5 text-center">
+            <h3 className="text-base font-bold uppercase md:text-lg">{item.label}</h3>
+            <p className={`mt-2 min-h-[2.75rem] text-sm md:text-[0.95rem] ${item.text ? "text-gold-300/90" : "text-white/85"}`}>{item.text || item.intro}</p>
+            <LLink
+              to={`${R.contact}?service=studyAbroad`}
+              state={item.ask && { message: item.ask.message }}
+              tabIndex={isCenter ? 0 : -1}
+              onClick={(e) => {
+                if (justDragged.current) { e.preventDefault(); return; }
+                if (!isCenter) { e.preventDefault(); go(v - Math.round(posRef.current)); }
+              }}
+              className="cta mt-4 inline-flex min-h-11 items-center gap-3 rounded-lg border border-brand-red-dark bg-brand-red px-5 py-2.5 font-display text-sm font-bold text-white hover:bg-brand-red-dark"
+            >
+              {t.buttons.enquire}
+              <span aria-hidden className="cta-orb grid h-6 w-6 place-items-center rounded-full border border-current"><ChevronRight className="rtl-flip h-3.5 w-3.5" /></span>
+            </LLink>
+          </div>
+        ) : (
           <div className="flex flex-col items-center px-5 pb-8 pt-5 text-center">
             <h3 className="font-display text-sm font-bold uppercase sm:text-lg md:text-[1.6rem]">{item.label}</h3>
             {item.intro && <p className="mx-auto mt-3 max-w-xl text-pretty text-xs leading-relaxed text-white/85 sm:text-sm md:text-base">{item.intro}</p>}
@@ -203,11 +223,12 @@ export function DestinationCarousel({
               </LLink>
             )}
           </div>
+        )}
       </article>,
     );
   }
 
-  const stageH = Math.max(training ? Math.round(cardW * 0.69 + 200) : Math.round(cardW * 0.54 + 190), cardH + 24);
+  const stageH = Math.max(training ? Math.round(cardW * 0.69 + 200) : home ? Math.round(cardW * 0.6 + 250) : Math.round(cardW * 0.54 + 190), cardH + 24);
   return (
     <div
       role="group"
