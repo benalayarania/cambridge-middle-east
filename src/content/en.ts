@@ -46,6 +46,7 @@ export const en = {
     training: "Professional & Corporate Training",
   },
   buttons: {
+    viewAll: "View All Destinations",
     explore: "Explore Services",
     contact: "Contact us",
     enquire: "Enquire Now",
@@ -109,6 +110,9 @@ export const en = {
         text: "Structured language programmes in English & German that prepare students and professionals for university admission, employment and international environments.",
       },
     ],
+    destKickerA: "EXPLORE",
+    destKickerGold: "STUDY",
+    destKickerB: "DESTINATIONS",
     whyTitle: "Why choose Cambridge Middle East",
     whySubtitle: "Clear guidance, from the first conversation to departure.",
     why: [
