@@ -22,9 +22,16 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          VITE_BASE: /cambridge-middle-east/
+          # Company domain: the site lives at the root of https://www.cme-qatar.com
+          VITE_BASE: /
+          # Turns on search-engine indexing, robots.txt, sitemap.xml and canonical links for this address
+          VITE_SITE_URL: https://www.cme-qatar.com
           VITE_CHAT_LOCAL: "true" # the assistant runs in the browser, GitHub Pages has no server
+          # Optional: where the enquiry form is sent (repository variable FORM_ENDPOINT)
+          VITE_FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
       - run: cp dist/index.html dist/404.html
+      # One file per page, so every address answers 200 instead of 404 and search engines can index it
+      - run: node scripts/static-pages.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
