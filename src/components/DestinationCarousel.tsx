@@ -1,12 +1,12 @@
 import { useLayoutEffect, useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import { ChevronLeft, ChevronRight, GraduationCap, Pause, Play } from "lucide-react";
-import { LLink, CTA } from "./ui";
+import { LLink } from "./ui";
 import { useLang } from "../lib/i18n";
 import { usePrefersReducedMotion } from "../lib/hooks";
 import { destImage, wh } from "../lib/images";
 import { R } from "../lib/routes";
 
-interface Item { key: string; label: string; text: string; /** describes the photo for screen readers */ alt?: string; unis?: string[]; /** detail variant: short introduction and an enquiry link */ intro?: string; ask?: { label: string; message: string } }
+interface Item { key: string; label: string; text: string; /** describes the photo for screen readers */ alt?: string; /** short introduction and an enquiry link */ intro?: string; ask?: { label: string; message: string } }
 
 const AUTO_MS = 4200;
 const TWEEN_MS = 1000;
@@ -19,12 +19,11 @@ const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
  * cards further away shrink, blur and turn away. Works for any number of items (cards repeat around the circle).
  */
 export function DestinationCarousel({
-  items, title, variant = "home", uniLabel = "", uniPending = "", imageOf, hrefOf, ctaLabel,
+  items, title, variant = "detail", imageOf, hrefOf, ctaLabel,
 }: {
-  items: Item[]; title: string; variant?: "home" | "detail" | "training"; uniLabel?: string; uniPending?: string;
+  items: Item[]; title: string; variant?: "detail" | "training";
   imageOf?: (key: string) => string; hrefOf?: (key: string) => string; ctaLabel?: string;
 }) {
-  const detail = variant === "detail";
   const training = variant === "training";
   const { t, isRtl } = useLang();
   const reduce = usePrefersReducedMotion();
@@ -67,12 +66,12 @@ export function DestinationCarousel({
   useLayoutEffect(() => {
     const el = stage.current;
     if (!el) return;
-    const measure = () => setCardW(detail ? clamp(el.clientWidth * 0.72, 250, 800) : training ? clamp(el.clientWidth * 0.62, 230, 440) : clamp(el.clientWidth * 0.68, 230, 420));
+    const measure = () => setCardW(training ? clamp(el.clientWidth * 0.62, 230, 440) : clamp(el.clientWidth * 0.72, 250, 800));
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [detail, training]);
+  }, [training]);
 
   const tweenTo = useCallback((target: number, ms = TWEEN_MS) => {
     cancelAnimationFrame(raf.current);
@@ -102,12 +101,6 @@ export function DestinationCarousel({
     return () => window.clearInterval(id);
   }, [reduce, paused, hover, dragging, tweenTo]);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
-  // lets a button elsewhere on the page ("Next destination") move this carousel on
-  useEffect(() => {
-    const onNext = () => go(1);
-    window.addEventListener("cme-carousel-next", onNext);
-    return () => window.removeEventListener("cme-carousel-next", onNext);
-  }, [go]);
 
   const onDown = (e: RPointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -188,24 +181,15 @@ export function DestinationCarousel({
     cards.push(
       <article key={v} className="dest-card overflow-hidden rounded-[1.1rem] bg-navy-900 text-white" style={style} aria-hidden={!isCenter || undefined}>
         <div className="relative">
-          <img src={destImage[item.key]} {...wh(destImage[item.key])} sizes={detail ? "800px" : "420px"} alt={item.alt ?? ""} draggable={false} className={`w-full select-none object-cover ${detail ? "aspect-[800/430]" : "aspect-[5/3]"}`} />
+          <img src={destImage[item.key]} {...wh(destImage[item.key])} sizes="800px" alt={item.alt ?? ""} draggable={false} className="aspect-[800/430] w-full select-none object-cover" />
                   </div>
-        {detail ? (
           <div className="flex flex-col items-center px-5 pb-8 pt-5 text-center">
             <h3 className="font-display text-sm font-bold uppercase sm:text-lg md:text-[1.6rem]">{item.label}</h3>
             {item.intro && <p className="mx-auto mt-3 max-w-xl text-pretty text-xs leading-relaxed text-white/85 sm:text-sm md:text-base">{item.intro}</p>}
-            <div className="mt-5 flex w-full items-center justify-center gap-5 md:gap-8">
-              <div className="flex shrink-0 flex-col items-center gap-2 text-[0.7rem] font-bold uppercase leading-tight md:text-sm">
-                <GraduationCap className="h-9 w-9 md:h-14 md:w-14" strokeWidth={1.4} aria-hidden />
-                <span className="max-w-[7rem]">{uniLabel}</span>
-              </div>
-              <span className="h-16 w-px self-center bg-white/60 md:h-20" aria-hidden />
-              {item.unis && item.unis.length > 0 ? (
-                <ul className="list-disc space-y-1 ps-4 text-start text-xs md:text-base">{item.unis.map((u) => <li key={u}>{u}</li>)}</ul>
-              ) : (
-                <p className="max-w-[12rem] text-start text-xs italic text-gold-300/90 md:text-sm">{uniPending}</p>
-              )}
-            </div>
+            <p className="mt-5 flex items-center justify-center gap-3 text-start text-sm font-bold text-gold-300 md:text-lg">
+              <GraduationCap className="h-8 w-8 shrink-0 md:h-10 md:w-10" strokeWidth={1.4} aria-hidden />
+              {item.text}
+            </p>
             {item.ask && (
               <LLink
                 to={`${R.contact}?service=studyAbroad`}
@@ -219,29 +203,11 @@ export function DestinationCarousel({
               </LLink>
             )}
           </div>
-        ) : (
-        <div className="flex flex-col items-center p-5 text-center">
-          <h3 className="text-base font-bold uppercase md:text-lg">{item.label}</h3>
-          <p className="mt-2 min-h-[2.75rem] text-sm text-gold-300/90 md:text-[0.95rem]">{item.text}</p>
-          <LLink
-            to={R.contact}
-            tabIndex={isCenter ? 0 : -1}
-            onClick={(e) => {
-              if (justDragged.current) { e.preventDefault(); return; }
-              if (!isCenter) { e.preventDefault(); go(v - Math.round(posRef.current)); }
-            }}
-            className="cta mt-4 inline-flex min-h-11 items-center gap-3 rounded-lg border border-brand-red-dark bg-brand-red px-5 py-2.5 font-display text-sm font-bold text-white hover:bg-brand-red-dark"
-          >
-            {t.buttons.enquire}
-            <span aria-hidden className="cta-orb grid h-6 w-6 place-items-center rounded-full border border-current"><ChevronRight className="rtl-flip h-3.5 w-3.5" /></span>
-          </LLink>
-        </div>
-        )}
       </article>,
     );
   }
 
-  const stageH = Math.max(training ? Math.round(cardW * 0.69 + 200) : detail ? Math.round(cardW * 0.54 + 190) : Math.round(cardW * 0.6 + 250), cardH + 24);
+  const stageH = Math.max(training ? Math.round(cardW * 0.69 + 200) : Math.round(cardW * 0.54 + 190), cardH + 24);
   return (
     <div
       role="group"
@@ -299,8 +265,6 @@ export function DestinationCarousel({
         )}
       </div>
       <p className="sr-only" aria-live={paused || hover ? "polite" : "off"}>{items[active].label}</p>
-
-      {variant === "home" && <div className="mt-6 text-center"><CTA to={R.destinations} variant="goldOutline" icon={false}>{t.buttons.viewAll}</CTA></div>}
     </div>
   );
 }

@@ -172,7 +172,7 @@ export interface SearchOptions { lang: QueryLang; k?: number; context?: string[]
 function fixTypos(tokens: string[], idx: Index): string[] {
   const vocab = [...idx.df.keys()];
   return tokens.map((t) => {
-    if (idx.df.has(t) || t.length < 4 || /\d/.test(t)) return t;
+    if (idx.df.has(t) || t.replace(/^ar:/, "").length < 4 || /\d/.test(t)) return t;
     const isAr = t.startsWith("ar:");
     const max = isAr ? 1 : t.length >= 7 ? 2 : 1;
     let best = t, bd = max + 1;

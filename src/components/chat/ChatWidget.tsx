@@ -27,7 +27,7 @@ function load(): Msg[] {
 }
 function save(m: Msg[]) { try { sessionStorage.setItem(STORE, JSON.stringify(m.slice(-40))); } catch { /* storage unavailable */ } }
 
-const plain = (s: string) => s.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, t, u) => (u.startsWith("/") ? t : `${t} (${u})`));
+const plain = (s: string) => s.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, t, u) => (/^(\/|mailto:|tel:)/.test(u) ? t : `${t} (${u})`));
 
 function Avatar({ small }: { small?: boolean }) {
   return (
@@ -74,7 +74,7 @@ export default function ChatWidget() {
   const winRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
 
-  // the assistant always speaks the site language, so the window labels follow it too
+  // the window labels follow the site language; each reply follows the language the visitor writes in
   const chrome: ChatLang = siteLang === "ar" ? "ar" : "en";
   const T = chatText[chrome];
   const rtl = chrome === "ar";
@@ -315,7 +315,7 @@ export default function ChatWidget() {
                 {msgs.length === 0 && <p className="mb-2 text-xs font-semibold text-navy-800/70">{T.suggestionsTitle}</p>}
                 <div className="flex flex-wrap gap-2">
                   {chips.map((s) => (
-                    <button key={s} type="button" onClick={() => send(s)} className="rounded-full border border-gold-400 bg-white px-3 py-1.5 text-start text-xs font-semibold text-navy-800 transition hover:border-brand-red hover:text-brand-red focus-visible:outline-2 focus-visible:outline-gold-500">
+                    <button key={s} type="button" dir="auto" onClick={() => send(s)} className="rounded-full border border-gold-400 bg-white px-3 py-1.5 text-start text-xs font-semibold text-navy-800 transition hover:border-brand-red hover:text-brand-red focus-visible:outline-2 focus-visible:outline-gold-500">
                       {s}
                     </button>
                   ))}

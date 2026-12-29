@@ -26,7 +26,7 @@ test("01 homepage question", async () => {
   const r = await ask("What does Cambridge Middle East do?");
   assert.equal(r.mode, "extractive");
   assert.match(r.answer, /German universities/i);
-  assert.ok(paths(r).includes("/"));
+  assert.deepEqual(paths(r), ["/services"]);
 });
 
 test("02 specific service question (IELTS)", async () => {
@@ -43,6 +43,9 @@ test("03 contact information is exact and confirmed", async () => {
   // the client's three numbers; the partnership number is only on the Partners page
   for (const n of contactInfo.footerPhones.en) assert.ok(r.answer.includes(n), n);
   assert.doesNotMatch(r.answer, /0232/);
+  // every channel is a working link
+  assert.match(r.answer, /\(mailto:info@cme-qatar\.com\)/);
+  for (const n of contactInfo.footerPhones.en) assert.ok(r.answer.includes(`(tel:${n.replace(/ /g, "")})`), n);
   assert.deepEqual(paths(r), ["/contact"]);
 });
 
@@ -54,7 +57,8 @@ test("04 a specific website feature (guaranteed admission)", async () => {
 
 test("05 question spanning several pages", async () => {
   const r = await ask("Tell me about studying in Germany and the language courses");
-  assert.ok(new Set(paths(r)).size >= 2, `sources: ${paths(r).join()}`);
+  assert.match(r.answer, /\(\/study-abroad\)/);
+  assert.match(r.answer, /\(\/language-courses\)/);
 });
 
 test("06 follow-up question uses the previous topic", async () => {
@@ -70,7 +74,7 @@ test("06 follow-up question uses the previous topic", async () => {
 test("07 French question → French reply, matched against the English site", async () => {
   const r = await ask("Quels cours d'allemand proposez-vous ?");
   assert.equal(r.lang, "fr");
-  assert.match(r.answer, /Voici ce que dit le site/);
+  assert.doesNotMatch(r.answer, /dit le site/);
   assert.ok(paths(r).some((p) => p.startsWith("/language-courses")), paths(r).join());
 });
 
@@ -81,25 +85,25 @@ test("08 Arabic question → Arabic reply, Arabic page links", async () => {
   assert.ok(paths(r).length > 0 && paths(r).every((p) => p === "/ar" || p.startsWith("/ar/")), paths(r).join());
 });
 
-test("09 general unrelated question is not answered from the website", async () => {
+test("09 general unrelated question is not answered with company content", async () => {
   const r = await ask("What is the capital of France?");
   assert.equal(r.mode, "notfound");
   assert.equal(r.sources.length, 0);
   assert.doesNotMatch(r.answer, /Paris/);
-  // with a model: the passages block is empty and the prompt labels general knowledge
+  // with a model: the passages block is empty and the prompt forbids guessing
   let seen = "";
-  const p = mockProvider((req) => { seen = req.system + "\n" + req.messages.at(-1)!.content; return "General information (not from the Cambridge Middle East website): Paris."; });
+  const p = mockProvider((req) => { seen = req.system + "\n" + req.messages.at(-1)!.content; return "I can help you with studying in Germany."; });
   const m = await ask("What is the capital of France?", [], p);
   assert.equal(m.mode, "model");
   assert.match(seen, /<no_relevant_website_passages\/>/);
-  assert.match(seen, /General information \(not from the Cambridge Middle East website\)/);
+  assert.match(seen, /do not guess/);
   assert.equal(m.sources.length, 0);
 });
 
 test("10 answer not on the website → honest, no invention, points to the team", async () => {
   const r = await ask("Do you sell travel insurance policies?");
   assert.equal(r.mode, "notfound");
-  assert.match(r.answer, /couldn't find that/i);
+  assert.match(r.answer, /I'm sorry, I don't have the exact information regarding this request\. Our team will be happy to assist you directly\./);
   assert.match(r.answer, /\+974 7750 0252/);
 });
 
@@ -122,7 +126,7 @@ test("13 provider failure degrades gracefully to website-only answers", async ()
   const r = await ask("Do you offer IELTS preparation?", [], failing);
   assert.equal(r.mode, "extractive");
   assert.match(r.answer, /IELTS/);
-  assert.match(r.answer, /temporarily unavailable/);
+  assert.doesNotMatch(r.answer, /unavailable|website/i);
   const none = await ask("Do you sell travel insurance policies?", [], failing);
   assert.equal(none.mode, "notfound");
 });
@@ -165,7 +169,7 @@ test("knowledge base: built from the site content, only real routes, confirmed p
   assert.ok(kb.some((c) => c.lang === "ar") && kb.some((c) => c.lang === "en"));
   // only the numbers the client's documents give, each language with its own list
   const known = new Set([...contactInfo.footerPhones.en, ...contactInfo.footerPhones.ar, contactInfo.partnership.phone]);
-  for (const c of kb) for (const n of c.text.match(/\+974 \d{4} \d{4}/g) ?? []) assert.ok(known.has(n), `unknown number ${n}`);
+  for (const c of kb) for (const n of c.text.match(/\+974 \d{4} \d{4}/g) ?? []) assert.ok(known.has(n as never), `unknown number ${n}`);
   assert.ok(kb.filter((c) => c.kind === "contact").every((c) => /7750 0252/.test(c.text) || c.heading.length > 0));
 });
 
@@ -263,43 +267,35 @@ test("HTTP: API keys never appear in responses, even when a provider fails", asy
   });
 });
 
-// ---------------------------------------------------------------- replies always use the site language
-test("English site: Arabic question → English reply with English page links", async () => {
-  const r = await ask("هل تقدمون دورات لغة ألمانية؟", [], null, "en");
-  assert.equal(r.lang, "en");
-  assert.doesNotMatch(r.answer, /[\u0600-\u06FF]/, r.answer);
-  assert.match(r.answer, /German/);
-  assert.ok(paths(r).length > 0 && paths(r).every((p) => !p.startsWith("/ar")), paths(r).join());
+// ---------------------------------------------------------------- replies use the visitor's language
+test("the reply follows the visitor's language, whatever page they are on", async () => {
+  const a = await ask("هل تقدمون دورات لغة ألمانية؟", [], null, "en");
+  assert.equal(a.lang, "ar");
+  assert.match(a.answer, /الألمانية/);
+  assert.ok(paths(a).length > 0 && paths(a).every((p) => p.startsWith("/ar")), paths(a).join());
+  const e = await ask("Do you offer German language courses?", [], null, "ar");
+  assert.equal(e.lang, "en");
+  assert.doesNotMatch(e.answer, /[\u0600-\u06FF]/);
+  assert.ok(paths(e).length > 0 && paths(e).every((p) => !p.startsWith("/ar")), paths(e).join());
+  assert.equal((await ask("What is your phone number?", [], null, "ar")).lang, "en");
+  assert.equal((await ask("hello", [], null, "ar")).lang, "en");
+  assert.equal((await ask("مرحبا", [], null, "en")).lang, "ar");
 });
 
-test("English site: French question → English reply", async () => {
+test("a bare name keeps the language of the page; other languages get the page language", async () => {
+  assert.equal((await ask("IELTS", [], null, "ar")).lang, "ar");
+  assert.equal((await ask("IELTS", [], null, "en")).lang, "en");
   const r = await ask("Quels cours d'allemand proposez-vous ?", [], null, "en");
   assert.equal(r.lang, "en");
   assert.match(r.answer, /German/);
-  assert.doesNotMatch(r.answer, /Voici ce que dit le site/);
 });
 
-test("Arabic site: English question → Arabic reply with Arabic page links", async () => {
-  const r = await ask("Do you offer German language courses?", [], null, "ar");
-  assert.equal(r.lang, "ar");
-  assert.match(r.answer, /الألمانية/);
-  assert.ok(paths(r).length > 0 && paths(r).every((p) => p === "/ar" || p.startsWith("/ar/")), paths(r).join());
-});
-
-test("Arabic site: English contact question and greeting → Arabic", async () => {
-  const c = await ask("What is your phone number?", [], null, "ar");
-  assert.equal(c.lang, "ar");
-  assert.match(c.answer, /\+974 7750 0252/);
-  const g = await ask("hello", [], null, "ar");
-  assert.equal(g.lang, "ar");
-  assert.match(g.answer, /[\u0600-\u06FF]/);
-});
-
-test("model prompt pins the reply to the site language", async () => {
+test("model prompt: visitor's language, no mention of sources", async () => {
   let system = "";
   const spy: LlmProvider = { name: "spy", generate: async (req) => { system = req.system; return "Ok."; } };
-  await ask("Quels cours d'allemand proposez-vous ?", [], spy, "en");
-  assert.match(system, /Always reply in English/);
+  await ask("هل تقدمون دورات لغة ألمانية؟", [], spy, "en");
+  assert.match(system, /Always reply in Arabic/);
+  assert.match(system, /Never mention the website/);
 });
 
 test("every English passage has its Arabic twin (same source item)", () => {

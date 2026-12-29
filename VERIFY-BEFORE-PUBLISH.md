@@ -86,3 +86,9 @@ Full list with explanations: `docs/Cambridge-Middle-East-Website-Deployment-and-
 10. Replacing the current Manus website on cme-qatar.com.
 11. Native Arabic review of the new texts.
 12. Own photos for Hamm and Heide (to remove the small credit).
+
+## 29 Dec 2026: placeholders removed, destinations moved
+
+- "University list to be confirmed" and "Draft content – to be confirmed" are no longer shown anywhere. The notes above that mention them are history.
+- Study Destinations is now part of Study Abroad Consultancy (`/study-abroad#destinations`).
+- The destination cards say "Guaranteed Admission in public universities" (client's Home text). The FAQ and the assistant give the conditions: completing the preparatory pathway and meeting its requirements.

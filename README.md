@@ -1,4 +1,4 @@
-> **Portfolio build.** This is a front-end website I built for Cambridge Middle East (education consultancy, Doha) from a Figma design. This GitHub Pages copy is a portfolio demo, not the company's official site, and is marked `noindex`. The contact form needs a form endpoint to send anything, so on this demo it shows an error instead of sending. The chat assistant runs in the visitor's browser on this copy: it searches this website's own content and quotes it, without an AI model, a key or a server. Answers phrased by an AI model need the Node.js server (`npm start`) and a key.
+> **Portfolio build.** This is a front-end website I built for Cambridge Middle East (education consultancy, Doha) from a Figma design. This GitHub Pages copy is a portfolio demo, not the company's official site, and is marked `noindex`. The contact form needs a form endpoint to send anything, so on this demo it shows an error instead of sending. The chat assistant runs in the visitor's browser on this copy: it answers in English or Arabic from prepared conversational replies and the site's own facts, without an AI model, a key or a server. Answers phrased by an AI model need the Node.js server (`npm start`) and a key.
 >
 > Live demo: https://benalayarania.github.io/cambridge-middle-east/
 
@@ -18,7 +18,7 @@ npm run preview    # serve the production build locally (static only – no assi
 
 ## AI assistant (chat widget)
 
-Every page has a chat button (bottom-right). It answers questions about the services, programmes, courses, FAQ and contact details **using only this website's content** (EN / FR / AR, RTL for Arabic) and links to the pages it used. Out of the box it runs **without any API key** (it quotes the website); add a key in `.env` to let an AI model phrase the answers.
+Every page has a chat button (bottom-right). It answers questions about the services, programmes, courses, FAQ and contact details **using only this website's content** (EN / FR / AR, RTL for Arabic) and links to the pages it used. Out of the box it runs **without any API key** (prepared replies plus the site's own facts); add a key in `.env` to let an AI model phrase the answers.
 
 ```bash
 cp .env.example .env     # then edit .env yourself: AI_PROVIDER, key, model
@@ -30,12 +30,12 @@ Full documentation – architecture, providers, deployment, security, limits: [`
 
 Motion layer (background atmosphere, paper plane) and image notes: [`docs/MOTION-AND-IMAGES.md`](docs/MOTION-AND-IMAGES.md).
 
-## What is in the site (33 routes × 2 languages = 66 pages)
+## What is in the site (32 routes × 2 languages = 64 pages)
 
 | Area | Routes |
 |---|---|
 | Home, About, Services (with detail overlays) | `/`, `/about`, `/services` |
-| Study Abroad + destinations | `/study-abroad`, `/destinations` |
+| Study Abroad Consultancy, including the study destinations | `/study-abroad` (section `#destinations`; the old `/destinations` address redirects there) |
 | Programmes | `/study-abroad/programmes`, `…/undergraduate`, `…/postgraduate` + **5 undergraduate** and **6 postgraduate** subject pages |
 | Language courses | `/language-courses`, `…/english`, `…/german` |
 | Corporate training | `/training` + **5 sub-pages** |
@@ -68,7 +68,7 @@ at low zoom. So:
 
 1. **Verified from Figma:** page structure, navigation, homepage/about layout, the 6 study-abroad stages, corporate delivery options,
    the "Health, Education and Social Sciences" and "Engineering and Architecture" subject lists, the confirmation wording, FAQ layout, partner names (UNESCO, Cambridge Training College Britain, SRH).
-2. **Draft text** (flagged with a small "Draft content" badge; set `showDraftNotices: false` in `siteConfig.ts` to hide): the other 9 programme subject lists, training topics,
+2. **Draft text** (no notice is shown to visitors): the other 9 programme subject lists, training topics,
    FAQ answers, About/vision/mission copy, the 20 German study-city tiles, language-course descriptions.
    Nothing invented as an admission requirement, university partnership or accreditation.
 3. **Not available:** exact Design System values (fonts/sizes/spacing were approximated), partner logos, real phone/e-mail/social links,

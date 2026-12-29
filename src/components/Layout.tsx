@@ -12,7 +12,7 @@ const ChatWidget = lazy(() => import("./chat/ChatWidget"));
 
 function Shell() {
   const { t, lang, isRtl } = useLang();
-  const { pathname } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -28,6 +28,27 @@ function Shell() {
     lastPath.current = pathname;
     if (changed) mainRef.current?.focus({ preventScroll: true });
   }, [pathname]);
+  // Address with a #section (e.g. /study-abroad#destinations): pages load on demand, so wait for the section, then keep it
+  // in place while images and the carousel above and around it settle. Any scroll by the visitor stops this at once.
+  useEffect(() => {
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    let until = performance.now() + 20000; // slow connection: time for the page to arrive
+    let found = false;
+    let timer = 0;
+    const stop = () => window.clearTimeout(timer);
+    const tick = () => {
+      const el = document.getElementById(id);
+      if (el && !found) { found = true; until = performance.now() + 2500; }
+      const margin = el ? parseFloat(getComputedStyle(el).scrollMarginTop) || 0 : 0;
+      if (el && Math.abs(el.getBoundingClientRect().top - margin) > 4) el.scrollIntoView({ block: "start", behavior: "instant" as ScrollBehavior });
+      if (performance.now() < until) timer = window.setTimeout(tick, 80);
+    };
+    tick();
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    events.forEach((e) => window.addEventListener(e, stop, { passive: true, once: true }));
+    return () => { stop(); events.forEach((e) => window.removeEventListener(e, stop)); };
+  }, [hash, key]);
   useEffect(() => {
     const root = document.getElementById("main");
     return root ? startAutoReveal(root) : undefined;

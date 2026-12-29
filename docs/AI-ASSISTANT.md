@@ -95,3 +95,11 @@ Browser checks of the widget (36 checks: open/close, Esc + focus, typing indicat
 * French works through a glossary of ~200 domain words; unusual French vocabulary may miss. The website itself has no French pages, so French questions are answered in the site language (English or Arabic).
 * The knowledge base is only as complete as the website text. Passages that end in “…” in the design (e.g. some city descriptions) are shown as they are on the site, and the assistant is told not to guess the rest.
 * Placeholder text that exists on the site (see `VERIFY-BEFORE-PUBLISH.md`) will be repeated by the assistant until the site text is replaced.
+
+## Conversation rules (client's request, 29 Dec 2026)
+
+* The assistant speaks as customer support and never says "according to the website" or similar. `server/tests/conversation.test.ts` checks this.
+* It replies in the visitor's language (English or Arabic), whatever page they are on. One or two words that could be either language, and other languages, get the language of the page. This replaces the earlier rule "always the site language".
+* Frequent questions have prepared replies in `server/topics.ts` (EN + AR). Everything else is composed from the best passage of the site (`compose` in `server/answer.ts`).
+* When the information is missing (opening hours, scholarships, start dates, online courses, ...), it apologises and shows email, telephone and WhatsApp as links. When the company supplies such a fact, add it to the site content and remove the word from the `unknown` topic.
+* On GitHub Pages there is still no AI model: free-form conversation needs the Node.js server and a key.

@@ -6,7 +6,7 @@ import { Dialog } from "../components/Dialog";
 import { useLang } from "../lib/i18n";
 import { usePageTitle } from "../lib/usePageTitle";
 import { serviceImage, wh } from "../lib/images";
-import { R } from "../lib/routes";
+import { R, STUDY_DESTINATIONS } from "../lib/routes";
 
 const target: Record<string, string> = { studyAbroad: R.studyAbroad, training: R.training, english: R.english, german: R.german };
 
@@ -73,6 +73,7 @@ export default function Services() {
               </ul>
               <div className="mt-6 flex flex-wrap gap-3">
                 <CTA to={target[active.key]}>{s.overlayCta}</CTA>
+                {active.key === "studyAbroad" && <CTA to={STUDY_DESTINATIONS} variant="goldOutline" icon={false}>{t.studyAbroad.destinationsCta}</CTA>}
                 <CTA to={R.contact} variant="outline" icon={false}>{t.buttons.requestConsult}</CTA>
               </div>
             </div>

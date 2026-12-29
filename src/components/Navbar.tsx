@@ -41,13 +41,12 @@ export function Navbar() {
   const serviceLinks = [
     { to: R.services, label: t.serviceMenu.overview },
     { to: R.studyAbroad, label: t.serviceMenu.studyAbroad },
-    { to: R.destinations, label: t.serviceMenu.destinations },
     { to: R.english, label: t.serviceMenu.english },
     { to: R.german, label: t.serviceMenu.german },
     { to: R.training, label: t.serviceMenu.training },
   ];
   const isActive = (to: string) => (to === R.home ? current === "/" : current === to || current.startsWith(to + "/"));
-  const servicesActive = [R.services, R.studyAbroad, R.languages, R.training].some(isActive); // Destinations has its own menu item
+  const servicesActive = [R.services, R.studyAbroad, R.languages, R.training].some(isActive);
 
   const frame = <svg className="frame-svg" aria-hidden focusable="false"><rect className="frame-rect" pathLength={1} rx="18" ry="18" /></svg>;
   const link = (to: string, label: string) => (
@@ -107,7 +106,6 @@ export function Navbar() {
             )}
           </div>
           {link(R.partners, t.nav.partners)}
-          {link(R.destinations, t.nav.destinations)}
           {link(R.faq, t.nav.faq)}
           {link(R.contact, t.nav.contact)}
         </nav>
@@ -152,7 +150,6 @@ export function Navbar() {
             ))}
             {[
               { to: R.partners, label: t.nav.partners },
-              { to: R.destinations, label: t.nav.destinations },
               { to: R.faq, label: t.nav.faq },
               { to: R.contact, label: t.nav.contact },
             ].map((l) => (
