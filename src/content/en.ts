@@ -413,7 +413,7 @@ export const en = {
       guaranteeTitleRed: "GUARANTEED DIRECT ADMISSION",
       guaranteeTitleB: "TO PUBLIC UNIVERSITIES",
       guarantee: [
-        "Through our institutional partners, students who successfully complete the designated preparation pathway and meet its academic, language and examination requirements are guaranteed direct admission to a public university in Germany. This provides a defined progression route from preparatory studies to undergraduate education, rather than leaving students to independently seek admission after completing their preparation.",
+        "Through our institutional partners, students who successfully complete the designated preparation pathway and meet its academic, language and examination requirements are guaranteed direct admission to a public university in one of the cities of North Rhine-Westphalia (NRW), Germany. This guarantee applies to NRW only. It provides a defined progression route from preparatory studies to undergraduate education, rather than leaving students to independently seek admission after completing their preparation.",
         "Cambridge Middle East assesses students' eligibility, identifies the appropriate pathway, submits applications and coordinates with its partners throughout the process leading to university enrollment.",
         "Degree availability varies according to study location, language of instruction, entry qualifications and admission cycle. Our team reviews each student's academic profile and study preferences to identify suitable programs and explain the applicable admission requirements.",
       ],
@@ -443,7 +443,7 @@ export const en = {
       "Germany offers internationally recognised universities and a wide range of academic programmes. We recommend options according to the student's academic profile, budget and language level.",
     cards: [
       { key: "nrw", label: "GERMANY – NRW", text: "Guaranteed Admission in public universities" },
-      { key: "berlin", label: "GERMANY – BERLIN", text: "Guaranteed Admission in public universities" },
+      { key: "berlin", label: "GERMANY – BERLIN", text: "" },
       { key: "cologne", label: "GERMANY – COLOGNE", text: "Guaranteed Admission in public universities", alt: "Cologne Cathedral and Hohenzollern Bridge, Germany." },
     ],
     beginCta: "Contact Us to Begin",
@@ -721,7 +721,7 @@ export const en = {
           },
           {
             q: "Can a preparatory year lead to guaranteed admission to a public university?",
-            a: "Yes. Through our institutional partnerships, Cambridge Middle East offers access to a designated foundation and preparatory pathway that guarantees direct admission to a public university in Germany, provided students successfully complete the preparation program and meet the agreed academic, language and examination requirements. We assess eligibility, explain the progression conditions and coordinate the application process through our partners.",
+            a: "Yes. Through our institutional partnerships, Cambridge Middle East offers access to a designated foundation and preparatory pathway that guarantees direct admission to a public university in one of the cities of North Rhine-Westphalia (NRW), Germany, provided students successfully complete the preparation program and meet the agreed academic, language and examination requirements. The guarantee applies to NRW only. We assess eligibility, explain the progression conditions and coordinate the application process through our partners.",
           },
           {
             q: "What is the difference between public and private universities in Germany?",
