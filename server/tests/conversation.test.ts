@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import { answer } from "../answer";
 import { sanitizeAnswer } from "../security";
 import { chatText } from "../../src/components/chat/strings";
+import { en } from "../../src/content/en";
+import { ar } from "../../src/content/ar";
 import type { ChatMessage } from "../types";
 
 const ask = (q: string, ui = "en", history: ChatMessage[] = []) => answer([...history, { role: "user", content: q }], ui, { provider: null });
@@ -63,4 +65,15 @@ test("the chat window texts do not mention the website as a source", () => {
 
 test("only the company's own numbers can become telephone links", () => {
   assert.equal(sanitizeAnswer("[call](tel:+97477500252) [bad](tel:+10000000000)", "en"), "[call](tel:+97477500252) bad");
+});
+
+test("guaranteed admission is promised only for the cities of North Rhine-Westphalia", async () => {
+  for (const [q, re] of [
+    ["Is admission guaranteed?", /^Yes, in the cities of North Rhine-Westphalia.*Bonn, Cologne, Düsseldorf, Geilenkirchen, Hamm, Leverkusen/s],
+    ["Is admission guaranteed in Cologne?", /^Yes, in the cities of North Rhine-Westphalia/],
+    ["Is admission guaranteed in Berlin?", /^Not in Berlin/], ["Do I get guaranteed admission if I study in Munich?", /^Not in Munich/],
+    ["هل القبول مضمون؟", /^نعم، في مدن ولاية شمال الراين وستفاليا/], ["هل القبول مضمون في برلين؟", /^ليس في برلين/],
+  ] as [string, RegExp][]) assert.match((await ask(q)).answer, re, q);
+  for (const [c, word] of [[en, /guaranteed/i], [ar, /مضمون/]] as const)
+    assert.deepEqual(c.destinations.cards.filter((x) => word.test(x.text)).map((x) => x.key), ["nrw", "cologne"]);
 });
