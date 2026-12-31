@@ -8,8 +8,8 @@ export const contactInfo = {
     const all = this.phoneLines.flat();
     return { en: all, ar: all };
   },
-  /** "Become our partner" contact on the Partners & Accreditations page (provided by the client, 22 Dec 2026). */
-  partnership: { email: "benchaouchsouhir@cme-qatar.com", phone: "+974 7750 0232" },
+  /** "Become our partner" contact on the Partners & Accreditations page (provided by the client, 22 Dec 2026; partners@ added 31 Dec 2026). */
+  partnership: { emails: ["benchaouchsouhir@cme-qatar.com", "partners@cme-qatar.com"], phone: "+974 7750 0232" },
   whatsapp: "https://wa.me/97477500252",
   email: "info@cme-qatar.com",
   mapsUrl: "https://maps.app.goo.gl/nL3Kcp6zHGFBoGbv9",
