@@ -33,7 +33,7 @@ export default function Faq() {
   const nav = useNavigate();
   usePageTitle(f.heroTitle);
   const [cat, setCat] = useState(1);
-  const [closed, setClosed] = useState<Set<string>>(new Set()); // Figma 07 layout, used for English and Arabic alike: every answer starts open
+  const [opened, setOpened] = useState<Set<string>>(new Set()); // every answer starts closed; the reader opens and closes each one (client request, 31 Dec 2026)
   const [question, setQuestion] = useState("");
   const uid = useId();
   const items = f.categories[cat].items;
@@ -45,7 +45,7 @@ export default function Faq() {
 
     const words = f.heroTitle.split(" ");
     const subtitle = cat === 1 ? f.studyHeading : f.categories[cat].name;
-    const toggle = (key: string) => setClosed((c) => { const n = new Set(c); if (n.has(key)) n.delete(key); else n.add(key); return n; });
+    const toggle = (key: string) => setOpened((c) => { const n = new Set(c); if (n.has(key)) n.delete(key); else n.add(key); return n; });
     return (
       <>
         <section className="relative isolate overflow-hidden bg-navy-900 text-center text-white">
@@ -83,13 +83,13 @@ export default function Faq() {
         </section>
 
         <section className="pattern-soft relative isolate z-10 -mt-24 bg-[linear-gradient(to_bottom,transparent_6rem,#fff_6rem)] pb-12 before:!top-24 md:-mt-28 md:pb-16">
-          <div className="absolute inset-x-0 bottom-0 top-28"><Ambient kind="glow" /></div>
-          <div className="container-cme">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 top-28"><Ambient kind="glow" /></div>
+          <div className="container-cme relative">
             <div className="mx-auto max-w-[54rem]">
               <div id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${cat}`} className="space-y-3">
                 {items.map((it, i) => {
                   const key = `${cat}-${i}`;
-                  const isOpen = !closed.has(key);
+                  const isOpen = opened.has(key);
                   return (
                     <div key={it.q} className="rounded-xl border border-gold-400 bg-white px-4 py-3 shadow-[0_6px_18px_-10px_rgba(0,27,74,.35)] md:px-5 md:py-3.5">
                       <h2>
