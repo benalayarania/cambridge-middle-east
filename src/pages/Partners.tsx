@@ -70,19 +70,19 @@ export default function Partners() {
           <LogoRow logos={rowOne} label={p.logosLabel} />
           <LogoRow logos={rowTwo} reverse label={p.logosLabel} />
         </div>
-        {(siteConfig.partnerEmail || siteConfig.partnerPhone) && (
+        {(siteConfig.partnerEmails.length > 0 || siteConfig.partnerPhone) && (
           <div className="container-cme mt-12 md:mt-16">
-            <div className="mx-auto max-w-2xl rounded-2xl bg-navy-900 px-6 py-8 text-center text-white md:px-10 md:py-10">
+            <div className="mx-auto max-w-3xl rounded-2xl bg-navy-900 px-6 py-8 text-center text-white md:px-10 md:py-10">
               <h2 className="text-2xl font-extrabold uppercase md:text-3xl">{p.becomeTitle}</h2>
               <span className="mx-auto mt-3 block h-0.5 w-28 bg-gradient-to-r from-transparent via-gold-400 to-transparent" aria-hidden />
-              <ul className="mt-6 flex flex-col items-center justify-center gap-3 text-sm sm:flex-row sm:gap-8 md:text-base">
-                {siteConfig.partnerEmail && (
-                  <li className="flex items-center gap-3">
+              <ul className="mt-6 flex flex-col items-center justify-center gap-3 text-sm sm:flex-row sm:flex-wrap sm:gap-x-8 md:text-base">
+                {siteConfig.partnerEmails.map((email) => (
+                  <li key={email} className="flex items-center gap-3">
                     <Mail className="h-5 w-5 shrink-0 text-gold-400" aria-hidden />
                     <span className="sr-only">{p.emailLabel}</span>
-                    <a href={`mailto:${siteConfig.partnerEmail}`} className="inline-flex min-h-11 items-center break-all hover:text-gold-300 focus-visible:text-gold-300">{siteConfig.partnerEmail}</a>
+                    <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center break-all hover:text-gold-300 focus-visible:text-gold-300">{email}</a>
                   </li>
-                )}
+                ))}
                 {siteConfig.partnerPhone && (
                   <li className="flex items-center gap-3">
                     <Phone className="h-5 w-5 shrink-0 text-gold-400" aria-hidden />

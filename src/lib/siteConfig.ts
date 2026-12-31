@@ -13,7 +13,7 @@ export const siteConfig = {
   /** The same numbers, one array per displayed line. */
   phoneLines: contactInfo.phoneLines as readonly (readonly string[])[],
   /** Contact for organisations that want to become partners. */
-  partnerEmail: contactInfo.partnership.email,
+  partnerEmails: contactInfo.partnership.emails as readonly string[],
   partnerPhone: contactInfo.partnership.phone,
   /** confirmed by the client. */
   whatsapp: contactInfo.whatsapp,
